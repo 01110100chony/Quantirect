@@ -40,13 +40,13 @@ def principal():
             return a.stdout.strip()
         chamar(sys.executable,"-m","venv","--without-pip",v)
         chamar(sys.executable,"-m","pip","--python",py,"install","--no-index","--no-deps",wheel)
-        assert chamar(cli,"--versao")==chamar(anterior,"--versao")=="0.4.0a2"
-        assert chamar(py,"-IB","-m","quantirect","--versao")=="0.4.0a2"
+        assert chamar(cli,"--versao")==chamar(anterior,"--versao")=="0.4.0a3"
+        assert chamar(py,"-IB","-m","quantirect","--versao")=="0.4.0a3"
         print(chamar(py,"-IB","-X","utf8","-c",'''
 from pathlib import Path
 import sys, crivoq as c, crivo, quantb3
 import quantirect as q
-assert q.Auditor is c.Auditor and q.__version__ == c.__version__
+assert q.Auditor is c.Auditor and q.__version__ == q.asoflab.VERSAO
 for m in (q,c,crivo,quantb3):
     assert Path(m.__file__).resolve().is_relative_to(Path(sys.prefix).resolve())
 assert not any("referencias/" in i.replace(chr(92),"/") for i in sys.path)

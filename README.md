@@ -1,20 +1,20 @@
-# Quantirect 0.4.0a2
+# Quantirect 0.4.0a3
 
 **Da hipótese em português ao dossiê de pesquisa.** O Quantirect testa uma regra, compara a carteira com uma referência, desafia o resultado e permite voltar ao dia de uma decisão. Funciona localmente com uma aplicação, um SDK Python e um diário por espaço de pesquisa.
 
 **Alfa de desenvolvimento.** O SDK traz [medição de tempo por etapa](docs/INSTRUMENTACAO.md) e um [simulador de compras por evento](docs/CICLO_ORDENS.md) com conferência em Lean. Os dois recursos são opcionais. A [conferência de sessão diária](docs/SESSAO_DIARIA.md) liga as primeiras compras de um estudo ao modelo formal sem alterar a estratégia. O uso por uma mesa ainda depende de avaliação humana e de ambiente.
 
+O [AsOf Lab](docs/ASOF_LAB.md) adiciona inspeção temporal do ITR e cenários de calendário LTN com confirmação separada. A demonstração offline continua sendo o registro congelado da alfa anterior.
+
 ## Início rápido
 
-Com Git e Python 3.11 ou mais recente, execute no terminal.
+Extraia a candidata e execute na raiz com Python 3.11 ou mais recente.
 
 ```sh
-git clone https://github.com/01110100chony/Quantirect.git
-cd Quantirect
 python -m quantirect painel
 ```
 
-No Windows, também é possível abrir `Iniciar-Windows.cmd`. Para usar a demonstração offline, baixe o [ZIP do repositório](https://github.com/01110100chony/Quantirect/archive/refs/heads/main.zip), extraia os arquivos e abra `Quantirect-0.4.0a2.html` no navegador.
+No Windows, também é possível abrir `Iniciar-Windows.cmd`. Para usar a demonstração offline, abra `Quantirect-0.4.0a2.html` no navegador.
 
 ## Escolha como começar
 
@@ -50,7 +50,7 @@ Na raiz extraída, crie um ambiente virtual. No Windows, use `py -3` no lugar de
 
 ```sh
 python -m venv .venv
-.venv/bin/python -m pip install --no-index --no-deps dist/quantirect-0.4.0a2-py3-none-any.whl
+.venv/bin/python -m pip install --no-index --no-deps dist/quantirect-0.4.0a3-py3-none-any.whl
 .venv/bin/quantirect --versao
 .venv/bin/quantirect painel
 ```
