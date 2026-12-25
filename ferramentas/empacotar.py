@@ -4,7 +4,7 @@ import hashlib,zipfile,sys,io
 R=Path(__file__).resolve().parents[1]
 NOME="Quantirect-0.4.0a3"
 ARQS={".gitattributes",".gitignore","README.md","DESIGN.md","AGENTS.md","Iniciar-Windows.cmd","Iniciar.sh","lean-toolchain",
-      "MANIFEST.in","setup.py","pyproject.toml","Quantirect-0.4.0a2.html"}
+      "LICENSE","NOTICE.md","MANIFEST.in","setup.py","pyproject.toml","Quantirect-0.4.0a2.html"}
 PASTAS={"quantirect","docs","crivoq","dist","evidencias","exemplos","ferramentas","goldens","integracao","referencias","tests"}
 IGNORAR={".lake","__pycache__",".git",".ipynb_checkpoints",".crivo","build",".venv"}
 def sha(dados):return hashlib.sha256(dados).hexdigest()
@@ -37,6 +37,10 @@ def pacote(dest):
     out=dest/(NOME+".zip")
     if out.exists():raise FileExistsError(out)
     itens=dict(arquivos())
+    for nome in ("LICENSE","NOTICE.md","integracao/Crivo/NOTICE.md",
+                 "crivoq/assets/dm-sans-OFL.txt","crivoq/assets/fraunces-OFL.txt"):
+        if nome not in itens or not itens[nome].read_bytes().strip():
+            raise ValueError("Aviso legal ausente ou vazio: "+nome)
     conferir_roda(itens)
     proibidos=("Crivo_Repasse","COTAHIST_M052024","dfp_cia_aberta_2023.zip","itr_cia_aberta_2024.zip","gabarito.json")
     if any(any(t in k for t in proibidos) for k in itens):

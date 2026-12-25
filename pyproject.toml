@@ -1,11 +1,19 @@
 [build-system]
-requires=["setuptools>=70","wheel"]
+requires=["setuptools>=77.0.3","wheel"]
 build-backend="setuptools.build_meta"
 [project]
 name="quantirect"
 version="0.4.0a3"
 description="Pesquisa local e reconciliação de simulações para juros e ações brasileiras."
 requires-python=">=3.11"
+license="LicenseRef-Proprietary AND ODbL-1.0 AND OFL-1.1"
+license-files=[
+    "LICENSE",
+    "NOTICE.md",
+    "integracao/Crivo/NOTICE.md",
+    "crivoq/assets/dm-sans-OFL.txt",
+    "crivoq/assets/fraunces-OFL.txt",
+]
 [project.urls]
 Repository="https://github.com/01110100chony/Quantirect"
 [project.scripts]

@@ -129,4 +129,10 @@ O corpo em `choices[0].message.content` deve ser uma string JSON com a única ch
 
 ## Recriar a entrega
 
-Com Python, setuptools 70 ou posterior e wheel no ambiente de construção, execute `python -m pip wheel . --no-index --no-deps --no-build-isolation -w dist` numa cópia limpa. O construtor inclui os módulos financeiros e as fontes Lean. Execute os testes de [VALIDACAO.md](VALIDACAO.md). `python ferramentas/empacotar.py ../entregas` confere os bytes da roda, os ZIPs antigos e cria um pacote novo. O script se recusa a substituir um arquivo existente. Rode em árvore limpa e revise os arquivos incluídos, pois dados particulares não devem entrar em exemplos, evidências ou testes.
+Com Python, setuptools 77.0.3 ou posterior e wheel no ambiente de construção, execute `python -m pip wheel . --no-index --no-deps --no-build-isolation -w dist` numa cópia limpa sem a roda histórica em `dist/`. O construtor inclui os módulos financeiros e as fontes Lean. Execute os testes de [VALIDACAO.md](VALIDACAO.md). `python ferramentas/empacotar.py ../entregas` confere os bytes da roda, os ZIPs antigos e cria um pacote novo. O script se recusa a substituir um arquivo existente. Rode em árvore limpa e revise os arquivos incluídos, pois dados particulares não devem entrar em exemplos, evidências ou testes.
+
+### Licenças nos pacotes
+
+A roda e a distribuição de fontes incluem a [licença do projeto](../LICENSE), os [avisos de terceiros](../NOTICE.md), a nota do Crivo e as duas licenças de fontes. Verifique os campos `License-Expression` e `License-File` em `METADATA` e `PKG-INFO`. No wheel, confira os arquivos em `.dist-info/licenses/`. A expressão usa `AND` para os diferentes materiais reunidos no pacote.
+
+O ZIP inclui LICENSE e NOTICE.md na raiz do produto. A roda histórica em `dist/` antecede esses metadados. Preserve o arquivo publicado. Para uma nova publicação, use uma nova versão e valide a roda reconstruída em uma cópia isolada.

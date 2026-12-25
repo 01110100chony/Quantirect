@@ -1,3 +1,4 @@
+include LICENSE NOTICE.md
 include lean-toolchain
 recursive-include integracao *
 recursive-include crivoq/assets *

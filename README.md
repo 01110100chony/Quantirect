@@ -1,5 +1,7 @@
 # Quantirect
 
+[![License: All Rights Reserved](docs/imagens/license.svg)](LICENSE)
+
 **Uma estratégia rendeu 91,72% em uma simulação. Isso é bom?**
 
 Com o Quantirect, você escreve uma regra de investimento em português e vê o que teria acontecido se a tivesse seguido no mercado brasileiro. Depois, pode mudar uma condição, comparar os resultados e voltar ao dia em que as duas histórias começaram a divergir.
@@ -9,6 +11,8 @@ Com o Quantirect, você escreve uma regra de investimento em português e vê o 
 ![Quantirect em uso. A serra reage ao cursor, o pesquisador escolhe uma hipótese, revisa o plano, confirma a simulação e explora o gráfico.](docs/imagens/quantirect.gif)
 
 *Gravação do painel local, com trechos de espera abreviados. [Ver a sequência em imagens estáticas](#por-dentro-do-quantirect).*
+
+O exemplo, as imagens e a demonstração usam dados da [base de preços e taxas](integracao/Crivo/data/), disponível sob a [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). [Fontes e créditos](NOTICE.md).
 
 ## O que 14 dias mudaram
 
@@ -80,3 +84,11 @@ O Quantirect guarda a regra, os dados usados e o registro das operações. Você
 - **Pesquisa** — [Origem dos dados](docs/DADOS.md) · [Estudos reproduzíveis](exemplos/dossies/) · [Medições de 11 sessões](evidencias/Sessoes.html) · [Piloto](docs/PILOTO.md)
 - **Desenvolvimento** — [Instalação, atalhos e reprodução](docs/PRIMEIROS_PASSOS.md) · [Notebook Python](exemplos/Quantirect.ipynb) · [SDK e linguagens de estratégia](docs/DESENVOLVIMENTO.md) · [Testes](docs/VALIDACAO.md)
 - **Arquitetura** — [Motor atual](docs/ARQUITETURA.md) · [Proposta de IA e agentes](docs/RFC_002_IA.md) · [Roadmap](docs/ROADMAP.md) · [Contribuição](AGENTS.md)
+
+## Licença e propriedade intelectual
+
+O Quantirect é software proprietário com todos os direitos reservados. Você pode consultar o código publicamente e executar o projeto no seu computador para avaliação pessoal, sem fins comerciais.
+
+Redistribuir, modificar, incorporar o código em outro produto, revendê-lo, sublicenciá-lo ou oferecê-lo como serviço ou API exige autorização expressa e por escrito dos titulares. O licenciamento comercial pode ser negociado separadamente.
+
+A [licença completa](LICENSE) preserva as permissões dos [termos do GitHub](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service), incluindo visualização e forks na plataforma, e as exceções legais. Bases de dados, fontes e outros componentes externos seguem seus [próprios termos](NOTICE.md).
