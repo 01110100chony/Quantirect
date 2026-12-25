@@ -15,7 +15,7 @@ O repositório reúne o produto da segunda alfa, o código dos motores, os model
 - O fluxo completo do painel passou nos seis cenários do teste de navegador com a roda instalada no Windows.
 - No Linux em WSL2, a árvore exportada pelo Git passou na verificação do manifesto, na instalação isolada do wheel e na conferência dos dossiês com Python 3.13.12. Os dois comandos informaram a mesma versão.
 
-A suíte Windows e as seis reproduções estritas com Lean seguem em execução.
+Na conferência do Windows, 113 testes da suíte e 4 reproduções estritas com Lean já haviam passado no momento deste registro. O clone público gerou um ZIP idêntico ao original e passou na instalação isolada.
 
 ## Continuidade
 
