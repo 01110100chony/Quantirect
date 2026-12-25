@@ -185,14 +185,15 @@ const catalog={
 let r=null, p=null, plan=null, key="", tab=0, busy=false, span=0, day="", comparison=null,
     timer=null, leanAvailable=false, before=null, compareTo=null, dois=false, filtrar=false;
 
-async function api(acao, params) {
+async function api(acao, params, preservarBytes = false) {
   if(off) throw Error("O aplicativo instalado permite executar este comando.");
   const req=params ? {method:"POST",headers:{"Content-Type":"application/json","X-Crivo":cfg.token},
       body:JSON.stringify(params)} : {};
   const res=await fetch("/api/"+acao,req);
-  const obj=await res.json();
+  const texto=await res.text();
+  const obj=JSON.parse(texto);
   if(!res.ok||obj.erro)throw Error(obj.erro||"Falha na solicitação local.");
-  return obj;
+  return preservarBytes ? {obj, texto} : obj;
 }
 
 function fast(){
@@ -1019,6 +1020,7 @@ function render() {
       "outline",
       3,
     ) +
+    (!off ? btn("asof", "AsOf Lab", "outline") : "") +
     btn("export", icon("save") + (off?" Estudo JSON":" Exportar ZIP"), "outline") +
     "</div></div>"+situacao();
   $("tabs").innerHTML = [
@@ -1128,6 +1130,84 @@ async function history(compare=false){
     studies.map(x=>card(x.titulo,[fontes[x.classe],cent(x.final_cent),x.id.slice(0,9)].join(" · "),compare?"other":"open",x.id,"clock")).join("")||
     "<p>Nenhum outro estudo salvo. Confirme e execute uma hipótese para registrar sua trajetória.</p>");
 }
+let asofRelatorio = null;
+function abrirAsof() {
+  const acoes = r.memoria.mercado === "acoes";
+  if (acoes) {
+    const p = r.plano;
+    modal("AsOf Lab · Inspeção temporal",
+      '<p>Consulte os documentos disponíveis no corte e a decisão registrada no estudo.</p>' +
+      '<label>Data ou horário ISO com fuso <input id="asof-corte" type="text" value="' +
+      h(day || p.politicas.periodo[0]) + '"></label><br>' +
+      '<label>Instrumento <select id="asof-simbolo">' +
+      p.dados.universo.map(s => '<option>' + h(s) + '</option>').join("") + '</select></label>' +
+      '<div class="actions">' + btn("asof-inspecionar", "Inspecionar corte", "solid") + '</div>' +
+      '<div id="asof-leitura" aria-live="polite"></div>');
+  } else {
+    modal("AsOf Lab · Cenários LTN", '<p>Compare calendários hipotéticos no estudo aberto. ' +
+      'A grade cobre as três regras de referência na base integral.</p>' +
+      btn("asof-planejar", "Revisar plano de cenários", "solid"));
+  }
+}
+async function carregarAsof(rota, params) {
+  return api("asof/" + rota, params, true);
+}
+async function inspecionarAsof() {
+  const dados = await carregarAsof("inspecionar", {
+    id: r.id, quando: $("asof-corte").value, simbolo: $("asof-simbolo").value
+  });
+  asofRelatorio = dados;
+  const x = dados.obj;
+  const d = x.documento, decisao = x.decisao;
+  const campos = d ? check("Documento disponível", d.fonte) +
+    check("Período e disponibilidade", d.periodo + " · " + d.disponivel_em) +
+    (d.conta ? check("Conta " + d.conta, d.demonstracao + " · recebido em " + d.recebido_em + " · " + d.convencao) : "") +
+    check("Lucro no período", d.lucro_brl == null ? "Ausente" : "R$ " + n(Number(d.lucro_brl), 0)) +
+    (d.acumulado_ano_brl ? check("Lucro acumulado no ano", "R$ " + n(Number(d.acumulado_ano_brl), 0)) : "") +
+    (decisao ? check("Decisão registrada", "Alvo " + (decisao.alvo_anterior_pb ?? "—") + " → " +
+      decisao.alvo_pb + " pb · quantidade planejada " + decisao.quantidade_planejada) +
+      check("Execução vinculada", decisao.execucoes.map(e => dt(e.dia) + " · " + e.q).join(", ") || "Sem negócio vinculado") :
+      check("Decisão", "Nenhuma decisão registrada nesse corte")) : check("Inspeção inconclusiva", x.motivo);
+  $("asof-leitura").innerHTML = check("Corte e classe", x.corte + " · " + (fontes[x.classe] || x.classe)) +
+    campos + x.avisos_do_recorte.map(a => check("Aviso do recorte", a)).join("") +
+    btn("asof-baixar", "Baixar inspeção JSON", "outline");
+}
+async function planejarAsof() {
+  const x = await api("asof/planejar", {id:r.id});
+  modal("AsOf Lab · Confirmação",
+    check("Estudo pai", x.estudo) +
+    check("Regra e critério", x.regra + " · " + x.criterio + " · " + x.politicas.custo_pb + " pb de custo") +
+    check("Grade", x.mascaras.length + " calendários · " + x.hipotese) +
+    details("Datas, máscaras e políticas confirmadas", {datas:x.datas, mascaras:x.mascaras, politicas:x.politicas}) +
+    details("ID completo do plano", x.id) +
+    btn("asof-executar", "Confirmar e calcular " + x.mascaras.length + " cenários", "solid", x.id));
+}
+async function executarAsof(id) {
+  const anterior = $("modal").innerHTML;
+  modal("AsOf Lab · Cenários LTN", '<p role="status">Conferindo os calendários no motor e na recontagem independente…</p>');
+  try {
+    asofRelatorio = await carregarAsof("executar", {id:r.id, confirmado:id});
+  } catch (e) {
+    modal("AsOf Lab · Confirmação", anterior);
+    throw e;
+  }
+  const x = asofRelatorio.obj;
+  const y = x.cenarios.find(v => v.mascara === x.testemunha);
+  modal("AsOf Lab · Cenários LTN",
+    check("Cobertura", x.cobertura.avaliados + " de " + x.cobertura.total + " calendários") +
+    check("Fonte e política", r.origem.fonte + " · " + x.plano.politicas.corte) +
+    check("Inversões do critério", x.inversoes + " · " +
+      (x.custo_minimo == null ? "Mínimo não estabelecido" : "mínimo de " + x.custo_minimo + " datas omitidas")) +
+    (y ? check("Primeiro efeito · máscara " + y.mascara,
+      "Entrada " + dt(y.primeira_entrada?.dia) + " · decisão " + dt(y.primeira_decisao?.dia) +
+      " · ordem " + dt(y.primeira_ordem?.dia) + " · saldo " + dt(y.primeiro_saldo_comparavel?.dia)) : "") +
+    check("Conferência", "Livro e recontagem em Python · Lean não executado") +
+    x.divergencias.map(d => check("Divergência · máscara " + d.mascara, d.motivo)).join("") +
+    table(["Máscara", "Omissões", "Excesso CDI", "Primeira compra"],
+      x.cenarios.map(v => row([h(v.mascara),h(v.custo),cent(v.excesso_cent),dt(v.primeira_compra)]))) +
+    btn("asof-baixar", "Baixar relatório JSON", "outline"));
+}
+
 async function perform(el){
   const a=el.dataset.a,v=el.dataset.v;
   switch(a){
@@ -1171,6 +1251,14 @@ async function perform(el){
     case "day":day=v;go(1);break;
     case "span":span=+v;render();break;
     case "csv":csv();break;
+    case "asof": abrirAsof();break;
+    case "asof-inspecionar": await inspecionarAsof();break;
+    case "asof-planejar": await planejarAsof();break;
+    case "asof-executar": await executarAsof(v);break;
+    case "asof-baixar":
+      if (asofRelatorio) download(new Blob([asofRelatorio.texto], {type:"application/json"}),
+        "Quantirect-AsOf-" + asofRelatorio.obj.id.slice(0,12) + ".json");
+      break;
     case "export":
       if(off)download(new Blob([db.canonicos?.[key]??JSON.stringify(r)],{type:"application/json"}),"estudo_"+r.id.slice(0,12)+".json");
       else await exportarZip(r);

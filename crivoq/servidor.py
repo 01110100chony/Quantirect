@@ -6,7 +6,7 @@ import shutil
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from urllib.parse import parse_qs,urlsplit
 from threading import BoundedSemaphore
-from . import Auditor, exemplos, __version__
+from . import Auditor, exemplos, asoflab
 from .pagina import html
 from .util import ler,bytes_json,exigir
 
@@ -59,7 +59,7 @@ def criar(pasta=".crivo",porta=0):
                 if path=="/":return self.enviar(html(token=token).encode(),tipo="text/html; charset=utf-8")
                 if path=="/favicon.ico":return self.enviar(b"",204)
                 if path=="/api/status":
-                    return self.enviar(dict(versao=__version__,lean=bool(shutil.which("lean") and shutil.which("lake"))))
+                    return self.enviar(dict(versao=asoflab.VERSAO,lean=bool(shutil.which("lean") and shutil.which("lake"))))
                 if path=="/api/exemplos":return self.enviar(dict(exemplos=exemplos()))
                 if path=="/api/historico":return self.enviar(dict(estudos=app.historico()))
                 id=parse_qs(u.query).get("id",[""])[0]
@@ -95,6 +95,21 @@ def criar(pasta=".crivo",porta=0):
                         e=app.executar(x["confirmado"],confirmado=x["confirmado"],lean=x["lean"])
                     finally:vagas.release()
                     return self.enviar(e)
+                if path=="/api/asof/inspecionar":
+                    exigir(set(x)=={"id","quando","simbolo"}, "Informe estudo, corte e instrumento.")
+                    return self.enviar(asoflab.inspecionar(app.obter(x["id"]), x["quando"], x["simbolo"]))
+                if path=="/api/asof/planejar":
+                    exigir(set(x)=={"id"}, "Informe o estudo pai.")
+                    return self.enviar(asoflab.planejar(app, app.obter(x["id"])))
+                if path=="/api/asof/executar":
+                    exigir(set(x)=={"id","confirmado"}, "Confirme o identificador completo do plano AsOf.")
+                    exigir(vagas.acquire(blocking=False), "Aguarde o encerramento da análise em andamento.")
+                    try:
+                        resultado=asoflab.executar(app, app.obter(x["id"]), x["confirmado"],
+                                                   confirmado=x["confirmado"])
+                    finally:
+                        vagas.release()
+                    return self.enviar(resultado)
                 if path=="/api/consultar":return self.enviar(app.consultar(x["id"],x["texto"]))
                 if path=="/api/comparar":
                     exigir(set(x) in ({"id","outro"},{"id","csv"}) and all(type(v) is str for v in x.values()),

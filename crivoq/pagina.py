@@ -1,7 +1,7 @@
 """Painel integrado. A edição portátil só lê estudos pré-calculados no próprio HTML."""
 from pathlib import Path
 
-from . import __version__
+from .asoflab.identidade import VERSAO
 from .conversa import exemplos
 from .util import bytes_json
 
@@ -27,7 +27,7 @@ def html(demo=None, token=""):
     carga = bytes_json(cfg).decode("utf8").replace("<", r"\u003c")
     return (
         ler("index.html")
-        .replace("<!--VERSAO-->", __version__)
+        .replace("<!--VERSAO-->", VERSAO)
         .replace("/*ESTILO*/", ler("app.css"))
         .replace("/*APLICATIVO*/", ler("app.js"))
         .replace("/*REDE*/", "'none'" if demo is not None else "'self'")

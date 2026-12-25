@@ -3,12 +3,13 @@ import argparse
 import json
 import webbrowser
 import sys
-from . import Auditor,__version__, exemplos, fontes
+from . import Auditor, exemplos, fontes
+from .asoflab.identidade import VERSAO
 from .util import exigir
 
 def main():
     ap=argparse.ArgumentParser(prog="quantirect",description="Quantirect · pesquisa e reconciliação histórica local")
-    ap.add_argument("--versao",action="version",version=__version__)
+    ap.add_argument("--versao",action="version",version=VERSAO)
     ap.add_argument("--pasta",default=".crivo",help="Espaço de pesquisa local")
     sub=ap.add_subparsers(dest="acao")
     s=sub.add_parser("painel",help="Abrir o aplicativo no navegador")
@@ -30,12 +31,19 @@ def main():
     sub.add_parser("historico")
     for nome,campo in [("consultar","texto"),("exportar","destino"),("comparar","outro")]:
         s=sub.add_parser(nome); s.add_argument("id"); s.add_argument(campo)
+    from .asoflab.cli import configurar
+    configurar(sub)
     a=ap.parse_args()
+    if a.acao=="asof":
+        if hasattr(sys.stdout, "reconfigure"):
+            sys.stdout.reconfigure(encoding="utf-8")
+        from .asoflab.cli import chamar
+        return chamar(a, imprimir)
     if a.acao in (None,"painel"):
         from .servidor import criar
         with criar(a.pasta,getattr(a,"porta",0)) as srv:
             url=f"http://127.0.0.1:{srv.server_port}/"
-            print("Quantirect",__version__,url,"• Ctrl+C para encerrar.",flush=True)
+            print("Quantirect",VERSAO,url,"• Ctrl+C para encerrar.",flush=True)
             if not getattr(a,"sem_abrir",False):webbrowser.open(url)
             try:srv.serve_forever()
             except KeyboardInterrupt:pass

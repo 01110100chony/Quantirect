@@ -17,6 +17,8 @@ A alfa 0.4.0a1 cobre o primeiro recorte do [ciclo de ordens](CICLO_ORDENS.md) e 
 - Experimento Rust isolado com Ciclo integral e filtrado, executável em lote com arquivos idênticos e depois medição da fronteira com Python. Comparar Python atual, Python otimizado e Rust na mesma máquina. Publicar entradas, código, latências, vazão, pico de memória e custo da integração. Impedir promoção com qualquer divergência econômica inexplicada. A referência de gestão da RFC é ganho de pelo menos 25% no tempo total ou 2× em lotes úteis, sem regressão relevante de memória. Reavaliar o limiar com a carga real da mesa.
 - Avaliar reescrita por API em frases públicas autorizadas, registrando preço por pedido, latência, recusas corretas, alteração de intenção e dados enviados. Preservar modo local e confirmação por plano.
 
+A candidata 0.4.0a3 integra o [AsOf Lab](ASOF_LAB.md) para inspeção documental e 28 calendários por regra. Grades completas, famílias independentes de agenda e sinal e novas provas seguem como experimentos separados.
+
 ## 0.5 · Mercado brasileiro e governança
 
 Priorizar cadastro histórico por emissor, ações que deixaram a bolsa, proventos e eventos societários versionados, referências oficiais licenciadas e calendário de conhecimento das revisões. Só habilitar o exemplo de cinco ações com Ibovespa, mínimo de liquidez por sessão e teto de 25% quando houver semântica explícita, séries e testes de ponta a ponta. Ampliar horizontes e análises de ações antes de interpretar diferenças econômicas.
