@@ -7,7 +7,7 @@ from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from urllib.parse import parse_qs,urlsplit
 from threading import BoundedSemaphore
 from . import Auditor, exemplos, asoflab
-from .pagina import html
+from .pagina import html, leitura_comparacao
 from .util import ler,bytes_json,exigir
 
 def criar(pasta=".crivo",porta=0):
@@ -114,7 +114,10 @@ def criar(pasta=".crivo",porta=0):
                 if path=="/api/comparar":
                     exigir(set(x) in ({"id","outro"},{"id","csv"}) and all(type(v) is str for v in x.values()),
                            "Informe dois estudos do histórico ou um estudo e um CSV.")
-                    return self.enviar(app.comparar(x["id"],x.get("outro"),csv=x.get("csv")))
+                    relatorio=app.comparar(x["id"],x.get("outro"),csv=x.get("csv"))
+                    if self.headers.get("X-Quantirect-Leitura") == "1":
+                        return self.enviar(dict(relatorio,leitura=leitura_comparacao(relatorio)))
+                    return self.enviar(relatorio)
             self.enviar({"erro":"Recurso indisponível"},404)
 
         def processar(self,post):

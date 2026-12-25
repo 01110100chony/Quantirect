@@ -1,5 +1,9 @@
 # Próximas entregas
 
+## Proposta transversal de IA
+
+A [RFC 002](RFC_002_IA.md) propõe começar com um provedor local, um remoto e ferramentas de leitura. As etapas seguintes cobrem intenção tipada, agentes em paralelo, ingestão assistida, provas em Lean e pesquisa com autonomia limitada. A proposta define critérios de aceite por etapa. A alocação em versões e as datas permanecem em aberto.
+
 ## 0.3.2 · Primeira revisão acompanhada
 
 - Executar o [protocolo de mesa](PILOTO.md) com memória independente, erro preparado e controle íntegro. Medir tempo total, falso alerta, explicação e reprodução. Preservar casos em que o resultado do produto está errado.

@@ -1,37 +1,73 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src /*REDE*/; img-src data:; base-uri 'none'; form-action 'none'">
-<meta name="color-scheme"  content="light"><title>Quantirect · Pesquisa e auditoria</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src /*REDE*/; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark">
+<title>Quantirect · Pesquisa e auditoria</title>
 <style>/*ESTILO*/</style>
 </head>
 <body>
-<header class="top">
- <div class="brand"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0d453e"/><path d="M9 24L16 16L21 21L31 10M11 31L17 25L21 29L31 19" stroke="#b7f3cb" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>Quantirect<span class="version"><!--VERSAO--></span></div>
- <span class="mode" id="mode"></span><div class="grow"></div>
- <button class="bare" data-a="history" id="hist"></button>
- <button class="solid" data-a="new" id="new">＋ Nova hipótese</button>
-</header>
-<div class="shell">
- <aside id="col">
-  <div class="ashead"><b id="asname">Assistente de pesquisa</b><button class="bare sm" data-a="help" id="help" aria-label="Como usar"></button></div>
-  <div id="talk" role="log" aria-live="polite"></div>
-  <div id="compose"><div id="fast"></div>
-   <form id="form"><textarea maxlength="8000" aria-label="Pedido ao Quantirect" rows="3" id="text" placeholder="Descreva sua hipótese ou pergunte sobre o estudo…"></textarea>
-    <div class="row"><button type="button" data-a="ideas" class="bare sm" id="ideas">Exemplos</button><div class="grow"></div><button type="submit" class="solid send" id="send" aria-label="Enviar"></button></div>
-   </form><div class="caption" id="foot"></div>
+<aside id="rail" aria-label="Espaço de pesquisa">
+  <div class="brand">
+    <svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" aria-hidden="true">
+      <circle cx="11.4" cy="11.5" r="8.7"/><path d="m6 14 4-4 3.2 3.2 7.6-8M15.4 16.6l5.7 5"/>
+    </svg>Quantirect
+    <button data-a="rail" class="square mobile" aria-label="Fechar menu" data-icon="close"></button>
   </div>
- </aside>
- <main id="main">
-  <div id="head"></div>
-  <nav id="tabs" aria-label="Análise"></nav>
-  <section id="body"></section>
-  <div id="print"></div>
-  <footer>Pesquisa histórica. Sinais simulados na amostra, sem envio de ordens ou previsão de retorno.</footer>
- </main>
-</div>
-<dialog id="dialog"><div class="row"><h2 id="modalname"></h2><div class="grow"></div><button class="bare" data-a="close" aria-label="Fechar">✕</button></div><div id="modal"></div></dialog>
+  <nav aria-label="Pesquisa">
+    <button data-a="new" class="create" data-icon="plus">Nova hipótese</button>
+    <button data-a="search" data-icon="search">Buscar <kbd>Ctrl K</kbd></button>
+    <button data-a="history" id="hist" data-icon="library">Estudos</button>
+    <button data-a="compare" data-icon="compare">Comparar</button>
+  </nav>
+  <div id="recent"></div>
+  <button data-a="help" class="help" data-icon="help">Ajuda <span class="version"><!--VERSAO--></span></button>
+</aside>
+<div id="shade" hidden></div>
+<main id="main">
+  <header id="top">
+    <button data-a="rail" id="toggle" class="square" aria-label="Alternar menu" aria-controls="rail" data-icon="sidebar"></button>
+    <span id="area">Pesquisa</span>
+    <div class="grow"></div>
+    <button id="mode" data-a="help"></button>
+    <button id="motion" data-a="motion" class="square"></button>
+  </header>
+  <div id="workspace">
+    <div id="head"></div>
+    <nav id="tabs" aria-label="Análise"></nav>
+    <section id="conversation" class="column">
+      <div id="welcome">
+        <div id="landscape" aria-hidden="true"></div>
+        <h1>Qual é a sua hipótese?</h1>
+      </div>
+      <div id="talk" role="log" aria-label="Conversa"></div>
+      <div id="review"></div>
+      <form id="form">
+        <textarea id="text" rows="2" maxlength="8000" aria-label="Pedido ao Quantirect" placeholder="Descreva a hipótese que você quer testar…"></textarea>
+        <div class="toolbar">
+          <div id="tools"></div>
+          <button type="submit" id="send" class="solid square" aria-label="Enviar" data-icon="up"></button>
+        </div>
+      </form>
+      <div id="fast"></div>
+    </section>
+    <section id="body"></section>
+  </div>
+</main>
+<dialog id="dialog" aria-labelledby="modalname">
+  <header class="between"><h2 id="modalname"></h2><button data-a="close" class="square" aria-label="Fechar" data-icon="close"></button></header>
+  <div id="modal"></div>
+  <p id="modalError" role="alert"></p>
+</dialog>
 <div id="msg" role="status" hidden></div>
-<script>const cfg=/*ENTRADA*/;</script><script>/*APLICATIVO*/</script>
+<template id="licencas"><!--LICENCAS--></template>
+<script>const cfg=/*ENTRADA*/;</script>
+<script>
+"use strict";
+(() => {
+/*APLICATIVO*/
+})();
+</script>
 </body></html>

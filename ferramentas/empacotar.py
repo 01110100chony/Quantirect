@@ -3,7 +3,7 @@ from pathlib import Path
 import hashlib,zipfile,sys,io
 R=Path(__file__).resolve().parents[1]
 NOME="Quantirect-0.4.0a3"
-ARQS={".gitattributes",".gitignore","README.md","AGENTS.md","Iniciar-Windows.cmd","Iniciar.sh","lean-toolchain",
+ARQS={".gitattributes",".gitignore","README.md","DESIGN.md","AGENTS.md","Iniciar-Windows.cmd","Iniciar.sh","lean-toolchain",
       "MANIFEST.in","setup.py","pyproject.toml","Quantirect-0.4.0a2.html"}
 PASTAS={"quantirect","docs","crivoq","dist","evidencias","exemplos","ferramentas","goldens","integracao","referencias","tests"}
 IGNORAR={".lake","__pycache__",".git",".ipynb_checkpoints",".crivo","build",".venv"}

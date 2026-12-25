@@ -12,6 +12,7 @@ with tempfile.TemporaryDirectory() as tmp, criar(tmp) as server:
             for w in (1366,390,320):
                 page=n.new_page(viewport={"width":w,"height":920})
                 page.set_default_timeout(120000)
+                expect.set_options(timeout=60000)
                 errs=[]
                 page.on("pageerror",lambda e:errs.append(str(e)))
                 page.on("console",lambda msg:errs.append(msg.text) if msg.type=="error" else None)
@@ -33,15 +34,28 @@ with tempfile.TemporaryDirectory() as tmp, criar(tmp) as server:
                     return r.value.json()
                 def run():
                     page.locator("#lean").uncheck()
+                    assert not page.locator("#lean").is_checked()
                     with page.expect_response(lambda resp:'/api/executar' in resp.url,timeout=120000) as r:
                         click("run")
                     assert r.value.ok,r.value.text()
                     expect(page.locator("#send")).to_be_enabled(timeout=120000)
                     check()
                     return r.value.json()
+                def example(index):
+                    if index == 11:
+                        click("ideas")
+                    with page.expect_response("**/api/propor") as result:
+                        click("prompt",index)
+                        assert page.locator("#text").input_value()
+                        assert page.locator("[data-a=run]").count()==0
+                        page.locator("#text").press("Enter")
+                    assert result.value.ok
+                    expect(page.locator("#send")).to_be_enabled()
+                    check()
+                    return result.value.json()
                 page.locator('[data-a=prompt]').first.wait_for()
                 check()
-                x=post("prompt",11)
+                x=example(11)
                 assert x["plano"]==None
                 assert not page.locator("[data-a=run]").count()
                 x=post("teto",35)
@@ -55,9 +69,10 @@ with tempfile.TemporaryDirectory() as tmp, criar(tmp) as server:
                     page.close()
                     continue
                 click("new")
-                post("prompt",0)
+                example(0)
                 u=run()
                 assert u["resumo"]["final_cent"]==19172109
+                click("tab","talk")
                 page.locator("#text").fill("Por que em 29/11/2019?")
                 page.locator("#send").click()
                 expect(page.locator("#talk")).to_contain_text("108.067,95")
@@ -66,6 +81,7 @@ with tempfile.TemporaryDirectory() as tmp, criar(tmp) as server:
                 from crivoq import reabrir
                 assert reabrir(download.value.path())["id"]==u["id"]
                 print("Exportação e reabertura confirmadas")
+                click("tab","result")
                 post("calendar")
                 v=run()
                 assert v["resumo"]["final_cent"]==18097092
@@ -85,6 +101,7 @@ with tempfile.TemporaryDirectory() as tmp, criar(tmp) as server:
                     text=page.locator("#body").inner_text()
                     assert "31/12/2025" in text and "Qual mudança" not in text and 'Só a agenda' not in text,text[:300]
                 print("ok calendario",w,flush=True)
+                click("back")
                 for tab in (1,2,3,4,0):
                     page.locator("#tabs button").nth(tab).click()
                     check()

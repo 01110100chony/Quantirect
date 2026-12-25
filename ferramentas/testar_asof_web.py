@@ -34,8 +34,10 @@ def main():
                     erros = []
                     page.on("pageerror", lambda erro: erros.append(str(erro)))
                     page.goto(f"http://127.0.0.1:{servidor.server_port}")
+                    if largura == 390:
+                        page.locator("#toggle").click()
                     page.locator("#hist").click()
-                    page.locator(f'[data-a="open"][data-v="{e["id"]}"]').click()
+                    page.locator(f'#modal [data-a="open"][data-v="{e["id"]}"]').click()
                     page.get_by_role("button", name="AsOf Lab", exact=True).click()
                     if largura == 390:
                         page.locator("#asof-corte").fill("2025-08-06")

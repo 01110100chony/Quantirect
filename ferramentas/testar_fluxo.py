@@ -200,7 +200,10 @@ class Painel:
         self.loc("#send").click()
 
     def aba(self, indice):
-        self.loc("#tabs button").nth(indice).click()
+        if indice==4:
+            self.loc('#tabs [data-a=compare]').click()
+        else:
+            self.botao("tab", ("result","book","risks","proof")[indice]).click()
 
     def executar(self, teto, formal):
         self.botao("new").click()
@@ -242,9 +245,14 @@ class Painel:
         return e
 
     def conferir(self, e, registro):
-        self.aba(3)
         partes = {}
         for nome, seletor in (("cabecalho", "#head"), ("chat", "#talk .chat:last-child"), ("auditoria", "#body")):
+            if nome=="chat":
+                self.botao("tab","talk").click()
+            elif nome=="auditoria":
+                self.aba(3)
+            else:
+                self.loc("#head summary").click()
             item = self.loc(f'{seletor} .situacao[data-estudo="{e["id"]}"]')
             item.wait_for(state="visible")
             texto = " ".join(item.inner_text().split())
@@ -278,6 +286,7 @@ class Painel:
         registro["download"] = dict(sha256=hashlib.sha256(arquivo.read_bytes()).hexdigest(), **leitura)
 
     def consultar(self, e, teto):
+        self.botao("tab","talk").click()
         for pergunta, marcadores in [
             ("O que ocorreu em 04/03/2024?", ["04/03/2024", "100.367,19" if teto == 35 else "100.410,38"]),
             ("Qual foi o último sinal?", ["03/03/2025", "SIMA3", "SIMB3", f"{teto},00%"]),
@@ -303,7 +312,9 @@ class Painel:
                                              primeira=d["primeiro_nav"]))
         self.botao("second").click()
         exigir(self.loc("#head .situacao").get_attribute("data-estudo") == b["id"], "Alternância incorreta")
-        exigir(self.loc("#talk .chat").last.locator(".situacao").get_attribute("data-estudo") == b["id"],
+        self.botao("tab","talk").click()
+        exigir(self.loc("#talk .situacao").last.get_attribute("data-estudo") == b["id"] and
+               self.loc(f'#talk .situacao:not([data-estudo="{b["id"]}"])').count()==0,
                "Chat de outro estudo")
 
 

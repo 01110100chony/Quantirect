@@ -1,94 +1,82 @@
-# Quantirect 0.4.0a3
+# Quantirect
 
-**Da hipótese em português ao dossiê de pesquisa.** O Quantirect testa uma regra, compara a carteira com uma referência, desafia o resultado e permite voltar ao dia de uma decisão. Funciona localmente com uma aplicação, um SDK Python e um diário por espaço de pesquisa.
+**Uma estratégia rendeu 91,72% em uma simulação. Isso é bom?**
 
-**Alfa de desenvolvimento.** O SDK traz [medição de tempo por etapa](docs/INSTRUMENTACAO.md) e um [simulador de compras por evento](docs/CICLO_ORDENS.md) com conferência em Lean. Os dois recursos são opcionais. A [conferência de sessão diária](docs/SESSAO_DIARIA.md) liga as primeiras compras de um estudo ao modelo formal sem alterar a estratégia. O uso por uma mesa ainda depende de avaliação humana e de ambiente.
+Com o Quantirect, você escreve uma regra de investimento em português e vê o que teria acontecido se a tivesse seguido no mercado brasileiro. Depois, pode mudar uma condição, comparar os resultados e voltar ao dia em que as duas histórias começaram a divergir.
 
-O [AsOf Lab](docs/ASOF_LAB.md) adiciona inspeção temporal do ITR e cenários de calendário LTN com confirmação separada. A demonstração offline continua sendo o registro congelado da alfa anterior.
+[Baixar a demonstração offline](https://github.com/01110100chony/Quantirect/raw/refs/heads/main/Quantirect-0.4.0a2.html) · [Rodar no computador](#como-experimentar) · [Explorar as telas](#por-dentro-do-quantirect) · [Guia de pesquisa](docs/GUIA.md)
 
-## Início rápido
+![Quantirect em uso. A serra reage ao cursor, o pesquisador escolhe uma hipótese, revisa o plano, confirma a simulação e explora o gráfico.](docs/imagens/quantirect.gif)
 
-Extraia a candidata e execute na raiz com Python 3.11 ou mais recente.
+*Gravação do painel local, com trechos de espera abreviados. [Ver a sequência em imagens estáticas](#por-dentro-do-quantirect).*
+
+## O que 14 dias mudaram
+
+Imagine que você começou 2019 com **R$ 100 mil**. A cada 21 dias de negociação, você olha para os juros. Se a taxa caiu pelo menos 0,10 ponto percentual nesse intervalo e está abaixo da média dos últimos 42 dias de negociação, sua regra manda aplicar 60% do dinheiro em títulos públicos de taxa fixa, as LTNs. O restante acompanha o CDI, uma referência de rendimento usada no Brasil.
+
+Na simulação histórica chamada **Ciclo**, você chegaria ao fim de 2025 com **R$ 191.721,09**. Acompanhando apenas o CDI, terminaria com R$ 183.000,81.
+
+![A carteira de Ciclo e o CDI entre 2019 e 2025. A estratégia termina à frente, mas o parecer pede cautela.](docs/imagens/03-resultado.png)
+
+Agora vem a pergunta que muda a leitura do gráfico. **E se a regra tivesse observado os juros e tomado decisões em datas um pouco diferentes?**
+
+Retiramos 14 datas do calendário da estratégia e mantivemos o CDI diário. Isso mudou os dias em que a regra podia comprar ou vender.
+
+| Mesma regra, mesmo capital inicial | Valor final | Retorno acumulado | Diferença para o CDI |
+|---|---:|---:|---:|
+| Calendário completo | R$ 191.721,09 | +91,72% | 8,72 pontos percentuais acima |
+| Calendário com 14 datas a menos | R$ 180.970,92 | +80,97% | 2,03 pontos percentuais abaixo |
+
+A carteira terminou com **R$ 10.750,17 a menos**. Ainda houve ganho, mas a vantagem sobre o CDI desapareceu. É por isso que você vê **RETER** na tela. A hipótese precisa de mais investigação antes de servir de base para uma decisão.
+
+![Comparação das duas curvas com o impacto final e a primeira diferença de patrimônio destacada em 29 de novembro de 2019.](docs/imagens/05-comparacao.png)
+
+## Por que naquele dia?
+
+A primeira diferença foi de apenas **R$ 12,88**. Para investigar, selecione **Investigar em A** e pergunte na conversa.
+
+> Por que em 29/11/2019?
+
+O Quantirect abre o registro da operação. A taxa de 6,27% foi observada no dia 27 e ficou disponível no dia 28, segundo a convenção da base. No dia 29, a regra vendeu os títulos. A carteira fechou com R$ 108.067,95 em caixa.
+
+![Livro de operações com a venda, o saldo de caixa e as datas de observação, disponibilidade e decisão.](docs/imagens/06-livro.png)
+
+Essa sequência importa. Uma simulação pode parecer excelente se usar uma informação que só seria publicada depois da compra. O [AsOf Lab](docs/ASOF_LAB.md) permite investigar o que já se sabia em determinada data e testar outros calendários.
+
+## Como experimentar
+
+**Para explorar sem instalar nada**, [baixe o HTML da demonstração](https://github.com/01110100chony/Quantirect/raw/refs/heads/main/Quantirect-0.4.0a2.html) e abra o arquivo no navegador. Ele funciona sem internet e traz dez estudos prontos. Comece em **Comparar calendários** para conferir o exemplo acima. O nome do arquivo preserva a versão dos estudos, 0.4.0a2.
+
+**Para testar sua própria ideia**, [baixe o projeto](https://github.com/01110100chony/Quantirect/archive/refs/heads/main.zip), extraia a pasta e use Python 3.11 ou superior. No Windows, abra `Iniciar-Windows.cmd`. Pelo terminal, rode na pasta do projeto
 
 ```sh
 python -m quantirect painel
 ```
 
-No Windows, também é possível abrir `Iniciar-Windows.cmd`. Para usar a demonstração offline, abra `Quantirect-0.4.0a2.html` no navegador.
+1. Escolha uma sugestão ou escreva uma regra. Experimente *Teste Ciclo em LTN com alvo de 60% e limite de 70%.*
+2. Confira o que o sistema entendeu, a origem dos dados, as datas e os custos. Use **Confirmar e simular** quando o plano estiver certo.
+3. Em **Resultado**, escolha **Testar outra agenda** e confirme o novo plano. O primeiro estudo fica guardado para comparação.
 
-## Escolha como começar
+O painel roda no seu computador e dispensa chave de IA. Ele entende um conjunto definido de instruções em português. Quando falta uma escolha, como o limite por ação, pode pedir esclarecimento. O motor calcula os resultados com regras determinísticas.
 
-| Se você quer… | Abra ou execute |
-|---|---|
-| Conhecer o produto sem instalar nada | [Demonstração interativa](Quantirect-0.4.0a2.html). Dez estudos pré-calculados, incluindo o piloto B3/CVM. |
-| Examinar sessões e tempos de execução | [Painel de evidências](evidencias/Sessoes.html) com 11 sessões e as medições da alfa. Abra a cópia local no navegador. |
-| Fazer sua própria simulação | Extraia todo o pacote. Com Python 3.11 ou mais recente, abra `Iniciar-Windows.cmd` ou rode `sh Iniciar.sh` no Linux. |
-| Revisar uma simulação com um analista | [Guia para a mesa](docs/GUIA.md) e [dossiês reproduzíveis](exemplos/dossies/) |
-| Trabalhar em Python | [Notebook](exemplos/Quantirect.ipynb) e [manual do SDK e das duas DSLs](docs/DESENVOLVIMENTO.md) |
-| Auditar a entrega | [Validação por requisito](docs/VALIDACAO.md), [fronteiras das provas](docs/GARANTIAS.md) e [dados](docs/DADOS.md) |
-| Continuar o desenvolvimento | [Decisões de arquitetura](docs/ARQUITETURA.md), [AGENTS.md](AGENTS.md) e [próximas entregas](docs/ROADMAP.md) |
+## Por dentro do Quantirect
 
-### Primeiro teste no aplicativo
+| [Formule a hipótese](docs/imagens/01-abertura.png) | [Revise o plano](docs/imagens/02-plano.png) |
+|:---:|:---:|
+| ![Abertura com a serra e exemplos de hipóteses](docs/imagens/01-abertura.png) | ![Plano com capital, datas, custos e confirmação](docs/imagens/02-plano.png) |
+| [Pergunte sobre uma operação](docs/imagens/07-pergunta.png) | [Desafie a estratégia](docs/imagens/09-adversario.png) |
+| ![Conversa sobre a venda de 29 de novembro](docs/imagens/07-pergunta.png) | ![Testes de sensibilidade a custos e calendário na aba Adversário](docs/imagens/09-adversario.png) |
 
-Escolha **Volatilidade mínima**. Responda **35% e saldo em caixa**. Restrinja a SIMA3 e SIMB3, reveja o plano e selecione **Confirmar e simular**. Pergunte **Por que em 04/03/2024?**. Abra a aba **Adversário** e exporte o estudo. Neste exercício os dados são sintéticos. O painel identifica a classe da base em cada estudo.
+[Revisão de uma variante](docs/imagens/04-variante.png) · [Trilha de evidências](docs/imagens/08-prova.png) · [Decisões de interface](DESIGN.md)
 
-Para apresentar um resultado histórico, abra **Ciclo · LTN** no HTML e clique em **Comparar calendários**. A recontagem mostra o efeito de retirar 14 sessões da agenda e preservar o CDI diário. Em **Prêmio · LTN**, veja quais fases de rebalanceamento resistiram ao teste.
+## Até onde confiar no resultado?
 
-## Ambiente local
+O Quantirect guarda a regra, os dados usados e o registro das operações. Você pode exportar o estudo para outra pessoa repetir a simulação e conferir onde os resultados coincidem ou divergem. O Lean 4 pode verificar propriedades específicas do cálculo. A [documentação das garantias](docs/GARANTIAS.md) explica o alcance dessas verificações.
 
-O núcleo exige apenas Python. A versão exercitada foi 3.12.10 no Windows e 3.12.12 no Linux x86-64. O comando abaixo roda direto da pasta extraída, sem instalar dependências da aplicação.
+**Versão 0.4.0a3 · alfa de pesquisa.** Há exemplos históricos, fictícios e mistos, identificados no painel. A base padrão de ações é fictícia. O exemplo de resultados trimestrais combina documentos reais e preços simulados. O Quantirect não envia ordens nem prevê retornos. A avaliação com usuários externos segue em aberto.
 
-```sh
-python -m quantirect painel
-```
+## Para quem quer ir mais fundo
 
-O servidor abre uma porta local aleatória em `127.0.0.1`. Se o navegador não abrir, copie a URL do terminal. Para encerrar, use Ctrl+C. A pasta de trabalho precisa ser gravável. O diário fica em `.crivo/pesquisa.sqlite3`. Para mudar o destino, use `python -m crivoq --pasta meu-estudo painel`. Separe clientes em diretórios diferentes. A instalação local é para um usuário de confiança.
-
-### Instalação do SDK e do comando quantirect
-
-Na raiz extraída, crie um ambiente virtual. No Windows, use `py -3` no lugar de `python` ao criar o ambiente e `.venv\Scripts\python.exe` e `.venv\Scripts\quantirect.exe` nos comandos seguintes.
-
-```sh
-python -m venv .venv
-.venv/bin/python -m pip install --no-index --no-deps dist/quantirect-0.4.0a3-py3-none-any.whl
-.venv/bin/quantirect --versao
-.venv/bin/quantirect painel
-```
-
-Escolha esse mesmo ambiente para os exemplos e o notebook. Somente a conversão em DataFrame exige pandas. O pacote não inclui Python, Lean, Lake, Jupyter, navegador ou modelo de linguagem. O chat padrão usa português controlado e dispensa credenciais.
-
-**Verificação formal.** Disponibilize `lean` e `lake` 4.19.0 no PATH. Com elan já instalado, use `elan toolchain install leanprover/lean4:v4.19.0`. A primeira compilação pode demorar e produzir um cache em uma pasta gravável. Sem a ferramenta, explore o resultado com o estado pendente. O botão de confirmação é obrigatório também nesse modo. As provas cobrem propriedades dos modelos e as verificações conferem instâncias finitas. [Veja o alcance por camada](docs/GARANTIAS.md).
-
-### Uso pelo Python
-
-```python
-import quantirect as q
-
-print(q.__version__)
-for exemplo in q.exemplos():
-    print(exemplo["texto"])
-```
-
-O projeto passou a se chamar **Quantirect**. O SDK anterior `crivoq` e o comando `crivo` continuam disponíveis. Os diretórios `.crivo`, os nomes das linguagens, os formatos dos dossiês e os identificadores históricos foram mantidos. Use um ambiente virtual novo para evitar sobrepor a instalação antiga.
-
-## Para reproduzir os exemplos
-
-Depois de instalar a roda e ativar o ambiente, execute na raiz extraída. O comando `quantirect` e `python -m quantirect` acessam a mesma interface.
-
-```sh
-quantirect exemplos
-python exemplos/auditor.py
-quantirect reproduzir exemplos/dossies/ciclo.zip --lean --estrito
-python -m unittest discover -s tests -v
-```
-
-No modo estrito, exija retorno zero e `integral: true` com ID e recibo idênticos. A reabertura offline apenas inspeciona o arquivo. Leia [Revisão, identidades e legado](docs/REVISAO.md) antes de registrar uma decisão.
-
-O piloto de maio de 2024 requer três arquivos externos autorizados para nova execução. Os nomes, os hashes e a política de importação ficam em [DADOS.md](docs/DADOS.md). O HTML e o dossiê permitem examinar o resultado sem esses arquivos. [Validação](docs/VALIDACAO.md) contém o comando completo para testar o wheel instalado fora do projeto.
-
-## Escopo desta versão
-
-- O produto pesquisa ações, LTN e Tesouro Direto dentro das regras e bases disponíveis. A base padrão de ações é fictícia. O exemplo ITR é misto. O piloto usa quatro códigos e preços brutos de um mês. A série de ações do Ibovespa e uma composição histórica integral ficam pendentes.
-- Sinais descrevem decisões simuladas nas datas exibidas. O Quantirect não envia ordens, não prevê retornos e não libera uma estratégia para investimento.
-- O aceite local documenta a conciliação de uma reprodução elegível. As identidades são declaradas. O diário e os dossiês podem conter dados confidenciais.
-- A alfa aguarda validação humana. Consulte as notas sobre [dados e componentes de terceiros](integracao/Crivo/NOTICE.md).
+- **Pesquisa** — [Origem dos dados](docs/DADOS.md) · [Estudos reproduzíveis](exemplos/dossies/) · [Medições de 11 sessões](evidencias/Sessoes.html) · [Piloto](docs/PILOTO.md)
+- **Desenvolvimento** — [Instalação, atalhos e reprodução](docs/PRIMEIROS_PASSOS.md) · [Notebook Python](exemplos/Quantirect.ipynb) · [SDK e linguagens de estratégia](docs/DESENVOLVIMENTO.md) · [Testes](docs/VALIDACAO.md)
+- **Arquitetura** — [Motor atual](docs/ARQUITETURA.md) · [Proposta de IA e agentes](docs/RFC_002_IA.md) · [Roadmap](docs/ROADMAP.md) · [Contribuição](AGENTS.md)

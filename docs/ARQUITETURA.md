@@ -1,5 +1,7 @@
 # Decisões de arquitetura · RFC 001
 
+A [RFC 002 sobre IA e pesquisa multiagente](RFC_002_IA.md) descreve a evolução proposta para provedores, ferramentas, ingestão assistida e verificação formal. O fluxo abaixo descreve a implementação atual.
+
 A alfa 0.4.0a2 preserva os núcleos da 0.3.2rc1. O SDK oferece [instrumentação](INSTRUMENTACAO.md), [ciclo de ordens](CICLO_ORDENS.md) e [conferência de uma sessão de compras](SESSAO_DIARIA.md). O adaptador de sessão só lê os registros após a simulação.
 
 **Decisão de produto.** A unidade entregue ao pesquisador é um estudo reproduzível que aponta para um plano confirmado. A primeira pergunta comercial é se o analista consegue localizar uma diferença, explicá-la e repetir a investigação com menos trabalho. O piloto humano ainda precisa medir esse benefício.
