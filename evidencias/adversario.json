@@ -1,0 +1,1240 @@
+{
+  "ciclo": {
+    "estudo": "a02a36127a0366bdde361e6309510a3d8df00a377da2992b2db3b3a69299cb25",
+    "vinculo": {
+      "estado": "PASSOU",
+      "memoria_sha256": "5921d07259af5ca84973e803c4fa231c59f832b883a2d63a358b4c20e7754455",
+      "sessoes": 1760
+    },
+    "critica": [
+      {
+        "detalhe": "Curva de juros conferida por data.",
+        "estado": "PASSOU",
+        "evidencia": "4418282c01a71ce2b86ee2974987cf23c6e5919a228afad38ecbb88cf60c80cc",
+        "tema": "Referência • CDI"
+      },
+      {
+        "detalhe": "Elevar um pb na série de sinal após o corte, mantendo os PUs. Corte em 2022-07-01, 880 registros alterados. O histórico anterior permaneceu igual neste teste.",
+        "estado": "PASSOU",
+        "evidencia": "af62dbb24cc2313a5583be200638a0ff0a93c9e3a0a47d1e25b500f2599deaac",
+        "tema": "Antecipação de informação"
+      },
+      {
+        "detalhe": "A tarifa passa de 2 para 12 pontos-base por lado. Variação final de R$ -4546,70.",
+        "estado": "SIMULADO",
+        "evidencia": "3c48d836cbe05cc8a9db91779367d36b8fae8c5aa3d1fd29abd41918c4374d53",
+        "tema": "Tarifa de 12 pb"
+      },
+      {
+        "detalhe": "A primeira decisão passa para a sessão seguinte. As observações são preservadas. Variação final de R$ +2221,55.",
+        "estado": "SIMULADO",
+        "evidencia": "47e892fcf4b3452ef2e8c6b47c2e11ef1601b62dbea9086b67803631044d78ac",
+        "tema": "Agenda deslocada"
+      },
+      {
+        "detalhe": "A defasagem passa de 2 para 3. A agenda é mantida. Variação final de R$ +3698,50.",
+        "estado": "SIMULADO",
+        "evidencia": "2e602c3e432cec8bad5f9370b7454dd1e275e0a8b6ac6bf6b4c451da317dd726",
+        "tema": "Sinal com atraso de 3 sessões"
+      },
+      {
+        "detalhe": "Excesso contra CDI de +8.72 p.p. na agenda completa para -2.03 p.p. com 14 datas removidas na agenda e no sinal. Recontagem independente em Python.",
+        "estado": "FRAGIL",
+        "evidencia": "7d36a24cf979f998d46ccf3d3a8f8b43f035e99504899c6b0bdaa81a5991ff72",
+        "tema": "Calendário"
+      },
+      {
+        "detalhe": "85 datas confrontadas com a disponibilidade adotada. O preço de execução é uma aproximação retrospectiva.",
+        "estado": "CONFERIDO",
+        "evidencia": "99dc07b39b3093a62916cba5fadd7d57caa44e6b46af86ca00ad8aed2b384514",
+        "tema": "Corte das decisões"
+      },
+      {
+        "detalhe": "0 operações acima de 1% do volume ou sem cobertura. Sem teste de fila de execução.",
+        "estado": "DESCRITIVO",
+        "evidencia": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "tema": "Liquidez"
+      },
+      {
+        "detalhe": "12 de 21 fases superaram CDI entre 2023 e 2025. Carteira herdada do período anterior. Seleção retrospectiva.",
+        "estado": "FRAGIL",
+        "evidencia": "8128c406ff917f8345e1cda696336fb8cca01cd92bf96c8b11914b2ae8f8df43",
+        "tema": "Dia de rebalanceamento"
+      },
+      {
+        "detalhe": "6 variações incluindo a original. Sharpe deflacionado 0.559. PBO de 58.6% em 70 partições válidas. Estimativas condicionais a essa grade.",
+        "estado": "DESCRITIVO",
+        "evidencia": "2629311a4910a176448579b9ee2a6dd82199c8d87c13d0b51e6628b2dd8db979",
+        "tema": "Seleção de parâmetros"
+      },
+      {
+        "detalhe": "3 janelas com seleção pelo histórico anterior e reinício em caixa. Os anos de teste já são conhecidos.",
+        "estado": "RETROSPECTIVO",
+        "evidencia": "0f1bb4c8f2cb620f71207813436496a0e06390dfea136886703804b90742f803",
+        "tema": "Janelas anuais"
+      },
+      {
+        "detalhe": "O resultado usa a amostra escolhida. Não corrige o número de hipóteses testadas fora do diário. Exija um corte registrado antes da avaliação e análise de janelas sucessivas.",
+        "estado": "LACUNA",
+        "evidencia": "030fedbb4f601380768e2907238073e7f28f318faf51927f881128b32bc4d67e",
+        "tema": "Seleção e sobreajuste"
+      }
+    ]
+  },
+  "premio": {
+    "estudo": "a3ffe4938078aefaa7b39ccbe6a96a7598a2db6d38d3616ce16d7abd5dd36e9a",
+    "vinculo": {
+      "estado": "PASSOU",
+      "memoria_sha256": "b585d7026d36dfad0f554d5885b54c35368a3ce14ec243f7fdaebba81da26c52",
+      "sessoes": 1760
+    },
+    "critica": [
+      {
+        "detalhe": "Curva de juros conferida por data.",
+        "estado": "PASSOU",
+        "evidencia": "4418282c01a71ce2b86ee2974987cf23c6e5919a228afad38ecbb88cf60c80cc",
+        "tema": "Referência • CDI"
+      },
+      {
+        "detalhe": "Elevar um pb na série de sinal após o corte, mantendo os PUs. Corte em 2022-07-01, 880 registros alterados. O histórico anterior permaneceu igual neste teste.",
+        "estado": "PASSOU",
+        "evidencia": "adc60aab341137a7c0b2aad6833fb14de1b87ec9c9da4d85e0efb2046f01c6f6",
+        "tema": "Antecipação de informação"
+      },
+      {
+        "detalhe": "A tarifa passa de 4 para 14 pontos-base por lado. Variação final de R$ -1053,36.",
+        "estado": "SIMULADO",
+        "evidencia": "5e7e2a78abb275d493fd84d4b744fa86d0aef4a05fef19790271dca9ce88021f",
+        "tema": "Tarifa de 14 pb"
+      },
+      {
+        "detalhe": "A primeira decisão passa para a sessão seguinte. As observações são preservadas. Variação final de R$ -1132,38.",
+        "estado": "SIMULADO",
+        "evidencia": "451a27a6b7a5bd52f3cebdb14186ad3e29db0f102f51071317ed72332bf23c36",
+        "tema": "Agenda deslocada"
+      },
+      {
+        "detalhe": "A defasagem passa de 2 para 3. A agenda é mantida. Variação final de R$ -201,27.",
+        "estado": "SIMULADO",
+        "evidencia": "a6bffdcf8a1f276074d28791e9f5daf206ea9b08cba0cb75cdfc538eeb7cb95a",
+        "tema": "Sinal com atraso de 3 sessões"
+      },
+      {
+        "detalhe": "Excesso contra CDI de +2.70 p.p. na agenda completa para +3.28 p.p. com 14 datas removidas na agenda e no sinal. Recontagem independente em Python.",
+        "estado": "MESMO_SINAL",
+        "evidencia": "fe7567e41b286bd6cf2908a94cdceabb469875fd43f611e7eff79d89a54c3845",
+        "tema": "Calendário"
+      },
+      {
+        "detalhe": "85 datas confrontadas com a disponibilidade adotada. O preço de execução é uma aproximação retrospectiva.",
+        "estado": "CONFERIDO",
+        "evidencia": "3ceb9d310e83f9b72b54fc2e825b17293791f2b138860c00a3b05524d77ebd9a",
+        "tema": "Corte das decisões"
+      },
+      {
+        "detalhe": "0 operações acima de 1% do volume ou sem cobertura. Sem teste de fila de execução.",
+        "estado": "DESCRITIVO",
+        "evidencia": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "tema": "Liquidez"
+      },
+      {
+        "detalhe": "3 de 21 fases superaram CDI entre 2023 e 2025. Carteira herdada do período anterior. Seleção retrospectiva.",
+        "estado": "FRAGIL",
+        "evidencia": "fb64d6f93ed99f8f0882d6997354fb965817eb9c1abc311ad3993da84189d4dc",
+        "tema": "Dia de rebalanceamento"
+      },
+      {
+        "detalhe": "6 variações incluindo a original. Sharpe deflacionado 0.510. PBO de 9.5% em 70 partições válidas. Estimativas condicionais a essa grade.",
+        "estado": "DESCRITIVO",
+        "evidencia": "cc1fd295a044a939e52197ebdcd943eebb3b1ff90626080ad8ca2ec1095e6777",
+        "tema": "Seleção de parâmetros"
+      },
+      {
+        "detalhe": "3 janelas com seleção pelo histórico anterior e reinício em caixa. Os anos de teste já são conhecidos.",
+        "estado": "RETROSPECTIVO",
+        "evidencia": "7a7442eee95e43b22dab1dd7aa58bd564e5f007a199f022235cfdcf97b32cb80",
+        "tema": "Janelas anuais"
+      },
+      {
+        "detalhe": "O resultado usa a amostra escolhida. Não corrige o número de hipóteses testadas fora do diário. Exija um corte registrado antes da avaliação e análise de janelas sucessivas.",
+        "estado": "LACUNA",
+        "evidencia": "04ff69dd90f45a8f9ccb2c1b8d187a0c32eed208fb9f163f1c9b4ae64d131862",
+        "tema": "Seleção e sobreajuste"
+      }
+    ]
+  },
+  "contraria": {
+    "estudo": "2b0cc0f35b91c2fa27226d084fc61ad49abc62327d61118750618e00a8ab9075",
+    "vinculo": {
+      "estado": "PASSOU",
+      "memoria_sha256": "0f04889c242da178cbc9efce72640aa43a6678226430b2ab4f8cd79780f4546c",
+      "sessoes": 1760
+    },
+    "critica": [
+      {
+        "detalhe": "Curva de juros conferida por data.",
+        "estado": "PASSOU",
+        "evidencia": "4418282c01a71ce2b86ee2974987cf23c6e5919a228afad38ecbb88cf60c80cc",
+        "tema": "Referência • CDI"
+      },
+      {
+        "detalhe": "Elevar um pb na série de sinal após o corte, mantendo os PUs. Corte em 2022-07-01, 880 registros alterados. O histórico anterior permaneceu igual neste teste.",
+        "estado": "PASSOU",
+        "evidencia": "8c4f9aa6b87fd39f53ddab2910f37fa1ce12ed66c711f2f0bbd15f0844c89ae3",
+        "tema": "Antecipação de informação"
+      },
+      {
+        "detalhe": "A tarifa passa de 3 para 13 pontos-base por lado. Variação final de R$ -1637,81.",
+        "estado": "SIMULADO",
+        "evidencia": "711193680124bc5e33a51187d582b39c33509978711e57f9d211956fa7d3d92b",
+        "tema": "Tarifa de 13 pb"
+      },
+      {
+        "detalhe": "A primeira decisão passa para a sessão seguinte. As observações são preservadas. Variação final de R$ +398,27.",
+        "estado": "SIMULADO",
+        "evidencia": "bbebd09191fdabf1be4f934b83d2c1510092c3e54a7d307d121adc28cbb0fa16",
+        "tema": "Agenda deslocada"
+      },
+      {
+        "detalhe": "A defasagem passa de 3 para 4. A agenda é mantida. Variação final de R$ +978,77.",
+        "estado": "SIMULADO",
+        "evidencia": "c58be6e9a3f8d7ff9a42efcd05745c4eb760d7d5cbfd4c6878c7cdbfacb7d539",
+        "tema": "Sinal com atraso de 4 sessões"
+      },
+      {
+        "detalhe": "Excesso contra CDI de -6.71 p.p. na agenda completa para -5.55 p.p. com 14 datas removidas na agenda e no sinal. Recontagem independente em Python.",
+        "estado": "MESMO_SINAL",
+        "evidencia": "bd0a97287e3e0b2c8be5e7dbcf1faa14d8344d1a8a3ec8c333ec6a6a02ccae05",
+        "tema": "Calendário"
+      },
+      {
+        "detalhe": "177 datas confrontadas com a disponibilidade adotada. O preço de execução é uma aproximação retrospectiva.",
+        "estado": "CONFERIDO",
+        "evidencia": "8eae4bb3af45e6ea5d6fea9efb1d604ac6696df011295e42f4cad9e1d8f4303c",
+        "tema": "Corte das decisões"
+      },
+      {
+        "detalhe": "0 operações acima de 1% do volume ou sem cobertura. Sem teste de fila de execução.",
+        "estado": "DESCRITIVO",
+        "evidencia": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "tema": "Liquidez"
+      },
+      {
+        "detalhe": "0 de 10 fases superaram CDI entre 2023 e 2025. Carteira herdada do período anterior. Seleção retrospectiva.",
+        "estado": "FRAGIL",
+        "evidencia": "92d01119d1fe48ff472e244ac05679daf79c2b35f0e8747777349ad65259d2d2",
+        "tema": "Dia de rebalanceamento"
+      },
+      {
+        "detalhe": "6 variações incluindo a original. Sharpe deflacionado 0.148. PBO de 21.4% em 70 partições válidas. Estimativas condicionais a essa grade.",
+        "estado": "DESCRITIVO",
+        "evidencia": "5994cb18638944f49e693f23335b7a146aff03e5bd60fd2f2577f8aa71c05d03",
+        "tema": "Seleção de parâmetros"
+      },
+      {
+        "detalhe": "3 janelas com seleção pelo histórico anterior e reinício em caixa. Os anos de teste já são conhecidos.",
+        "estado": "RETROSPECTIVO",
+        "evidencia": "1c1d6fa1734eeb81954470bc909048358ed9d350e38239c3ba53acee77ce6c80",
+        "tema": "Janelas anuais"
+      },
+      {
+        "detalhe": "O resultado usa a amostra escolhida. Não corrige o número de hipóteses testadas fora do diário. Exija um corte registrado antes da avaliação e análise de janelas sucessivas.",
+        "estado": "LACUNA",
+        "evidencia": "fe810e019f3d0249961166dd872508187db8cf69c492a6f4c88d430f2a9d7b21",
+        "tema": "Seleção e sobreajuste"
+      }
+    ]
+  },
+  "tesouro": {
+    "estudo": "791e692d11421711dec92c11284544b337ef930ad8db57e4761e2e9640fd9112",
+    "vinculo": {
+      "estado": "PASSOU",
+      "memoria_sha256": "bc11fc849f8c136c73d34b4a54c3c6074481671b715937ce6b5ace85c0400979",
+      "sessoes": 1745
+    },
+    "critica": [
+      {
+        "detalhe": "Curva de juros conferida por data.",
+        "estado": "PASSOU",
+        "evidencia": "ac29fbb9a330470edf51fc532ca0963386faf7c7b949276e0028c6331967b3cc",
+        "tema": "Referência • Selic"
+      },
+      {
+        "detalhe": "Elevar um pb na série de sinal após o corte, mantendo os PUs. Corte em 2022-07-05, 872 registros alterados. O histórico anterior permaneceu igual neste teste.",
+        "estado": "PASSOU",
+        "evidencia": "85bc980433de3eb53e655a098a5bd0fa3accfa60f850973c4334fa74803b45f7",
+        "tema": "Antecipação de informação"
+      },
+      {
+        "detalhe": "A tarifa passa de 2 para 12 pontos-base por lado. Variação final de R$ -3829,48.",
+        "estado": "SIMULADO",
+        "evidencia": "5a972945d7202d2d61b01190136380a12bad1e7b24ca11734020fdcd293d32eb",
+        "tema": "Tarifa de 12 pb"
+      },
+      {
+        "detalhe": "A primeira decisão passa para a sessão seguinte. As observações são preservadas. Variação final de R$ -1261,25.",
+        "estado": "SIMULADO",
+        "evidencia": "39c8d1d03db5fa4d3cc83cadec5639f768e19145295f3b6c1cb5f09b96a24d4d",
+        "tema": "Agenda deslocada"
+      },
+      {
+        "detalhe": "A defasagem passa de 2 para 3. A agenda é mantida. Variação final de R$ +11864,53.",
+        "estado": "SIMULADO",
+        "evidencia": "d6e7bd8342ac81fa35ec063c2e4d1a48360f4bbbfefac2d968bd8cd2afe2da9f",
+        "tema": "Sinal com atraso de 3 sessões"
+      },
+      {
+        "detalhe": "85 datas confrontadas com a disponibilidade adotada. O preço de execução é uma aproximação retrospectiva.",
+        "estado": "CONFERIDO",
+        "evidencia": "ec92dbd4dd810dcca864a14bfd355c19178879ef2460a87c5f968a1795808e49",
+        "tema": "Corte das decisões"
+      },
+      {
+        "detalhe": "15 de 21 fases superaram Selic entre 2023 e 2025. Carteira herdada do período anterior. Seleção retrospectiva.",
+        "estado": "FRAGIL",
+        "evidencia": "b5511a930ba6ca5cd71f68917fb8aa63a1124668741b60f627b1f68bd3aafd0a",
+        "tema": "Dia de rebalanceamento"
+      },
+      {
+        "detalhe": "6 variações incluindo a original. Sharpe deflacionado 0.120. PBO de 4.3% em 70 partições válidas. Estimativas condicionais a essa grade.",
+        "estado": "DESCRITIVO",
+        "evidencia": "926f18e151b47e57f2f613cf894bece78560f75a2f18eab1c30d6b0cce35d6bb",
+        "tema": "Seleção de parâmetros"
+      },
+      {
+        "detalhe": "3 janelas com seleção pelo histórico anterior e reinício em caixa. Os anos de teste já são conhecidos.",
+        "estado": "RETROSPECTIVO",
+        "evidencia": "b54889603ce0d610977956c2bf13ff2ce1a41b8adb6d85dcf3e9fbda4ef80d16",
+        "tema": "Janelas anuais"
+      },
+      {
+        "detalhe": "O resultado usa a amostra escolhida. Não corrige o número de hipóteses testadas fora do diário. Exija um corte registrado antes da avaliação e análise de janelas sucessivas.",
+        "estado": "LACUNA",
+        "evidencia": "5007361e072fd980e9097c64dae8ce6bc57b6c1076637777d6ac77139dc0df85",
+        "tema": "Seleção e sobreajuste"
+      }
+    ]
+  },
+  "momentum": {
+    "estudo": "27531ca11872ed78c88754ca8a42f8e190e7146dc48b7fb838620f993919bbc3",
+    "vinculo": {
+      "estado": "PASSOU",
+      "memoria_sha256": "5dd6cf6de5f465593792f3d4f0dbaafb0eb99696ac3fc60c0c93de4bc280cce2",
+      "sessoes": 320
+    },
+    "critica": [
+      {
+        "detalhe": "Referência equiponderada conferida de forma independente em 320 pregões, com 21 negócios e 0 pendências.",
+        "estado": "PASSOU",
+        "evidencia": "b6db49f58aab0316367583c49391e72b95e0defb0e6938de798a1999b391fa49",
+        "tema": "Referência • Equiponderada"
+      },
+      {
+        "detalhe": "Remover toda publicação posterior ao corte. Corte em 2025-02-14, 8 registros alterados. O histórico anterior permaneceu igual neste teste.",
+        "estado": "PASSOU",
+        "evidencia": "40992d322f7b00cfea638217174113cfae4bea3d92a35a773bc5db82fc3ad627",
+        "tema": "Antecipação de informação"
+      },
+      {
+        "detalhe": "A tarifa passa de 2 para 12 pontos-base por lado. Variação final de R$ -1286,12.",
+        "estado": "SIMULADO",
+        "evidencia": "8c2d554d5332a9b19001894b3669002aba6d40cb560227a513861abbe5d90869",
+        "tema": "Tarifa de 12 pb"
+      },
+      {
+        "detalhe": "O deslizamento passa de 5 para 15 pontos-base. Variação final de R$ -1234,16.",
+        "estado": "SIMULADO",
+        "evidencia": "23e13793720432029d1b44123aae74d69d7ae282672d2e7baec124282e78eaec",
+        "tema": "Deslizamento de 15 pb"
+      },
+      {
+        "detalhe": "2024-02-02 • Abertura de SIMA3 elevada em 3%, com aumento mínimo de um centavo. Fechamento preservado. Variação final de R$ -934,96.",
+        "estado": "SIMULADO",
+        "evidencia": "4c3a9018f95813390062cdb438378100a75f2209def2f87ba1fa2abe9a564055",
+        "tema": "Primeira compra mais cara"
+      },
+      {
+        "detalhe": "32 de 41 operações acima de 1% do volume financeiro diário ou sem volume. Volume do dia não garante liquidez na abertura.",
+        "estado": "REVISAR",
+        "evidencia": "67c61f8b8f340179f712c8ed489a8776e91c468958584c5c19ea6a330124a2d9",
+        "tema": "Liquidez"
+      },
+      {
+        "detalhe": "0 leituras com disponibilidade registrada confrontadas com o corte. Datas declaradas pela fonte são premissas.",
+        "estado": "SEM_LEITURAS",
+        "evidencia": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "tema": "Revisões contábeis"
+      },
+      {
+        "detalhe": "Universo da amostra. Falta cadastro completo com inclusões, saídas e classes por emissor.",
+        "estado": "LACUNA",
+        "evidencia": "41ef8137ae74f9c442c341c8d247e46bd9ac1b8c891d939811795f0fe08daa77",
+        "tema": "Viés de sobrevivência"
+      },
+      {
+        "detalhe": "Com até 2 papéis o saldo seria de R$ 104497,66.",
+        "estado": "SIMULADO",
+        "evidencia": "d22888ce57074764ff47176cbac206c114470481d9127f58f437d1eaafe28ef2",
+        "tema": "Número de ativos"
+      },
+      {
+        "detalhe": "O resultado usa a amostra escolhida. Não corrige o número de hipóteses testadas fora do diário. Exija um corte registrado antes da avaliação e análise de janelas sucessivas.",
+        "estado": "LACUNA",
+        "evidencia": "8b594247f62af3ef51edd6c7aac9203bf132d3f8e2bd2c2293f2c4fbbe6545df",
+        "tema": "Seleção e sobreajuste"
+      }
+    ]
+  },
+  "qualidade": {
+    "estudo": "709e6563f2e5eed914542db43fede2c1bcb22d0b8680db814c78c6507d0da1e1",
+    "vinculo": {
+      "estado": "PASSOU",
+      "memoria_sha256": "29cee8bb6f1ca77cfee1ea99c39055cda946c29d7020a08c5df432b07c471f3a",
+      "sessoes": 320
+    },
+    "critica": [
+      {
+        "detalhe": "Referência equiponderada conferida de forma independente em 320 pregões, com 22 negócios e 0 pendências.",
+        "estado": "PASSOU",
+        "evidencia": "ebf43df6b092fdccb27a03584f7eb9293564b4981251c67202d2637df030e9bb",
+        "tema": "Referência • Equiponderada"
+      },
+      {
+        "detalhe": "Remover toda publicação posterior ao corte. Corte em 2025-02-14, 8 registros alterados. O histórico anterior permaneceu igual neste teste.",
+        "estado": "PASSOU",
+        "evidencia": "03b527a871bf3d44fd5617454ada27f9af4d40c477fb1089686682b02e03b743",
+        "tema": "Antecipação de informação"
+      },
+      {
+        "detalhe": "A tarifa passa de 3 para 13 pontos-base por lado. Variação final de R$ -2912,59.",
+        "estado": "SIMULADO",
+        "evidencia": "29e25961eb4fabbd7ca49b2f554318e113e8ecd13ed136edd32009fa30783595",
+        "tema": "Tarifa de 13 pb"
+      },
+      {
+        "detalhe": "O deslizamento passa de 8 para 18 pontos-base. Variação final de R$ -2933,16.",
+        "estado": "SIMULADO",
+        "evidencia": "6e852e15ebc542a27227c5a610d8e55ea1eefd78e11f8ff26c5da0470f9e95e2",
+        "tema": "Deslizamento de 18 pb"
+      },
+      {
+        "detalhe": "2024-01-23 • Abertura de SIMF3 elevada em 3%, com aumento mínimo de um centavo. Fechamento preservado. Variação final de R$ -813,13.",
+        "estado": "SIMULADO",
+        "evidencia": "a43745ca036ee51e14a5fcf100293b54c2f1c1ffc11d2c855f618db3d22ef5bf",
+        "tema": "Primeira compra mais cara"
+      },
+      {
+        "detalhe": "71 de 132 operações acima de 1% do volume financeiro diário ou sem volume. Volume do dia não garante liquidez na abertura.",
+        "estado": "REVISAR",
+        "evidencia": "8e9e98ab041518b9c3fb33e0c5c8d2f5671797a2dccc6ee2d9b73df0e17a2ce5",
+        "tema": "Liquidez"
+      },
+      {
+        "detalhe": "1478 leituras com disponibilidade registrada confrontadas com o corte. Datas declaradas pela fonte são premissas.",
+        "estado": "CONFERIDO",
+        "evidencia": "8132af504b1aff82c0b4353c016cafd1d58db1323c9b17dfa54f0307626890bd",
+        "tema": "Revisões contábeis"
+      },
+      {
+        "detalhe": "Universo da amostra. Falta cadastro completo com inclusões, saídas e classes por emissor.",
+        "estado": "LACUNA",
+        "evidencia": "41ef8137ae74f9c442c341c8d247e46bd9ac1b8c891d939811795f0fe08daa77",
+        "tema": "Viés de sobrevivência"
+      },
+      {
+        "detalhe": "Com até 3 papéis o saldo seria de R$ 98617,36.",
+        "estado": "SIMULADO",
+        "evidencia": "caa5966be87eaff1df0619f3c98611ee6ad98fc620a3e7aa6f05e2f0a1c92092",
+        "tema": "Número de ativos"
+      },
+      {
+        "detalhe": "O resultado usa a amostra escolhida. Não corrige o número de hipóteses testadas fora do diário. Exija um corte registrado antes da avaliação e análise de janelas sucessivas.",
+        "estado": "LACUNA",
+        "evidencia": "43418204fe6e5e9a87817f64ad7dd6fc058f24da9b207a96e9b10db9a97d0609",
+        "tema": "Seleção e sobreajuste"
+      }
+    ]
+  },
+  "reversao": {
+    "estudo": "37f24fe10da4ae2d01b63814b49d1204fa2f9794791aa460fcfdc4afbcdd2677",
+    "vinculo": {
+      "estado": "PASSOU",
+      "memoria_sha256": "9ba3373bd4600027c63accb849be20178c232595c4b8c8926c963e1afa4cbebf",
+      "sessoes": 320
+    },
+    "critica": [
+      {
+        "detalhe": "Referência equiponderada conferida de forma independente em 320 pregões, com 22 negócios e 0 pendências.",
+        "estado": "PASSOU",
+        "evidencia": "33270a45fba877ae7761e7eab2af169adfe010de3a15574a52ce271cbde06352",
+        "tema": "Referência • Equiponderada"
+      },
+      {
+        "detalhe": "Remover toda publicação posterior ao corte. Corte em 2025-02-14, 8 registros alterados. O histórico anterior permaneceu igual neste teste.",
+        "estado": "PASSOU",
+        "evidencia": "9c8cb45ce10d6612152ee4b42b34f68a6d1450d430ba0a659740ee9f9f3db7ba",
+        "tema": "Antecipação de informação"
+      },
+      {
+        "detalhe": "A tarifa passa de 2 para 12 pontos-base por lado. Variação final de R$ -5950,14.",
+        "estado": "SIMULADO",
+        "evidencia": "54c7d34e408fc9eff0ee1271464175efea35f72c2a96c749b25b75325362cf7a",
+        "tema": "Tarifa de 12 pb"
+      },
+      {
+        "detalhe": "O deslizamento passa de 6 para 16 pontos-base. Variação final de R$ -6088,64.",
+        "estado": "SIMULADO",
+        "evidencia": "7c104913fb230d41823bd9022ba2998726516da8f163c53ed126dad3590ad3e3",
+        "tema": "Deslizamento de 16 pb"
+      },
+      {
+        "detalhe": "2024-01-23 • Abertura de SIMB3 elevada em 3%, com aumento mínimo de um centavo. Fechamento preservado. Variação final de R$ -1834,83.",
+        "estado": "SIMULADO",
+        "evidencia": "4b5a6d77f216a1cad88cbef74d6d366ffb8956a1976eb0cefd313de14c11ff24",
+        "tema": "Primeira compra mais cara"
+      },
+      {
+        "detalhe": "122 de 137 operações acima de 1% do volume financeiro diário ou sem volume. Volume do dia não garante liquidez na abertura.",
+        "estado": "REVISAR",
+        "evidencia": "429691ca1ef99e31531f96a89baf0735dde6c29be762e4d601a369514c03b169",
+        "tema": "Liquidez"
+      },
+      {
+        "detalhe": "0 leituras com disponibilidade registrada confrontadas com o corte. Datas declaradas pela fonte são premissas.",
+        "estado": "SEM_LEITURAS",
+        "evidencia": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "tema": "Revisões contábeis"
+      },
+      {
+        "detalhe": "Universo da amostra. Falta cadastro completo com inclusões, saídas e classes por emissor.",
+        "estado": "LACUNA",
+        "evidencia": "41ef8137ae74f9c442c341c8d247e46bd9ac1b8c891d939811795f0fe08daa77",
+        "tema": "Viés de sobrevivência"
+      },
+      {
+        "detalhe": "Com até 1 papéis o saldo seria de R$ 102203,34.",
+        "estado": "SIMULADO",
+        "evidencia": "758b311affd51eb56ef19bf3a5dbe64988067263a462ece57cc10c57fa1a289c",
+        "tema": "Número de ativos"
+      },
+      {
+        "detalhe": "O resultado usa a amostra escolhida. Não corrige o número de hipóteses testadas fora do diário. Exija um corte registrado antes da avaliação e análise de janelas sucessivas.",
+        "estado": "LACUNA",
+        "evidencia": "4f07298fd2f3ee381c1ec26ff0cefc80cc9626294db5b5b168b694e2c4376d04",
+        "tema": "Seleção e sobreajuste"
+      }
+    ]
+  },
+  "volatilidade": {
+    "estudo": "5caf97783620d39b85d6c9e887fe0e0c30cc1a8a1a3f92d395016299c29bca38",
+    "vinculo": {
+      "estado": "PASSOU",
+      "memoria_sha256": "687e43099c9b5ffebb6cfaeba217af4a8322c1d797f86203c42e40a85b74c5ae",
+      "sessoes": 320
+    },
+    "critica": [
+      {
+        "detalhe": "Referência equiponderada conferida de forma independente em 320 pregões, com 22 negócios e 0 pendências.",
+        "estado": "PASSOU",
+        "evidencia": "43c3f3beb1e79d18c7c86cebd715fc5715dc716b016da5d3750dca47192897ef",
+        "tema": "Referência • Equiponderada"
+      },
+      {
+        "detalhe": "Remover toda publicação posterior ao corte. Corte em 2025-02-14, 8 registros alterados. O histórico anterior permaneceu igual neste teste.",
+        "estado": "PASSOU",
+        "evidencia": "9da2a269c44ae98c4987f6dc5ff250dc9d1481cdc6bfaf7001755c1f7f744354",
+        "tema": "Antecipação de informação"
+      },
+      {
+        "detalhe": "A tarifa passa de 2 para 12 pontos-base por lado. Variação final de R$ -2844,63.",
+        "estado": "SIMULADO",
+        "evidencia": "c764c774ecc278566f0caf1ac3978c878c1d9873a900a5a9dcdce373e3a6c326",
+        "tema": "Tarifa de 12 pb"
+      },
+      {
+        "detalhe": "O deslizamento passa de 5 para 15 pontos-base. Variação final de R$ -2826,99.",
+        "estado": "SIMULADO",
+        "evidencia": "ba66e81fe2b869bf5ec2df6f2c714c845aa71be6483f0b3d357f5ac3611d86da",
+        "tema": "Deslizamento de 15 pb"
+      },
+      {
+        "detalhe": "2024-02-06 • Abertura de SIMC3 elevada em 3%, com aumento mínimo de um centavo. Fechamento preservado. Variação final de R$ -873,21.",
+        "estado": "SIMULADO",
+        "evidencia": "18509c89fc23d2aff5b81310c3ea7634222e3a62f2c3e700c79b2e01d6b1a080",
+        "tema": "Primeira compra mais cara"
+      },
+      {
+        "detalhe": "82 de 110 operações acima de 1% do volume financeiro diário ou sem volume. Volume do dia não garante liquidez na abertura.",
+        "estado": "REVISAR",
+        "evidencia": "67e32d3bc33ba7a02d585dc6a55288cec58aab207e9e7a7b8d7e0f736e2ca938",
+        "tema": "Liquidez"
+      },
+      {
+        "detalhe": "495 leituras com disponibilidade registrada confrontadas com o corte. Datas declaradas pela fonte são premissas.",
+        "estado": "CONFERIDO",
+        "evidencia": "b411d737b0fcbed5b37098aba61b5b579b039bcb0cad47b7c8562123565d5077",
+        "tema": "Revisões contábeis"
+      },
+      {
+        "detalhe": "Universo da amostra. Falta cadastro completo com inclusões, saídas e classes por emissor.",
+        "estado": "LACUNA",
+        "evidencia": "41ef8137ae74f9c442c341c8d247e46bd9ac1b8c891d939811795f0fe08daa77",
+        "tema": "Viés de sobrevivência"
+      },
+      {
+        "detalhe": "Com até 2 papéis o saldo seria de R$ 89150,23.",
+        "estado": "SIMULADO",
+        "evidencia": "2023604fcf888aaaf82f2a4e1c866aefbdcf0b25f1c42453c41b670151b85bfd",
+        "tema": "Número de ativos"
+      },
+      {
+        "detalhe": "O resultado usa a amostra escolhida. Não corrige o número de hipóteses testadas fora do diário. Exija um corte registrado antes da avaliação e análise de janelas sucessivas.",
+        "estado": "LACUNA",
+        "evidencia": "703516f58e7759fc9e55bb4a59793fedd1fd3ba67a20186580e325a1344baa46",
+        "tema": "Seleção e sobreajuste"
+      }
+    ]
+  },
+  "filtro_liquidez": {
+    "estudo": "625c013e53153fe929203e6c7d9333acc7f91031b3c78567ab2b84b674d3624a",
+    "vinculo": {
+      "estado": "PASSOU",
+      "memoria_sha256": "f5e760c125d4bb2f182e827f59b01e4440063f977490c5135d846573a0a95891",
+      "sessoes": 320
+    },
+    "critica": [
+      {
+        "detalhe": "Referência equiponderada conferida de forma independente em 320 pregões, com 21 negócios e 0 pendências.",
+        "estado": "PASSOU",
+        "evidencia": "314f6fa6afd46b0e38518b3033c2813c77de2f0c2018671dcfddf08c7e07db08",
+        "tema": "Referência • Equiponderada"
+      },
+      {
+        "detalhe": "Remover toda publicação posterior ao corte. Corte em 2025-02-14, 8 registros alterados. O histórico anterior permaneceu igual neste teste.",
+        "estado": "PASSOU",
+        "evidencia": "247eb9bd6ee2ddd7d988964169768894df2fd14a2820cd2b0f156850ef7dc5df",
+        "tema": "Antecipação de informação"
+      },
+      {
+        "detalhe": "A tarifa passa de 2 para 12 pontos-base por lado. Variação final de R$ -1447,63.",
+        "estado": "SIMULADO",
+        "evidencia": "1c4a0fecfd16129dc8e923e6ea72b006375da7fb502686f4781ed87c84dd2396",
+        "tema": "Tarifa de 12 pb"
+      },
+      {
+        "detalhe": "O deslizamento passa de 5 para 15 pontos-base. Variação final de R$ -1404,72.",
+        "estado": "SIMULADO",
+        "evidencia": "a7044e148d0dee194455dda2d6413af9ef5341ab3572cff9542040a55c993b46",
+        "tema": "Deslizamento de 15 pb"
+      },
+      {
+        "detalhe": "2024-02-02 • Abertura de SIMA3 elevada em 3%, com aumento mínimo de um centavo. Fechamento preservado. Variação final de R$ -1975,15.",
+        "estado": "SIMULADO",
+        "evidencia": "2b6710172f2b45c1c63acb31fca8862204003de948e03d9684c41a90ce9a26fe",
+        "tema": "Primeira compra mais cara"
+      },
+      {
+        "detalhe": "38 de 51 operações acima de 1% do volume financeiro diário ou sem volume. Volume do dia não garante liquidez na abertura.",
+        "estado": "REVISAR",
+        "evidencia": "6c4630f112a6a34118956aa8dd7bde3ed93588ae57269d03bb062fc39533ee1b",
+        "tema": "Liquidez"
+      },
+      {
+        "detalhe": "0 leituras com disponibilidade registrada confrontadas com o corte. Datas declaradas pela fonte são premissas.",
+        "estado": "SEM_LEITURAS",
+        "evidencia": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "tema": "Revisões contábeis"
+      },
+      {
+        "detalhe": "Universo da amostra. Falta cadastro completo com inclusões, saídas e classes por emissor.",
+        "estado": "LACUNA",
+        "evidencia": "41ef8137ae74f9c442c341c8d247e46bd9ac1b8c891d939811795f0fe08daa77",
+        "tema": "Viés de sobrevivência"
+      },
+      {
+        "detalhe": "Com até 2 papéis o saldo seria de R$ 97055,86.",
+        "estado": "SIMULADO",
+        "evidencia": "0e121f66d84f6f366bda61c4de5f1df481c05c5d3f0c0b77c2632eff94537b7b",
+        "tema": "Número de ativos"
+      },
+      {
+        "detalhe": "O resultado usa a amostra escolhida. Não corrige o número de hipóteses testadas fora do diário. Exija um corte registrado antes da avaliação e análise de janelas sucessivas.",
+        "estado": "LACUNA",
+        "evidencia": "8a6b9aebbbdc928d1b56541fa57b4de11bc12c6e7cd4743ea48826c7a413763e",
+        "tema": "Seleção e sobreajuste"
+      }
+    ]
+  },
+  "ltn_personalizada": {
+    "estudo": "f3c717494b36bae48b27230c488d7e7f077d78110f734fd897d64df26ed0b938",
+    "vinculo": {
+      "estado": "PASSOU",
+      "memoria_sha256": "2a83f02f16c0f4d8840e3140207da09b065520099b23cdd3ef2eb1857f3f9c23",
+      "sessoes": 1760
+    },
+    "critica": [
+      {
+        "detalhe": "Curva de juros conferida por data.",
+        "estado": "PASSOU",
+        "evidencia": "4418282c01a71ce2b86ee2974987cf23c6e5919a228afad38ecbb88cf60c80cc",
+        "tema": "Referência • CDI"
+      },
+      {
+        "detalhe": "Elevar um pb na série de sinal após o corte, mantendo os PUs. Corte em 2022-07-01, 880 registros alterados. O histórico anterior permaneceu igual neste teste.",
+        "estado": "PASSOU",
+        "evidencia": "a872ace7cc8e66c72f78b8adac9ff2e34c477edee4d2954b9825fcfc12550eed",
+        "tema": "Antecipação de informação"
+      },
+      {
+        "detalhe": "A tarifa passa de 4 para 14 pontos-base por lado. Variação final de R$ -2254,60.",
+        "estado": "SIMULADO",
+        "evidencia": "040522aef14f6cc2eed974c6d2d4e3a2cfb0bf58fcf5f803dba0d193dca4d9be",
+        "tema": "Tarifa de 14 pb"
+      },
+      {
+        "detalhe": "A primeira decisão passa para a sessão seguinte. As observações são preservadas. Variação final de R$ -1374,11.",
+        "estado": "SIMULADO",
+        "evidencia": "cc6a43f6a1eae47771ad6a5f83cefc48884aaa3dc1557b0e50fc5f1d143a8960",
+        "tema": "Agenda deslocada"
+      },
+      {
+        "detalhe": "A defasagem passa de 2 para 3. A agenda é mantida. Variação final de R$ +108,97.",
+        "estado": "SIMULADO",
+        "evidencia": "fc7a982cd1c183013e57798f8cec3e8a8612aa773838aa1efad733d0c8961210",
+        "tema": "Sinal com atraso de 3 sessões"
+      },
+      {
+        "detalhe": "85 datas confrontadas com a disponibilidade adotada. O preço de execução é uma aproximação retrospectiva.",
+        "estado": "CONFERIDO",
+        "evidencia": "8bfaade899a2fd24c1d33f26dac9600678bdbc4dc43acaf378c52b93198c53ee",
+        "tema": "Corte das decisões"
+      },
+      {
+        "detalhe": "0 operações acima de 1% do volume ou sem cobertura. Sem teste de fila de execução.",
+        "estado": "DESCRITIVO",
+        "evidencia": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "tema": "Liquidez"
+      },
+      {
+        "detalhe": "11 de 21 fases superaram CDI entre 2023 e 2025. Carteira herdada do período anterior. Seleção retrospectiva.",
+        "estado": "FRAGIL",
+        "evidencia": "2b101e87b884062d801960fe10c67affde04b6889fec93000863bc272492d4b1",
+        "tema": "Dia de rebalanceamento"
+      },
+      {
+        "detalhe": "6 variações incluindo a original. Sharpe deflacionado 0.641. PBO de 22.9% em 70 partições válidas. Estimativas condicionais a essa grade.",
+        "estado": "DESCRITIVO",
+        "evidencia": "1722ca7ed24a82a99e44e2584fc6660feb360c16b9401f86dab03ca38cfed7c4",
+        "tema": "Seleção de parâmetros"
+      },
+      {
+        "detalhe": "3 janelas com seleção pelo histórico anterior e reinício em caixa. Os anos de teste já são conhecidos.",
+        "estado": "RETROSPECTIVO",
+        "evidencia": "725a4e64d80491294ab98162a6b459f8e66e12ef2786c18809415ddd7660ac37",
+        "tema": "Janelas anuais"
+      },
+      {
+        "detalhe": "O resultado usa a amostra escolhida. Não corrige o número de hipóteses testadas fora do diário. Exija um corte registrado antes da avaliação e análise de janelas sucessivas.",
+        "estado": "LACUNA",
+        "evidencia": "1634108addde734f8b458172330b2e18d0fba40ec039e608529c6d1d2d8c681a",
+        "tema": "Seleção e sobreajuste"
+      }
+    ]
+  },
+  "itr": {
+    "estudo": "e30f5dacfd26ea395dfa2689bf1db2a4a5b80f791c95ae4a18f96089e66bc00a",
+    "vinculo": {
+      "estado": "PASSOU",
+      "memoria_sha256": "22de561b98d1d0d8607026f585edd58a25fce0785652239e42b3455bfbd91fae",
+      "sessoes": 6
+    },
+    "critica": [
+      {
+        "detalhe": "Referência equiponderada conferida de forma independente em 6 pregões, com 1 negócios e 0 pendências.",
+        "estado": "PASSOU",
+        "evidencia": "2294a5569b07a9cb1be36fbb5ad86a49b89a5b57a7d0a1c1fe1dad01ad50ddea",
+        "tema": "Referência • Equiponderada"
+      },
+      {
+        "detalhe": "Remover toda publicação posterior ao corte. Corte em 2025-08-05, 2 registros alterados. O histórico anterior permaneceu igual neste teste.",
+        "estado": "PASSOU",
+        "evidencia": "b474207ee43ef211e1184616b50574f326213fdac0819dd37e94f87e1e9cf52f",
+        "tema": "Antecipação de informação"
+      },
+      {
+        "detalhe": "A tarifa passa de 0 para 10 pontos-base por lado. Variação final de R$ -180,00.",
+        "estado": "SIMULADO",
+        "evidencia": "293804b373ae6c70a4ea6b1a1799c37fca558bded54e21a5338bdb2ffd3b98b1",
+        "tema": "Tarifa de 10 pb"
+      },
+      {
+        "detalhe": "O deslizamento passa de 0 para 10 pontos-base. Variação final de R$ -180,00.",
+        "estado": "SIMULADO",
+        "evidencia": "ef6893cd4bcd7c784f31b294f2ee957569ee90ce864331c7233207df918f5994",
+        "tema": "Deslizamento de 10 pb"
+      },
+      {
+        "detalhe": "2025-08-05 • Abertura de TEST3 elevada em 3%, com aumento mínimo de um centavo. Fechamento preservado. Variação final de R$ -1500,00.",
+        "estado": "SIMULADO",
+        "evidencia": "9a1f0770dbc485b4b88bb6d138c371317d1f220c12b07ca6ca7e48f6cd56227a",
+        "tema": "Primeira compra mais cara"
+      },
+      {
+        "detalhe": "2 de 2 operações acima de 1% do volume financeiro diário ou sem volume. Volume do dia não garante liquidez na abertura.",
+        "estado": "REVISAR",
+        "evidencia": "fd9cb5b470e4f10c9344dd2d9b47bbd1324df58bd5d100e4d9594e1d768bd173",
+        "tema": "Liquidez"
+      },
+      {
+        "detalhe": "6 leituras com disponibilidade registrada confrontadas com o corte. Datas declaradas pela fonte são premissas.",
+        "estado": "CONFERIDO",
+        "evidencia": "8ec8c6696ee3efbe87e37f808538540014fd798b76ffbf4f76b7704f20c7d551",
+        "tema": "Revisões contábeis"
+      },
+      {
+        "detalhe": "Universo da amostra. Falta cadastro completo com inclusões, saídas e classes por emissor.",
+        "estado": "LACUNA",
+        "evidencia": "eab8ffbf8279d54c7bef9f6c91d093e3eafec5b9075c4f2e51344798b0505907",
+        "tema": "Viés de sobrevivência"
+      },
+      {
+        "detalhe": "O resultado usa a amostra escolhida. Não corrige o número de hipóteses testadas fora do diário. Exija um corte registrado antes da avaliação e análise de janelas sucessivas.",
+        "estado": "LACUNA",
+        "evidencia": "c44e86e9ff2715abc3edff81a8e5f2510af98bbd042e52987991b3df78b1f026",
+        "tema": "Seleção e sobreajuste"
+      }
+    ]
+  },
+  "filtrada": {
+    "estudo": "0b32e8608b2a31d3d32d8ed832a2a52cccb7be9efa6c0e5abf54d882547eddfa",
+    "vinculo": {
+      "estado": "PASSOU",
+      "memoria_sha256": "059872dc4d924aca2f1fd04a2ab861458965cfe062c724b534af26d8eb88071d",
+      "sessoes": 1746
+    },
+    "critica": [
+      {
+        "detalhe": "Curva de juros conferida por data.",
+        "estado": "PASSOU",
+        "evidencia": "80775eb15d1720ed45560c82612716d616ee2a45a5c813e8ed0e0e0220f67edf",
+        "tema": "Referência • CDI"
+      },
+      {
+        "detalhe": "Elevar um pb na série de sinal após o corte, mantendo os PUs. Corte em 2022-07-05, 873 registros alterados. O histórico anterior permaneceu igual neste teste.",
+        "estado": "PASSOU",
+        "evidencia": "1e881a02d35f525bff8404bde8c98a497b277a2ace6bce7ccf6b92ff4c30321f",
+        "tema": "Antecipação de informação"
+      },
+      {
+        "detalhe": "A tarifa passa de 2 para 12 pontos-base por lado. Variação final de R$ -4296,50.",
+        "estado": "SIMULADO",
+        "evidencia": "88623b77a7d8661df7ca38511939e010eb9fdd3bfa7f7299a3c1e3f4a48cca6e",
+        "tema": "Tarifa de 12 pb"
+      },
+      {
+        "detalhe": "A primeira decisão passa para a sessão seguinte. As observações são preservadas. Variação final de R$ -7282,94.",
+        "estado": "SIMULADO",
+        "evidencia": "9be5b634995ba733c7e8b75025fadc6434927fce1c9b3fee52618d9d0b92ce6c",
+        "tema": "Agenda deslocada"
+      },
+      {
+        "detalhe": "A defasagem passa de 2 para 3. A agenda é mantida. Variação final de R$ -199,80.",
+        "estado": "SIMULADO",
+        "evidencia": "4a2ed73b5ad66dccd1f9986f861ec7f4d44d8b2253cbbf8521592227e4fe1b9c",
+        "tema": "Sinal com atraso de 3 sessões"
+      },
+      {
+        "detalhe": "Excesso contra CDI de +8.72 p.p. na agenda completa para -2.03 p.p. com 14 datas removidas na agenda e no sinal. Recontagem independente em Python.",
+        "estado": "FRAGIL",
+        "evidencia": "7d36a24cf979f998d46ccf3d3a8f8b43f035e99504899c6b0bdaa81a5991ff72",
+        "tema": "Calendário"
+      },
+      {
+        "detalhe": "85 datas confrontadas com a disponibilidade adotada. O preço de execução é uma aproximação retrospectiva.",
+        "estado": "CONFERIDO",
+        "evidencia": "237ab00de6f8a38ddcd2cda96bb6fc08d16aa05153fe5f7b75d2d33d54ab4c97",
+        "tema": "Corte das decisões"
+      },
+      {
+        "detalhe": "0 operações acima de 1% do volume ou sem cobertura. Sem teste de fila de execução.",
+        "estado": "DESCRITIVO",
+        "evidencia": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "tema": "Liquidez"
+      },
+      {
+        "detalhe": "11 de 21 fases superaram CDI entre 2023 e 2025. Carteira herdada do período anterior. Seleção retrospectiva.",
+        "estado": "FRAGIL",
+        "evidencia": "b6e2fb921e7877500c06fc586798418c23bf293f55140880e6f7ac2b0dfc2295",
+        "tema": "Dia de rebalanceamento"
+      },
+      {
+        "detalhe": "6 variações incluindo a original. Sharpe deflacionado 0.296. PBO de 34.3% em 70 partições válidas. Estimativas condicionais a essa grade.",
+        "estado": "DESCRITIVO",
+        "evidencia": "c09d5d299fbe57e750b64f4db671b7f2138c476b36212cb465b76d78c0dc8db4",
+        "tema": "Seleção de parâmetros"
+      },
+      {
+        "detalhe": "3 janelas com seleção pelo histórico anterior e reinício em caixa. Os anos de teste já são conhecidos.",
+        "estado": "RETROSPECTIVO",
+        "evidencia": "1f61c7ab03ae72a8b121a1ea316a23fd4986a655b991434e81e99f1afa18c7cd",
+        "tema": "Janelas anuais"
+      },
+      {
+        "detalhe": "O resultado usa a amostra escolhida. Não corrige o número de hipóteses testadas fora do diário. Exija um corte registrado antes da avaliação e análise de janelas sucessivas.",
+        "estado": "LACUNA",
+        "evidencia": "0077838f13e9dc4306918d8545b80abfbf89519ec26cdb197cdd08948455d383",
+        "tema": "Seleção e sobreajuste"
+      }
+    ]
+  },
+  "piloto": {
+    "estudo": "fc2c48a8cc9922dfb21acf6ca32bf0839b648d22cd44cb89ccbf27b691cb9599",
+    "vinculo": {
+      "estado": "PASSOU",
+      "memoria_sha256": "aac932449bf7d2f0c179d7397a354126a9fe65321fc50800dc56d18b714ee4fb",
+      "sessoes": 21
+    },
+    "critica": [
+      {
+        "detalhe": "Referência equiponderada conferida de forma independente em 21 pregões, com 5 negócios e 0 pendências.",
+        "estado": "PASSOU",
+        "evidencia": "be08e2e1b929823caaf5f99b901eb9586b14caf1addb8ddd4427c705edd0c32e",
+        "tema": "Referência • Equiponderada"
+      },
+      {
+        "detalhe": "Remover toda publicação posterior ao corte. Corte em 2024-05-13, 9 registros alterados. O histórico anterior permaneceu igual neste teste.",
+        "estado": "PASSOU",
+        "evidencia": "2f29013dfafca0ce23e8f4c8a33ca9f0670427a6f7039c8e61b26d0ce33a9bab",
+        "tema": "Antecipação de informação"
+      },
+      {
+        "detalhe": "A tarifa passa de 2 para 12 pontos-base por lado. Variação final de R$ -969,50.",
+        "estado": "SIMULADO",
+        "evidencia": "95e7691c776308c9c611291f824503cb133cf5add6ca40ca3809ef4603f64381",
+        "tema": "Tarifa de 12 pb"
+      },
+      {
+        "detalhe": "O deslizamento passa de 5 para 15 pontos-base. Variação final de R$ -962,30.",
+        "estado": "SIMULADO",
+        "evidencia": "15a7766e7b8d24ee5fad01eae00d7540f945a0fc0f2d33d21fea67c3b6598a48",
+        "tema": "Deslizamento de 15 pb"
+      },
+      {
+        "detalhe": "2024-05-08 • Abertura de ABEV3 elevada em 3%, com aumento mínimo de um centavo. Fechamento preservado. Variação final de R$ -1367,89.",
+        "estado": "SIMULADO",
+        "evidencia": "c564b226b36c5abd0e5809ff71ec7b2721dffb95212dfd6654267c46e4f4c1d6",
+        "tema": "Primeira compra mais cara"
+      },
+      {
+        "detalhe": "0 de 26 operações acima de 1% do volume financeiro diário ou sem volume. Volume do dia não garante liquidez na abertura.",
+        "estado": "DESCRITIVO",
+        "evidencia": "98aaa7d49b84cb9865ec8a62a9c5a767098f8c6cc5167e5ccdf23f130f1cd3df",
+        "tema": "Liquidez"
+      },
+      {
+        "detalhe": "168 leituras com disponibilidade registrada confrontadas com o corte. Datas declaradas pela fonte são premissas.",
+        "estado": "CONFERIDO",
+        "evidencia": "b85219c633cdaaa9ca933c3c891e9f8db2529f992990e37e9f52ec363b7aace3",
+        "tema": "Revisões contábeis"
+      },
+      {
+        "detalhe": "Universo da amostra. Falta cadastro completo com inclusões, saídas e classes por emissor.",
+        "estado": "LACUNA",
+        "evidencia": "8bdbbf4761059113c5eeb23caba958a4e9c81bd0ba201fd0155bf335a2cef5ed",
+        "tema": "Viés de sobrevivência"
+      },
+      {
+        "detalhe": "Com até 1 papéis o saldo seria de R$ 99191,54.",
+        "estado": "SIMULADO",
+        "evidencia": "3997afa1f5b2ebdaf20fbd705ba30b025df0729a22e72e51e490919b0b7a5c10",
+        "tema": "Número de ativos"
+      },
+      {
+        "detalhe": "O resultado usa a amostra escolhida. Não corrige o número de hipóteses testadas fora do diário. Exija um corte registrado antes da avaliação e análise de janelas sucessivas.",
+        "estado": "LACUNA",
+        "evidencia": "e8cc4ea5d60476d05d617cc9ca5d6474e327c786a0d2ee82ba72da9de9452fa1",
+        "tema": "Seleção e sobreajuste"
+      }
+    ]
+  },
+  "dois35": {
+    "estudo": "416465623246371d5299b5da5516774023bfa23a7824a14a0d0fec2f48fb5958",
+    "vinculo": {
+      "estado": "PASSOU",
+      "memoria_sha256": "065e64a3373a7556612eef31dc8d1487e4503c0390758f8fc1fd9ed9de9fdd1d",
+      "sessoes": 320
+    },
+    "critica": [
+      {
+        "detalhe": "Referência equiponderada conferida de forma independente em 320 pregões, com 12 negócios e 0 pendências.",
+        "estado": "PASSOU",
+        "evidencia": "8ba09b560880ed7113fcbeb5a9341f69fb85953135a5ed72b30448bc6dfa98b6",
+        "tema": "Referência • Equiponderada"
+      },
+      {
+        "detalhe": "Remover toda publicação posterior ao corte. Corte em 2025-02-14, 2 registros alterados. O histórico anterior permaneceu igual neste teste.",
+        "estado": "PASSOU",
+        "evidencia": "f8cd9d892dd397e1c66aa1b3222bc1088416a0b130ee8c4432ca9e057b7abecf",
+        "tema": "Antecipação de informação"
+      },
+      {
+        "detalhe": "A tarifa passa de 2 para 12 pontos-base por lado. Variação final de R$ -79,33.",
+        "estado": "SIMULADO",
+        "evidencia": "ad1407f14a761242be5758e1aa1c3f46da9c780e26f8c3dcb5bc50e07f8144bb",
+        "tema": "Tarifa de 12 pb"
+      },
+      {
+        "detalhe": "O deslizamento passa de 5 para 15 pontos-base. Variação final de R$ -66,01.",
+        "estado": "SIMULADO",
+        "evidencia": "43b2bdbd1045a9ebdab9e687999a2396a85003afa91fefae5e351ae00537acf1",
+        "tema": "Deslizamento de 15 pb"
+      },
+      {
+        "detalhe": "2024-03-04 • Abertura de SIMB3 elevada em 3%, com aumento mínimo de um centavo. Fechamento preservado. Variação final de R$ -1082,39.",
+        "estado": "SIMULADO",
+        "evidencia": "f177ed66b50a3b06b6d6e4d853412edc0034916a5384435b792de1560f0f4499",
+        "tema": "Primeira compra mais cara"
+      },
+      {
+        "detalhe": "2 de 9 operações acima de 1% do volume financeiro diário ou sem volume. Volume do dia não garante liquidez na abertura.",
+        "estado": "REVISAR",
+        "evidencia": "6b8db5d8508871865dff16ca21dbc2334e4be3bee6621308945bc306e416974e",
+        "tema": "Liquidez"
+      },
+      {
+        "detalhe": "28 leituras com disponibilidade registrada confrontadas com o corte. Datas declaradas pela fonte são premissas.",
+        "estado": "CONFERIDO",
+        "evidencia": "d88856fcc752e88fb350c38813e1eb3423d24b301dd8683755312e37e7d49a17",
+        "tema": "Revisões contábeis"
+      },
+      {
+        "detalhe": "Universo da amostra. Falta cadastro completo com inclusões, saídas e classes por emissor.",
+        "estado": "LACUNA",
+        "evidencia": "d4b44e6f64c01ad27fe9acce99a555d5b45d1bd8bd0d3f30942f8ba5bfdfdea4",
+        "tema": "Viés de sobrevivência"
+      },
+      {
+        "detalhe": "Com até 2 papéis o saldo seria de R$ 93456,13.",
+        "estado": "SIMULADO",
+        "evidencia": "3560ec2e4af79c31df6db08932290fc159a4c3e31af5f4f5ce582be5b33e9e6b",
+        "tema": "Número de ativos"
+      },
+      {
+        "detalhe": "O resultado usa a amostra escolhida. Não corrige o número de hipóteses testadas fora do diário. Exija um corte registrado antes da avaliação e análise de janelas sucessivas.",
+        "estado": "LACUNA",
+        "evidencia": "31e8f4434c6416ade334a7dcfa01051827cbed5fb930a21ccffbcfad2b696dde",
+        "tema": "Seleção e sobreajuste"
+      }
+    ]
+  },
+  "dois40": {
+    "estudo": "b6e1fddf6dee48d2193d01d552efcfbc765b25f04fb3879707f96f40676ffbfb",
+    "vinculo": {
+      "estado": "PASSOU",
+      "memoria_sha256": "96a744b79a09b98f3b5190f3378e57cf103f58cf7c361b4934f880ca9b77df26",
+      "sessoes": 320
+    },
+    "critica": [
+      {
+        "detalhe": "Referência equiponderada conferida de forma independente em 320 pregões, com 12 negócios e 0 pendências.",
+        "estado": "PASSOU",
+        "evidencia": "38c133ae9c7fc0c4defba18b0d3525de5000ca8cf366aed921de885c61ab48d1",
+        "tema": "Referência • Equiponderada"
+      },
+      {
+        "detalhe": "Remover toda publicação posterior ao corte. Corte em 2025-02-14, 2 registros alterados. O histórico anterior permaneceu igual neste teste.",
+        "estado": "PASSOU",
+        "evidencia": "2093bfa903dc1bb83998b23df876a25f22be3ee5f85332f0406b6005ce5e05aa",
+        "tema": "Antecipação de informação"
+      },
+      {
+        "detalhe": "A tarifa passa de 2 para 12 pontos-base por lado. Variação final de R$ -110,08.",
+        "estado": "SIMULADO",
+        "evidencia": "ab36b8f9c40b1b9af7a2ead1c1df04c43c3b8a1f9bfce7a0d678dacd72484327",
+        "tema": "Tarifa de 12 pb"
+      },
+      {
+        "detalhe": "O deslizamento passa de 5 para 15 pontos-base. Variação final de R$ -94,02.",
+        "estado": "SIMULADO",
+        "evidencia": "28693ae70f3c619a14b3aace70d8ef91bab09a70ceeecafd88c86c6174aec4d6",
+        "tema": "Deslizamento de 15 pb"
+      },
+      {
+        "detalhe": "2024-03-04 • Abertura de SIMB3 elevada em 3%, com aumento mínimo de um centavo. Fechamento preservado. Variação final de R$ -1091,23.",
+        "estado": "SIMULADO",
+        "evidencia": "89794344ca54deb11c5def046b683b188cf2fcae6cb94c59608c336a0c2e029d",
+        "tema": "Primeira compra mais cara"
+      },
+      {
+        "detalhe": "2 de 9 operações acima de 1% do volume financeiro diário ou sem volume. Volume do dia não garante liquidez na abertura.",
+        "estado": "REVISAR",
+        "evidencia": "892d80688a78585795e3bb6ff393ac9fab411f202fa46bc9a3952bc3888ec86f",
+        "tema": "Liquidez"
+      },
+      {
+        "detalhe": "28 leituras com disponibilidade registrada confrontadas com o corte. Datas declaradas pela fonte são premissas.",
+        "estado": "CONFERIDO",
+        "evidencia": "d88856fcc752e88fb350c38813e1eb3423d24b301dd8683755312e37e7d49a17",
+        "tema": "Revisões contábeis"
+      },
+      {
+        "detalhe": "Universo da amostra. Falta cadastro completo com inclusões, saídas e classes por emissor.",
+        "estado": "LACUNA",
+        "evidencia": "d4b44e6f64c01ad27fe9acce99a555d5b45d1bd8bd0d3f30942f8ba5bfdfdea4",
+        "tema": "Viés de sobrevivência"
+      },
+      {
+        "detalhe": "Com até 2 papéis o saldo seria de R$ 92327,18.",
+        "estado": "SIMULADO",
+        "evidencia": "1833e438179ffb2a87c7729bb630beb1627736fdb305499e0f6d11e70f612fb4",
+        "tema": "Número de ativos"
+      },
+      {
+        "detalhe": "O resultado usa a amostra escolhida. Não corrige o número de hipóteses testadas fora do diário. Exija um corte registrado antes da avaliação e análise de janelas sucessivas.",
+        "estado": "LACUNA",
+        "evidencia": "ed172871a101edce3032a5ebc5babb59afc33a6ac3e1fae3f8c8a97114f4e878",
+        "tema": "Seleção e sobreajuste"
+      }
+    ]
+  },
+  "oito35": {
+    "estudo": "4176c32c17bfabe79e1e6e87de54a3f3974ee8a7eadd6aeec89ad7a4a52450d8",
+    "vinculo": {
+      "estado": "PASSOU",
+      "memoria_sha256": "baa38611227d185d6477852856935727d4557834012c2d48a443738b9562381d",
+      "sessoes": 320
+    },
+    "critica": [
+      {
+        "detalhe": "Referência equiponderada conferida de forma independente em 320 pregões, com 21 negócios e 0 pendências.",
+        "estado": "PASSOU",
+        "evidencia": "386d78f5a0c510f343610b0e919a8d78e1eb0c3372127876a4c58df462e02caf",
+        "tema": "Referência • Equiponderada"
+      },
+      {
+        "detalhe": "Remover toda publicação posterior ao corte. Corte em 2025-02-14, 8 registros alterados. O histórico anterior permaneceu igual neste teste.",
+        "estado": "PASSOU",
+        "evidencia": "d37466c5fcd0e1816c286511cacf117a5f23307973f404b9670b524ef3b0a378",
+        "tema": "Antecipação de informação"
+      },
+      {
+        "detalhe": "A tarifa passa de 2 para 12 pontos-base por lado. Variação final de R$ -1456,64.",
+        "estado": "SIMULADO",
+        "evidencia": "ae0961b9359ab5d739a0d085707b01ce478ce9396edae892f895034866ef75ae",
+        "tema": "Tarifa de 12 pb"
+      },
+      {
+        "detalhe": "O deslizamento passa de 5 para 15 pontos-base. Variação final de R$ -1450,37.",
+        "estado": "SIMULADO",
+        "evidencia": "da433c1feb9f968ddf9a8a13fc8217e6f7f5489c000e416f260a2fc89226d8ee",
+        "tema": "Deslizamento de 15 pb"
+      },
+      {
+        "detalhe": "2024-02-02 • Abertura de SIMC3 elevada em 3%, com aumento mínimo de um centavo. Fechamento preservado. Variação final de R$ -1054,95.",
+        "estado": "SIMULADO",
+        "evidencia": "8b8e4126d2e575b3562cadb853531f6474741da2b6374e8855226a1a72bcae85",
+        "tema": "Primeira compra mais cara"
+      },
+      {
+        "detalhe": "34 de 48 operações acima de 1% do volume financeiro diário ou sem volume. Volume do dia não garante liquidez na abertura.",
+        "estado": "REVISAR",
+        "evidencia": "8c97c2558b53332706a3a0f0e6aa245f740eb548a0020bb1e2978efd0bba3f49",
+        "tema": "Liquidez"
+      },
+      {
+        "detalhe": "110 leituras com disponibilidade registrada confrontadas com o corte. Datas declaradas pela fonte são premissas.",
+        "estado": "CONFERIDO",
+        "evidencia": "523f954f159fa1858cae17f81e2300be387f6fcbeb02e4956af78d415a83dea4",
+        "tema": "Revisões contábeis"
+      },
+      {
+        "detalhe": "Universo da amostra. Falta cadastro completo com inclusões, saídas e classes por emissor.",
+        "estado": "LACUNA",
+        "evidencia": "41ef8137ae74f9c442c341c8d247e46bd9ac1b8c891d939811795f0fe08daa77",
+        "tema": "Viés de sobrevivência"
+      },
+      {
+        "detalhe": "Com até 2 papéis o saldo seria de R$ 87202,26.",
+        "estado": "SIMULADO",
+        "evidencia": "6d3e1e8aee350688a6eed90ed3e8df8bbcf5f694445c90e469dd0f1b4e411137",
+        "tema": "Número de ativos"
+      },
+      {
+        "detalhe": "O resultado usa a amostra escolhida. Não corrige o número de hipóteses testadas fora do diário. Exija um corte registrado antes da avaliação e análise de janelas sucessivas.",
+        "estado": "LACUNA",
+        "evidencia": "062d14e5343a6bb41c1d5528e70d71ca8f4690bf6b9176e3e9fbff6311ccb4f9",
+        "tema": "Seleção e sobreajuste"
+      }
+    ]
+  },
+  "oito40": {
+    "estudo": "35c7d3369471dbdf0775b8fb69a77847a6e747f289fb53aec6c0b3ff56df079d",
+    "vinculo": {
+      "estado": "PASSOU",
+      "memoria_sha256": "53876425690b0b99043520840229d5f16516f4c922a601deeb250ec13e4f7c94",
+      "sessoes": 320
+    },
+    "critica": [
+      {
+        "detalhe": "Referência equiponderada conferida de forma independente em 320 pregões, com 21 negócios e 0 pendências.",
+        "estado": "PASSOU",
+        "evidencia": "a103d278c21139aef855e36c1df2c3f35b50fc46d74cc363c1decdc994b2cbe7",
+        "tema": "Referência • Equiponderada"
+      },
+      {
+        "detalhe": "Remover toda publicação posterior ao corte. Corte em 2025-02-14, 8 registros alterados. O histórico anterior permaneceu igual neste teste.",
+        "estado": "PASSOU",
+        "evidencia": "d37466c5fcd0e1816c286511cacf117a5f23307973f404b9670b524ef3b0a378",
+        "tema": "Antecipação de informação"
+      },
+      {
+        "detalhe": "A tarifa passa de 2 para 12 pontos-base por lado. Variação final de R$ -1456,64.",
+        "estado": "SIMULADO",
+        "evidencia": "ae0961b9359ab5d739a0d085707b01ce478ce9396edae892f895034866ef75ae",
+        "tema": "Tarifa de 12 pb"
+      },
+      {
+        "detalhe": "O deslizamento passa de 5 para 15 pontos-base. Variação final de R$ -1450,37.",
+        "estado": "SIMULADO",
+        "evidencia": "da433c1feb9f968ddf9a8a13fc8217e6f7f5489c000e416f260a2fc89226d8ee",
+        "tema": "Deslizamento de 15 pb"
+      },
+      {
+        "detalhe": "2024-02-02 • Abertura de SIMC3 elevada em 3%, com aumento mínimo de um centavo. Fechamento preservado. Variação final de R$ -1054,95.",
+        "estado": "SIMULADO",
+        "evidencia": "8b8e4126d2e575b3562cadb853531f6474741da2b6374e8855226a1a72bcae85",
+        "tema": "Primeira compra mais cara"
+      },
+      {
+        "detalhe": "34 de 48 operações acima de 1% do volume financeiro diário ou sem volume. Volume do dia não garante liquidez na abertura.",
+        "estado": "REVISAR",
+        "evidencia": "8c97c2558b53332706a3a0f0e6aa245f740eb548a0020bb1e2978efd0bba3f49",
+        "tema": "Liquidez"
+      },
+      {
+        "detalhe": "110 leituras com disponibilidade registrada confrontadas com o corte. Datas declaradas pela fonte são premissas.",
+        "estado": "CONFERIDO",
+        "evidencia": "523f954f159fa1858cae17f81e2300be387f6fcbeb02e4956af78d415a83dea4",
+        "tema": "Revisões contábeis"
+      },
+      {
+        "detalhe": "Universo da amostra. Falta cadastro completo com inclusões, saídas e classes por emissor.",
+        "estado": "LACUNA",
+        "evidencia": "41ef8137ae74f9c442c341c8d247e46bd9ac1b8c891d939811795f0fe08daa77",
+        "tema": "Viés de sobrevivência"
+      },
+      {
+        "detalhe": "Com até 2 papéis o saldo seria de R$ 84867,54.",
+        "estado": "SIMULADO",
+        "evidencia": "c4d396fb50d8bc8b8c770e5e5981c35e1655e7f32d03218385597ea9817c92b6",
+        "tema": "Número de ativos"
+      },
+      {
+        "detalhe": "O resultado usa a amostra escolhida. Não corrige o número de hipóteses testadas fora do diário. Exija um corte registrado antes da avaliação e análise de janelas sucessivas.",
+        "estado": "LACUNA",
+        "evidencia": "062d14e5343a6bb41c1d5528e70d71ca8f4690bf6b9176e3e9fbff6311ccb4f9",
+        "tema": "Seleção e sobreajuste"
+      }
+    ]
+  }
+}

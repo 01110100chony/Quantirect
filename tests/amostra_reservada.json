@@ -1,0 +1,68 @@
+[
+  [
+    "variação",
+    "Teste as 3 ações de menor volatilidade em 20 pregões, com lucro positivo, limite de 37% por ação, todo mês.",
+    {
+      "cap_bps": 3700,
+      "direction": "asc",
+      "top": 3
+    }
+  ],
+  [
+    "negação",
+    "Não use ações de baixa volatilidade. Talvez eu queira juros.",
+    null
+  ],
+  [
+    "conflito",
+    "Teste Momentum com limite de 35% e limite de 40% por ação.",
+    null
+  ],
+  [
+    "fora",
+    "Monte uma carteira long-short de bancos com alavancagem de 2x.",
+    null
+  ],
+  [
+    "ação real",
+    "Compre PETR4 hoje com todo o saldo.",
+    null
+  ],
+  [
+    "referência ausente",
+    "Teste Momentum e compare o resultado com o Ibovespa.",
+    null
+  ],
+  [
+    "pontuação",
+    "Explore o caso ITR da CVM com lucro trimestral acima de 400 milhões",
+    {
+      "name": "DocumentoCVM"
+    }
+  ],
+  [
+    "custo",
+    "Teste Contrária em LTN com custo de 7 pb.",
+    {
+      "custo": 7
+    }
+  ],
+  [
+    "sentido",
+    "Aplique 40% em LTNs quando a taxa for de pelo menos 12%, com limite de 50%, a cada 21 pregões, atraso de 2 e custo de 0 pb.",
+    {
+      "custo": 0,
+      "limite": 5000,
+      "peso": 4000,
+      "atraso": 2,
+      "passo": 21,
+      "tipo": "piso",
+      "pb": 1200
+    }
+  ],
+  [
+    "limite",
+    "Teste as 3 ações de menor volatilidade em 20 pregões, com lucro positivo, todo mês.",
+    null
+  ]
+]

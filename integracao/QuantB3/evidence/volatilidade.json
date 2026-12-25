@@ -1,0 +1,166 @@
+{
+  "version": "0.2.0",
+  "data": {
+    "files": [
+      "prices.csv"
+    ],
+    "synthetic": true,
+    "first": "2024-01-02",
+    "last": "2025-03-24",
+    "sessions": 320,
+    "calendar": "observed",
+    "calendar_sha256": "a5dc14cdd96656ca08eddafeb125f54bb6ff9cca1d988b775fbe4a7aaa426cce",
+    "actions_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "actions": 0,
+    "ingest": {
+      "csv_rows": 2513,
+      "calendar_source": "observed",
+      "cash_market_bdi": {},
+      "selected_ignored_bdi": {},
+      "observed_sessions": 320,
+      "empty_sessions": 0,
+      "bars": 2513,
+      "actions": 0
+    },
+    "symbols": 8,
+    "bars": 2513,
+    "filings": 49,
+    "bars_sha256": "ba8c37491a2a83e8b0abc52dd58066b0857d6999467025db628fc65cb4590807",
+    "filings_sha256": "d9e51222cbdc6f20bf0424890f98344aabd923dd11ffd8176959ecdda68eed6c"
+  },
+  "strategy": {
+    "name": "VolatilidadeBR",
+    "universe": "B3",
+    "rebalance": "weekly",
+    "where": {
+      "op": "and",
+      "left": {
+        "op": "gt",
+        "left": {
+          "op": "profit"
+        },
+        "right": {
+          "op": "const",
+          "unit": "brl",
+          "value": "0"
+        }
+      },
+      "right": {
+        "op": "lt",
+        "left": {
+          "op": "volatility",
+          "n": 10
+        },
+        "right": {
+          "op": "const",
+          "unit": "ratio",
+          "value": "0.05"
+        }
+      }
+    },
+    "rank": {
+      "op": "volatility",
+      "n": 20
+    },
+    "direction": "asc",
+    "top": 3,
+    "weight": "equal",
+    "cap_bps": 4000,
+    "execution": "next_open",
+    "fee_bps": 2,
+    "slippage_bps": 5,
+    "lot": 100,
+    "cash_cents": 10000000
+  },
+  "ast_sha256": "859e741ebee723a82dd7cb9a3c4e4bc7fb5ea42b9af99c092ce65f77691b1d05",
+  "formal": {
+    "status": "checked",
+    "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+    "ast_sha256": "859e741ebee723a82dd7cb9a3c4e4bc7fb5ea42b9af99c092ce65f77691b1d05",
+    "instance_sha256": "be37952ab5dee42199d5fdee3db59ad79a8bb4e62cade9542382599c706e37a8",
+    "model_sha256": "cc0a03ee06ad8a8ec91c45285a61139333637df07df4a7c63f75e63eb7262952",
+    "theorems": [
+      "filter_ok",
+      "ranking_ok",
+      "filings_ok",
+      "filings_rank_ok",
+      "filings_basket_ok",
+      "index_equivalence_ok",
+      "portfolio_ok",
+      "allocation_ok",
+      "weights_ok",
+      "size_ok",
+      "cash_ok"
+    ],
+    "axioms_report": "'Generated.filter_ok' depends on axioms: [propext, Quot.sound]\n'Generated.ranking_ok' depends on axioms: [propext, Quot.sound]\n'Generated.filings_ok' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Generated.filings_rank_ok' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Generated.filings_basket_ok' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Generated.index_equivalence_ok' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Generated.portfolio_ok' depends on axioms: [propext, Quot.sound]\n'Generated.allocation_ok' depends on axioms: [propext, Quot.sound]\n'Generated.weights_ok' depends on axioms: [propext]\n'Generated.size_ok' depends on axioms: [propext, Quot.sound]\n'Generated.cash_ok' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "scope": "Modelo Lean de sinais, filtros, índice de divulgações, alvos e orçamento de compra. A execução do Python é comparada em casos concretos.",
+    "replay": {
+      "status": "matched",
+      "rebalance_count": 65,
+      "nonempty": 60,
+      "clock_checks": 320,
+      "filings_count": 49,
+      "version_checks": 2560,
+      "version_matches": 2488,
+      "quote_checks": 509,
+      "reading_checks": 1527,
+      "signals": [
+        "profit",
+        "volatility(10)",
+        "volatility(20)"
+      ],
+      "versions_sha256": "4b571056f714cb58b114c9238b3ea9ce2017c2ead7010fa052aecd46edd6b5a8",
+      "quotes_sha256": "43079c61f33628f531a11858e8d6aace2450ac7e51ca3ab4a664bde16adec91d",
+      "targets_sha256": "9524124d1dae71efd8449aa02ee778d4c41e22d3dad77cc69e583fb03530153a",
+      "replay_sha256": "c08b91be17526c3411b69c0cc07c9f18e3be1d0cca019f289b263df5a64a8421",
+      "driver_sha256": "0f64493bf227bca8591469a9d549ddfb907c6844225105a5b7561ca24d7c92b8",
+      "scope": "Calendário de decisões, cortes, versões, leituras, filtros, notas e alvos recalculados em Lean sobre pregões, cotações e divulgações normalizados."
+    },
+    "settlement": {
+      "status": "matched",
+      "sessions": 320,
+      "plan_checks": 229,
+      "order_checks": 110,
+      "trades": 110,
+      "pending_python": 3,
+      "input_sha256": "bfc7ac331e47d09a51082387c6319d0a970634b78c0fea1f0d9af0c6298e4ea2",
+      "model_sha256": "9536a2400ad35824e9545414344aa036a1cece6ffaa479859ca68097109979aa",
+      "output_sha256": "347e2630205cde859ea9c4fee151c6630c362bee7afb355c525ec10aae373ad6",
+      "scope": "Planos, lotes, preços executados, custos e caixa em Lean. Posições, patrimônio e créditos de eventos em Python."
+    }
+  },
+  "metrics": {
+    "initial_equity_cents": 10000000,
+    "final_equity_cents": 9661978,
+    "total_return": -0.0338022,
+    "max_drawdown": -0.10911960791251996,
+    "volatility_annualized": 0.11255010485455505,
+    "turnover": 31.617610753392224,
+    "fees_cents": 60822,
+    "slippage_cents": 158800,
+    "dividends_cents": 252000,
+    "dividends_paid_cents": 252000,
+    "receivables_cents": 0,
+    "delist_proceeds_cents": 0,
+    "trade_count": 110,
+    "pending_order_count": 3,
+    "stale_days": 0
+  },
+  "warnings": [
+    "3 ordem(ns) do último fechamento sem pregão seguinte na amostra."
+  ],
+  "checks": {
+    "prefix_ok": true,
+    "cutoff": "2024-10-24",
+    "ledger_ok": true,
+    "stress_costs": {
+      "fee_bps": 5,
+      "slippage_bps": 10
+    },
+    "stress_return": -0.0572889,
+    "benchmark_return": -0.0612139,
+    "issues": [
+      "A referência equiponderada teve posições com preços antigos."
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+estrategia Ciclo
+ativo PREFIXADO_LONGO
+quando taxa < media(42) e queda(21) >= 10pb
+alocar 60%
+limite 70%
+a_cada 21
+atraso 2
+custo 2pb

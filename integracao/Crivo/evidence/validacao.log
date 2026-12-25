@@ -1,0 +1,90 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'Crivo.causal' depends on axioms: [Quot.sound]
+'Crivo.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crivo.delayed' depends on axioms: [propext, Quot.sound]
+'Crivo.exposure' depends on axioms: [propext, Quot.sound]
+'Crivo.stepSafe' depends on axioms: [propext, Quot.sound]
+'Crivo.sequenceSafe' depends on axioms: [propext, Quot.sound]
+test_arredondar_contra_carteira (test_crivo.Contabilidade.test_arredondar_contra_carteira) ... ok
+test_auditar_quatro_adulteracoes (test_crivo.Contabilidade.test_auditar_quatro_adulteracoes) ... ok
+test_deriva_distinta_do_teto_de_ordem (test_crivo.Contabilidade.test_deriva_distinta_do_teto_de_ordem) ... ok
+test_falta_cotacao_nao_interpela (test_crivo.Contabilidade.test_falta_cotacao_nao_interpela) ... ok
+test_familia (test_crivo.Contabilidade.test_familia) ... ok
+test_goldens_completos (test_crivo.Contabilidade.test_goldens_completos) ... ok
+test_juros_em_dia_sem_pu (test_crivo.Contabilidade.test_juros_em_dia_sem_pu) ... ok
+test_limites_aleatorios (test_crivo.Contabilidade.test_limites_aleatorios) ... ok
+test_primeira_ordem_manual (test_crivo.Contabilidade.test_primeira_ordem_manual) ... ok
+test_sem_sinal_iguala_selic (test_crivo.Contabilidade.test_sem_sinal_iguala_selic) ... ok
+test_validar_snapshot (test_crivo.Contabilidade.test_validar_snapshot) ... ok
+test_18_recusas (test_crivo.Contratos.test_18_recusas) ... ok
+test_aquecimento (test_crivo.Contratos.test_aquecimento) ... ok
+test_caso_real_documental (test_crivo.Contratos.test_caso_real_documental) ... ok
+test_comentario_nao_e_codigo (test_crivo.Contratos.test_comentario_nao_e_codigo) ... ok
+test_conflito_ia_bloqueia_emissao (test_crivo.Contratos.test_conflito_ia_bloqueia_emissao) ... ok
+test_futuro_nao_altera_sinal (test_crivo.Contratos.test_futuro_nao_altera_sinal) ... ok
+test_intencao (test_crivo.Contratos.test_intencao) ... ok
+test_janela_inclusiva_e_limites (test_crivo.Contratos.test_janela_inclusiva_e_limites) ... ok
+test_limite_de_entrada (test_crivo.Contratos.test_limite_de_entrada) ... ok
+test_api_loopback (test_crivo.Integracao.test_api_loopback) ... 127.0.0.1 - - [23/Dec/2026 17:36:14] "POST /api/estudo HTTP/1.1" 403 -
+127.0.0.1 - - [23/Dec/2026 17:36:14] "POST /api/estudo HTTP/1.1" 422 -
+127.0.0.1 - - [23/Dec/2026 17:36:14] "POST /api/estudo HTTP/1.1" 422 -
+127.0.0.1 - - [23/Dec/2026 17:36:14] "POST /api/estudo HTTP/1.1" 200 -
+ok
+test_cli_falha_registrada (test_crivo.Integracao.test_cli_falha_registrada) ... ok
+test_evidencias_do_pacote (test_crivo.Integracao.test_evidencias_do_pacote) ... ok
+test_prova_nao_herdada (test_crivo.Integracao.test_prova_nao_herdada) ... ok
+test_recibo_sobrescrita_e_tamper (test_crivo.Integracao.test_recibo_sobrescrita_e_tamper) ... ok
+test_lean_rejeita_alvo_adulterado (test_crivo.Provas.test_lean_rejeita_alvo_adulterado) ... ok
+test_lean_rejeita_politica_forjada (test_crivo.Provas.test_lean_rejeita_politica_forjada) ... ok
+test_lean_rejeita_teto_excedido (test_crivo.Provas.test_lean_rejeita_teto_excedido) ... ok
+test_nao_aceitar_faltante (test_crivo.Provas.test_nao_aceitar_faltante) ... ok
+test_recompilar_dez_estudos (test_crivo.Provas.test_recompilar_dez_estudos) ... ok
+test_concorrencia_modelada_por_intercalacao (test_reservas.Reservas.test_concorrencia_modelada_por_intercalacao) ... ok
+test_eventos_fora_do_dominio (test_reservas.Reservas.test_eventos_fora_do_dominio) ... ok
+test_oito_estados_lean (test_reservas.Reservas.test_oito_estados_lean) ... ok
+test_catalogo_quatro_instrumentos (test_revisao.Dados.test_catalogo_quatro_instrumentos) ... ok
+test_cdi_reproduzido_sem_sinal (test_revisao.Dados.test_cdi_reproduzido_sem_sinal) ... ok
+test_cobertura_e_primeira_compra (test_revisao.Dados.test_cobertura_e_primeira_compra) ... ok
+test_importador_temporal_real (test_revisao.Dados.test_importador_temporal_real) ... ok
+test_taxa_extrema_preservada (test_revisao.Dados.test_taxa_extrema_preservada) ... ok
+test_versoes_horario (test_revisao.Dados.test_versoes_horario) ... ok
+test_alteracao (test_revisao.Governanca.test_alteracao) ... ok
+test_ancora_externa (test_revisao.Governanca.test_ancora_externa) ... ok
+test_conciliacao_de_dados_reais (test_revisao.Governanca.test_conciliacao_de_dados_reais) ... ok
+test_equipe_real_sem_mock (test_revisao.Governanca.test_equipe_real_sem_mock) ... ok
+test_rejeita_regressao_de_monitoramento (test_revisao.Governanca.test_rejeita_regressao_de_monitoramento) ... ok
+test_segregacao (test_revisao.Governanca.test_segregacao) ... ok
+test_suspensao_com_parecer_simulado (test_revisao.Governanca.test_suspensao_com_parecer_simulado) ... ok
+test_calendario_critico (test_revisao.Pesquisa.test_calendario_critico) ... ok
+test_choque_volume (test_revisao.Pesquisa.test_choque_volume) ... ok
+test_dsr_e_pbo (test_revisao.Pesquisa.test_dsr_e_pbo) ... ok
+test_placebos_regimes_e_estresse (test_revisao.Pesquisa.test_placebos_regimes_e_estresse) ... ok
+test_walk_forward_cronologico (test_revisao.Pesquisa.test_walk_forward_cronologico) ... ok
+test_lean_recusa_juros_alterados (test_revisao.Revisores.test_lean_recusa_juros_alterados) ... ok
+test_lean_recusa_lote_menor (test_revisao.Revisores.test_lean_recusa_lote_menor) ... ok
+test_lean_recusa_marcacao_fora_da_agenda (test_revisao.Revisores.test_lean_recusa_marcacao_fora_da_agenda) ... ok
+test_python_recusa_15_mutantes (test_revisao.Revisores.test_python_recusa_15_mutantes) ... ok
+test_callback_comparado (test_revisao.SDK.test_callback_comparado) ... ok
+test_callback_nao_deterministico (test_revisao.SDK.test_callback_nao_deterministico) ... ok
+test_escopos_lean (test_revisao.SDK.test_escopos_lean) ... ok
+test_exportar_e_reproduzir (test_revisao.SDK.test_exportar_e_reproduzir) ... ok
+test_politica_e_referencia (test_revisao.SDK.test_politica_e_referencia) ... ok
+test_series_e_dataframe (test_revisao.SDK.test_series_e_dataframe) ... ok
+test_sinal_incompativel (test_revisao.SDK.test_sinal_incompativel) ... ok
+
+----------------------------------------------------------------------
+Ran 62 tests in 80.129s
+
+OK
+tesouro
+{"programas":33,"dias":57585,"ordens":3678,"decisoes":4905,"recusas":18,"divergencias":0}
+secundario
+{"programas":33,"dias":58080,"ordens":3692,"decisoes":4941,"recusas":18,"divergencias":0}
+Crivo_Lab.html 1102347
+Mutações bloqueadas em Python e Lean 15
+Chromium 143.0.7499.0 | 2 bases, 3 regras, 3 gráficos, 5 abas, 5 larguras, bloqueio, alteração, CSV, JSON, HTTP + Lean OK
+127.0.0.1 - - [23/Dec/2026 17:38:37] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 17:38:42] "POST /api/estudo HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 17:38:46] "POST /api/estudo HTTP/1.1" 200 -
+HTML sha256 80ee1d2096c3dc204001b631defe030253f131de6348957e631a8d8c87b9db2b
+Validação concluída.

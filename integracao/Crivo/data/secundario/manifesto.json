@@ -1,0 +1,500 @@
+{
+  "coleta": "2026-12-23",
+  "fontes": {
+    "bcb12.json": {
+      "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.12/dados?formato=json&dataInicial=01/01/2018&dataFinal=31/12/2025",
+      "sha256": "a813dee328fb52b29be7658c88c3f97663949ac0cabdf564168100cfb4e40130",
+      "bytes": 82411
+    },
+    "bcb432.json": {
+      "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados?formato=json&dataInicial=01/01/2018&dataFinal=31/12/2025",
+      "sha256": "e86d10166e2d77645813cb0df9d7254c9d90267f4a9bdebc2ca355077839013a",
+      "bytes": 109543
+    },
+    "NegT201801.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT201801.ZIP",
+      "sha256": "22df87394fe1e8628568b2622f24e86f0b1b4ba92feace09ec111a3dfd3f03e6",
+      "bytes": 45729
+    },
+    "NegT201802.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT201802.ZIP",
+      "sha256": "109b2067d23b08698b3ae617c6ab9f3948ab4609d7efc69f27baf49986c2e474",
+      "bytes": 38216
+    },
+    "NegT201803.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT201803.ZIP",
+      "sha256": "89c27865038b2f4d8ced4c42adc3aa1ed39d88241aa51ec73cc32461d6b2e1a3",
+      "bytes": 43715
+    },
+    "NegT201804.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT201804.ZIP",
+      "sha256": "31fe1323c83c40d999f6034102d470ad6a99e707942a647933e206a89ec85b13",
+      "bytes": 42285
+    },
+    "NegT201805.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT201805.ZIP",
+      "sha256": "13e3734d16ca104a3336012698ad05c6f380e5207e2810da05993fdaa51062f3",
+      "bytes": 44403
+    },
+    "NegT201806.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT201806.ZIP",
+      "sha256": "77661404bb4c099de50b5d1a8f9b354d777198150ac7f59d637184f782336b67",
+      "bytes": 44822
+    },
+    "NegT201807.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT201807.ZIP",
+      "sha256": "f7896f25fa96c5ad8407979b5ab801f293e3b9a92fdd0a1f0b36231d4ed68e98",
+      "bytes": 47974
+    },
+    "NegT201808.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT201808.ZIP",
+      "sha256": "ad6367cd81027e6e0eabdd1498ab2f9fdcb8086086338b8d07553d7af01fe2e6",
+      "bytes": 53663
+    },
+    "NegT201809.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT201809.ZIP",
+      "sha256": "b478dcea17ae5c46b41e699d058ce67f9ca08e34be339881d443b850b7ac1e6b",
+      "bytes": 42788
+    },
+    "NegT201810.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT201810.ZIP",
+      "sha256": "0f3dcf4e937f7bc31c08e8a3bd8a80f2e86be0a8a332ddcea16379837c79ab65",
+      "bytes": 46941
+    },
+    "NegT201811.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT201811.ZIP",
+      "sha256": "ec6ddfc101872a5fb0f5d64be78c26e93e0ce7a92ae4ec84aa2fa8e867f8b498",
+      "bytes": 42665
+    },
+    "NegT201812.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT201812.ZIP",
+      "sha256": "39be9581d7b8de8768b00cbec1eb3411be69288ad1cc147f582b2af16ae44a66",
+      "bytes": 41959
+    },
+    "NegT201901.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT201901.ZIP",
+      "sha256": "a664f20fee00869e28c102279f0cd426d70e6191203c6b32da8963ca65830bf7",
+      "bytes": 47552
+    },
+    "NegT201902.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT201902.ZIP",
+      "sha256": "e315d318704f55558b758944d4c3608e78467e94db07422a6be0677d294537a2",
+      "bytes": 45892
+    },
+    "NegT201903.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT201903.ZIP",
+      "sha256": "52d295abf7604690e1d67cd902cfb90c6605c0d08d51d5d8c8e129da38f7e668",
+      "bytes": 41612
+    },
+    "NegT201904.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT201904.ZIP",
+      "sha256": "8abdfd1cc278594ecc061ee9cabd0abed94f1a27e224027682489d5d744082e8",
+      "bytes": 50288
+    },
+    "NegT201905.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT201905.ZIP",
+      "sha256": "a524bdb0aba808b12da635c45f81215367e79a9ea31020d923b554017818315b",
+      "bytes": 52801
+    },
+    "NegT201906.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT201906.ZIP",
+      "sha256": "fc8bf9e90f743b814436c7167cf04bc94488c16d3a60f46024c7c6ca36550dcf",
+      "bytes": 40457
+    },
+    "NegT201907.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT201907.ZIP",
+      "sha256": "ad95a9f760eed5dd0e3e5ccd1aa8459b6e33904f3aaeb99c7b921fff8d9674ec",
+      "bytes": 47796
+    },
+    "NegT201908.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT201908.ZIP",
+      "sha256": "d6415e81834510fe7fd38402ec36615b48a03288f8c3a4880f66581dbc459347",
+      "bytes": 49383
+    },
+    "NegT201909.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT201909.ZIP",
+      "sha256": "6583c3e60fb8fabdbc13d5af23fd6f6c0fc07eddab8a1ffeb6f4b2e5763a730f",
+      "bytes": 49154
+    },
+    "NegT201910.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT201910.ZIP",
+      "sha256": "216deb9b4992c006012b8e34b8cc51ddbfb04a79995a95f34cd438af1f781db7",
+      "bytes": 50039
+    },
+    "NegT201911.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT201911.ZIP",
+      "sha256": "7e6d93d83bd5a69cd955811466a5f0b6f734c56173bc04e4d99a9f22db273ee2",
+      "bytes": 41606
+    },
+    "NegT201912.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT201912.ZIP",
+      "sha256": "5ddfd8f5a4e69f2cc886b3133bc7651d9cae5a813d0bc27587b39a36a3a90642",
+      "bytes": 42710
+    },
+    "NegT202001.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202001.ZIP",
+      "sha256": "786904743b282bbbaa4ec2f99f6a83d223754d84e7406cf1514e640170103614",
+      "bytes": 47835
+    },
+    "NegT202002.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202002.ZIP",
+      "sha256": "85b967d3cfe028dbf30dd7c6eaaee00289994126b9adf6a4e5b111634c5e9ae5",
+      "bytes": 41005
+    },
+    "NegT202003.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202003.ZIP",
+      "sha256": "193a367f5d2b22854867eec04dabdb0abd69f81850cd5c25e1e2240bcb288572",
+      "bytes": 48969
+    },
+    "NegT202004.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202004.ZIP",
+      "sha256": "4bf2f2f0b7f38927ecf119d80ce26b62a27e09e22b46ae1dae1f413a7777d9fb",
+      "bytes": 43636
+    },
+    "NegT202005.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202005.ZIP",
+      "sha256": "7766a3b6acbcb15b1e3e734bd9bd5fd7feb60b8427594ee5f0ed4aabbc388913",
+      "bytes": 43287
+    },
+    "NegT202006.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202006.ZIP",
+      "sha256": "85b54f271b34942846d067207e4111dff839e5368d18422a38160c58d969e001",
+      "bytes": 45262
+    },
+    "NegT202007.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202007.ZIP",
+      "sha256": "9372c28d4b307c4ad4f50999df4021392e897450bd96bd3245012bfb0e1868a5",
+      "bytes": 49330
+    },
+    "NegT202008.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202008.ZIP",
+      "sha256": "10407942b9172fb0ced3239e8d0d21d120fbfe3c1d7c1b93260f4cd4da9aee32",
+      "bytes": 46527
+    },
+    "NegT202009.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202009.ZIP",
+      "sha256": "bae7c0a9519fbc700fdb81463ac448217d3843a2bb38a473307ee52d4b95fe47",
+      "bytes": 44071
+    },
+    "NegT202010.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202010.ZIP",
+      "sha256": "4d517aebbe04cd66a88a4bd15e09a3558c0149f6d1c21aa04d4a84060f6c57cb",
+      "bytes": 44047
+    },
+    "NegT202011.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202011.ZIP",
+      "sha256": "ec04a92162140b4af8d642d845f5bb00ee520922243ad13c5510c0d3b2e04ca7",
+      "bytes": 42638
+    },
+    "NegT202012.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202012.ZIP",
+      "sha256": "29a6bb1fcfa0bba7b417e102d3e7c3993cc12dcbfb422c0ebb7373d9c498589d",
+      "bytes": 48256
+    },
+    "NegT202101.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202101.ZIP",
+      "sha256": "70077cb7d29d3daf6fc3493a5f963c904502b8f891c5a3206c908c193b1f3dbe",
+      "bytes": 43966
+    },
+    "NegT202102.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202102.ZIP",
+      "sha256": "d9bc487d86bc62af28e6ecb1e21a187e7b2057a060f171e859fd0f0e9be3c90e",
+      "bytes": 40668
+    },
+    "NegT202103.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202103.ZIP",
+      "sha256": "cfefbc2f7b928a44d5e661d2983ad79e10fc7aef0eeb78cc68539ef63cc55358",
+      "bytes": 51858
+    },
+    "NegT202104.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202104.ZIP",
+      "sha256": "66a9f75a1fceeeac21e6b7b8a76214005f119b2087fcb1a1c72ac56f5c928f9f",
+      "bytes": 43487
+    },
+    "NegT202105.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202105.ZIP",
+      "sha256": "b3156ab83ad606ddb83958533cd3c0734ab641e42506821d55d6b7db6d693cda",
+      "bytes": 44982
+    },
+    "NegT202106.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202106.ZIP",
+      "sha256": "13a37ab12d2bd033c4ce13a012b63999a8bf05a9ac4813855acb6689966601fb",
+      "bytes": 44464
+    },
+    "NegT202107.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202107.ZIP",
+      "sha256": "6cf4a60b2d4a53835c6b235a89f0e51c4c3eb5066508caeda4c8c11805338891",
+      "bytes": 46945
+    },
+    "NegT202108.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202108.ZIP",
+      "sha256": "db91558292551e2945a4d101c199ea0e4fe54d0e27018fa0164eb36778b5bff3",
+      "bytes": 48230
+    },
+    "NegT202109.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202109.ZIP",
+      "sha256": "38ee506b1c488886e876267122e6827b914883f5b6d64834c22f81b0e49bc2f2",
+      "bytes": 44627
+    },
+    "NegT202110.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202110.ZIP",
+      "sha256": "6621340637e571d0f486b88ad5011a58d1593caafd94da008eccbfbd9e17047f",
+      "bytes": 41048
+    },
+    "NegT202111.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202111.ZIP",
+      "sha256": "f8530713601d0cc7cb3182fcf882357763e1abad277efb4d0a58504ff64777c5",
+      "bytes": 41380
+    },
+    "NegT202112.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202112.ZIP",
+      "sha256": "83a479668f82bafd850dce05cddb6d63ee739e270729c10bb13f8858224e0742",
+      "bytes": 45496
+    },
+    "NegT202201.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202201.ZIP",
+      "sha256": "0015431940edfb000991f55cdafc002a4839c61224ac9ee2f2f4114d0101a103",
+      "bytes": 45657
+    },
+    "NegT202202.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202202.ZIP",
+      "sha256": "b1975530cb2fbfc3d760b96600bae14eeeea2c6a802810b9d22fb6b793d6ba36",
+      "bytes": 43841
+    },
+    "NegT202203.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202203.ZIP",
+      "sha256": "6f1d0b8dd73a84ce53284d6dd0ebcea9d43012a20901ca5d78b335e252341ea2",
+      "bytes": 50112
+    },
+    "NegT202204.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202204.ZIP",
+      "sha256": "b5ca095c3c3362cdd02ab1c8a6bb916cfbfe0ef4cdc81089ea818ebea5ffbd9a",
+      "bytes": 42847
+    },
+    "NegT202205.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202205.ZIP",
+      "sha256": "916acb33c1c7d1467796c519a430cc4d380906c1a02d25ac801589314648f387",
+      "bytes": 50149
+    },
+    "NegT202206.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202206.ZIP",
+      "sha256": "1210a1c1aafeeec0efda529fb1d614ecdab7d0d2620bd4ca3e6696519767db2f",
+      "bytes": 48359
+    },
+    "NegT202207.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202207.ZIP",
+      "sha256": "4fe1d525996825d886a66f962f6030e9c853f207f843fe62897d29a901bf1ead",
+      "bytes": 49046
+    },
+    "NegT202208.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202208.ZIP",
+      "sha256": "de3f1513dd1fce8ae092903ec09ee6e30709378a715a020bfe3c0a543752ebad",
+      "bytes": 54925
+    },
+    "NegT202209.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202209.ZIP",
+      "sha256": "4da960f574bc928d02b0bcb35422fc80db9716b36c9532ed27dfec5667e8c37c",
+      "bytes": 47954
+    },
+    "NegT202210.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202210.ZIP",
+      "sha256": "8e9609982fcbb37ec83c8b300445d964a6422509ed92c0544d75c7a7433ade28",
+      "bytes": 46361
+    },
+    "NegT202211.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202211.ZIP",
+      "sha256": "6ddab2b8328bdbba4a4e6a931ff8bc8e6d5e3539983a467fd97c04f03e6d1745",
+      "bytes": 46015
+    },
+    "NegT202212.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202212.ZIP",
+      "sha256": "6880264eef5fcb2796f47d5cadcdc50a1aef7aaf2d9269986ace4a3392ff792c",
+      "bytes": 49114
+    },
+    "NegT202301.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202301.ZIP",
+      "sha256": "0dfe4dfeb941c7a9593eb0829e62cd8b558447405ba0007c338335a7134024d2",
+      "bytes": 51036
+    },
+    "NegT202302.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202302.ZIP",
+      "sha256": "86ff08ca7ca7db14a4a0fe275c32cba50e73c63f41ff52959f0a2dfc68fc0ae0",
+      "bytes": 42902
+    },
+    "NegT202303.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202303.ZIP",
+      "sha256": "297092e54ae188199f0fc9f8fc4c0803b160ceaa7bb5bdd1d4da088b225d636e",
+      "bytes": 56404
+    },
+    "NegT202304.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202304.ZIP",
+      "sha256": "4861feb70c83955b7309d4ed4bc664fb2086675b630d6e5e9c2079fd6a99dba4",
+      "bytes": 41957
+    },
+    "NegT202305.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202305.ZIP",
+      "sha256": "07465284d9f967381352dc0104c11b93831416d13532f4e88c9ed73ecc5a0f8f",
+      "bytes": 55541
+    },
+    "NegT202306.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202306.ZIP",
+      "sha256": "265b01ff93f757bfd40db14ff53689d1e266c330b1b56b71064a450e77dcc329",
+      "bytes": 50188
+    },
+    "NegT202307.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202307.ZIP",
+      "sha256": "ee7a10faacb82de2a8dbd4c1ef605d886b2cafde203159b085e39f6064b42b5e",
+      "bytes": 50255
+    },
+    "NegT202308.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202308.ZIP",
+      "sha256": "0ad32d170583a494cf0407875918b00e07f76b821f598db6608f9ff2a71db16a",
+      "bytes": 54381
+    },
+    "NegT202309.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202309.ZIP",
+      "sha256": "6dffc1cce313d3956a3c0a112251b550e1d98ce563bd734c9c307c838211e8b9",
+      "bytes": 47029
+    },
+    "NegT202310.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202310.ZIP",
+      "sha256": "38e97f8e42f486689d8392bc8fdd6983c8f36c4199d1fd175c278d3fb4a8d043",
+      "bytes": 47245
+    },
+    "NegT202311.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202311.ZIP",
+      "sha256": "3378970dbd74abf64200a002a765783033e84d04100b55e6ec49489ede35154d",
+      "bytes": 44389
+    },
+    "NegT202312.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202312.ZIP",
+      "sha256": "c5c266f0aff890c970396e59952603dab26b8154da219709d9b9a26807992f83",
+      "bytes": 47354
+    },
+    "NegT202401.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202401.ZIP",
+      "sha256": "8db7c0780180d6a873ec8a1ef669f14f6a8089e16a3a8dd354cee01b535c741a",
+      "bytes": 51012
+    },
+    "NegT202402.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202402.ZIP",
+      "sha256": "7a211fab6dd5ef2a41c248d033b34716ca5e2f989166307777a442ba895f58bd",
+      "bytes": 46459
+    },
+    "NegT202403.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202403.ZIP",
+      "sha256": "0c707ec6e4ef20a39a50f6bd0102e048c041ea70ed1dc6c36298a5dcb7a47368",
+      "bytes": 49287
+    },
+    "NegT202404.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202404.ZIP",
+      "sha256": "be8262e926c70efd95a87ea2efba49c8b036cf89c4bae3d8f8338f9c71688920",
+      "bytes": 60963
+    },
+    "NegT202405.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202405.ZIP",
+      "sha256": "21366804dac3a004dfacce406233eff1793e8e595303505581f2c9d1f7c7e72d",
+      "bytes": 57095
+    },
+    "NegT202406.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202406.ZIP",
+      "sha256": "1ad2a29de1e2285fe38ea295316c8b02fa0abb8522e58c42fdef3ce021276cc2",
+      "bytes": 54936
+    },
+    "NegT202407.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202407.ZIP",
+      "sha256": "7025fd715133849e14ec7f105b84e1b44ff25383636e47a20adf496c9f76d30d",
+      "bytes": 61260
+    },
+    "NegT202408.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202408.ZIP",
+      "sha256": "27245a25d9593fcb842832872eeaab6e48d3f2db6eeeda785303257db8cdf89e",
+      "bytes": 58759
+    },
+    "NegT202409.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202409.ZIP",
+      "sha256": "bd9a0ae81f7888e31deb82e281a0b74cbf5cc6374bf3ec83c52c39323c4b09c4",
+      "bytes": 52330
+    },
+    "NegT202410.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202410.ZIP",
+      "sha256": "a0e7e1d9513f740e2dbf8cd537e23f9c70ed093a44e0f34d21b047d1ae7a6408",
+      "bytes": 57576
+    },
+    "NegT202411.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202411.ZIP",
+      "sha256": "ea1c987dba7f767c282d8e2c61fa093271b0a870b64627e876d10a19a4c9bacc",
+      "bytes": 50229
+    },
+    "NegT202412.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202412.ZIP",
+      "sha256": "bd3fc7e3805f983c1bacc67fe6b1e7c261af9c7f36176039d4c4659b4a31bec6",
+      "bytes": 54511
+    },
+    "NegT202501.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202501.ZIP",
+      "sha256": "e1443b7013b8d7f565c3e596ace3d20e3cbe96b8ef49315e9493c6b8c69e7b60",
+      "bytes": 60224
+    },
+    "NegT202502.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202502.ZIP",
+      "sha256": "1aab3f330fed0afe42fd3a390f0cfdde303f8cedd20859e61d4b9b7f5efe2b62",
+      "bytes": 56103
+    },
+    "NegT202503.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202503.ZIP",
+      "sha256": "dfee9a76812eaf2cc8d9a594dbd865f48cd91bf43773265c22ce174645ffd072",
+      "bytes": 50572
+    },
+    "NegT202504.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202504.ZIP",
+      "sha256": "0b29893a3ca4e3580a1d4269362913e4cf1b6748a2def303cfa7f68fae931dc6",
+      "bytes": 54064
+    },
+    "NegT202505.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202505.ZIP",
+      "sha256": "a5ecbbf6dcf07df8b7b7c39b0286a65c8666aaa896d3f98d68e8eda93a5181bb",
+      "bytes": 55035
+    },
+    "NegT202506.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202506.ZIP",
+      "sha256": "745189640093103668dc8d1790f3cba9e9418e71f68a4938ba582b11af15dc3a",
+      "bytes": 53998
+    },
+    "NegT202507.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202507.ZIP",
+      "sha256": "ee17cff89b0fb52302602ef7bd07e456daade7f70e7adc4607702a492ac353b6",
+      "bytes": 59960
+    },
+    "NegT202508.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202508.ZIP",
+      "sha256": "7cf1598c6f0460427427d969bb7ee68d6df5d17903110c016303ec56c0bb8010",
+      "bytes": 59246
+    },
+    "NegT202509.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202509.ZIP",
+      "sha256": "755272a9fc5883c3938187587a98153069204d987ca439e112cb48fa40631076",
+      "bytes": 58028
+    },
+    "NegT202510.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202510.ZIP",
+      "sha256": "5243bb38e99112a1475bc64dcf18d2b169d432c2dc4f2bcb14af19cae2728784",
+      "bytes": 64459
+    },
+    "NegT202511.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202511.ZIP",
+      "sha256": "fa985dc1b4a0ecb565b5928430fa380fafdfceb4cb9e477ede5cbe45cb9f6e66",
+      "bytes": 53571
+    },
+    "NegT202512.ZIP": {
+      "url": "https://www4.bcb.gov.br/pom/demab/negociacoes/download/NegT202512.ZIP",
+      "sha256": "52f119a61a06042c477a6efb00426ff101105518f79768ccae66cc76531afa2c",
+      "bytes": 62995
+    }
+  },
+  "licenca": "ODbL-1.0",
+  "linhas": 110632,
+  "dias": 2010,
+  "titulos": "0bee49fbffd699f589196e836c374f87e85793805a3e44eed06710630dbb231d",
+  "juros": "c92fb6dffd986cca9af1c75ee5df43f12d9eb499a56bdedb9119811cbf8cd015"
+}

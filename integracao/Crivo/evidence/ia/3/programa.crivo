@@ -1,0 +1,8 @@
+estrategia PropostaLocal
+ativo PREFIXADO_LONGO
+quando taxa < media(42)
+alocar 30%
+limite 70%
+a_cada 21
+atraso 2
+custo 2pb

@@ -1,0 +1,145 @@
+open Crivo
+-- A mesma convenção conservadora de histórico de Plano.sinal.
+def lookback : Atom → Nat
+  | .below n | .above n | .drop n _ | .rise n _ => n
+  | .floorRate _ | .ceilRate _ => 1
+
+def useTape : Bool := @TAPE@
+def selected : Policy := @POLICY@
+theorem selectedValid : wellFormed selected = true := by decide
+theorem selectedBound (x : Nat → Nat) (t : Nat) :
+    signal selected x t ≤ selected.cap ∧ selected.cap ≤ 8000 :=
+  bounded selected x t selectedValid
+#print axioms selectedValid
+#print axioms selectedBound
+
+structure Quote where
+  mat : Nat
+  rate : Nat
+  ask : Nat
+  bid : Nat
+  deriving Inhabited
+
+structure Slice where
+  day : Nat
+  known : Nat
+  bit : Nat
+  interest : Array Nat
+  quotes : Array Quote
+  deriving Inhabited
+
+def checkRow (ok : Bool) (name : String) : IO Unit := do
+  unless ok do throw (IO.userError s!"mismatch {name}")
+
+def numbers (s : String) : IO (Array Nat) := do
+  let mut a := #[]
+  for value in s.trim.splitOn " " do
+    let some n := value.toNat? | throw (IO.userError "invalid number")
+    a := a.push n
+  return a
+
+def marketRow (s : String) : IO Slice := do
+  let a ← numbers s
+  checkRow (a.size ≥ 8 && a[2]! ≤ 1 && (useTape || a[2]! == 0)) "market"
+  let k := a[3]! + 4
+  checkRow (a.size ≥ k+4 && (a.size-k)%4 == 0 && a[1]! ≥ a[0]!) "format"
+  let mut book := #[]
+  let mut prev := a[0]!
+  for i in [k:a.size:4] do
+    let q : Quote := ⟨a[i]!, a[i+1]!, a[i+2]!, a[i+3]!⟩
+    checkRow (q.mat > prev && q.ask ≥ q.bid && q.bid > 0 && q.rate > 0) "quotes"
+    prev := q.mat
+    book := book.push q
+  return ⟨a[0]!,a[1]!,a[2]!,a.extract 4 k,book⟩
+
+def findPrice (x : Slice) (v : Nat) : IO Quote := do
+  let some q := x.quotes.find? (fun q => q.mat == v) | throw (IO.userError s!"no quote {v}")
+  return q
+
+structure Wallet where
+  cash : Nat
+  units : Nat
+  mat : Nat
+
+def fill (x : Slice) (q : Quote) (w : Wallet) (n : Nat)
+    (os : Array Nat) : IO (Wallet × Array Nat) := do
+  if n == w.units then return (w,os)
+  let delta := trade w.units n q.ask q.bid selected.fee
+  let some cash := closeLedger w.cash [delta] | throw (IO.userError "negative cash")
+  let buy := n > w.units
+  let log := #[x.day, q.mat, if buy then 1 else 0,
+               if buy then n-w.units else w.units-n, if buy then q.ask else q.bid,
+               delta.outflow,delta.inflow,delta.fee,delta.spread,cash]
+  return (⟨cash,n,if n == 0 then 0 else q.mat⟩,os ++ log)
+
+def main (args : List String) : IO Unit := do
+  let [path] := args | throw (IO.userError "witness path")
+  let lines := ((← IO.FS.readFile path).trim.splitOn "\n").toArray
+  let h ← numbers lines[0]!
+  checkRow (h.size == 2) "header"
+  let start := h[0]!
+  let size := h[1]!
+  checkRow (selected.rules.all (fun r => decide (start ≥ selected.lag + lookback r))) "warmup"
+  checkRow (size > start+1 && lines.size == 1+size+(size-start)) "calendar"
+  let mut market : Array Slice := #[]
+  let mut prev := 0
+  for i in [0:size] do
+    let d ← marketRow lines[i+1]!
+    checkRow (d.day > prev) "dates"
+    prev := d.day
+    market := market.push d
+  let known := fun j => market[j]!.known
+  let rates := fun j => market[j]!.quotes.back!.rate
+  let source := fun j => if useTape then market[j]!.bit else rates j
+  let mut w : Wallet := ⟨10000000, 0, 0⟩
+  let mut bench := w.cash
+  let mut count := 0
+  let mut flows : Array Transfer := #[]
+  let mut fills := 0
+  for i in [start:size] do
+    let x := market[i]!
+    let row ← numbers lines[1+size+(i-start)]!
+    checkRow (row.size ≥ 9) "day"
+    if i > start then
+      let capital := accrued w.cash x.interest
+      flows := flows.push ⟨0,capital-w.cash,0,0⟩
+      w := {w with cash := capital}
+      bench := accrued bench x.interest
+    let last := i+1 == size
+    let decideNow := (i-start) % selected.period == 0 || last
+    let t := i - selected.lag
+    let title := market[t]!.quotes.back!.mat
+    let target := if last then 0 else signal selected source i
+    let mut os := #[]
+    if decideNow then
+      checkRow ((List.range' 0 (t+1)).all (fun j => decide (known j < x.day))) s!"knowledge {x.day}"
+      count := count+1
+      if w.units > 0 && (target == 0 || title != w.mat) then
+        let f ← fill x (← findPrice x w.mat) w 0 os
+        w := f.1
+        os := f.2
+      if target > 0 then
+        let q ← findPrice x title
+        let b : Budget := ⟨w.cash,w.units,q.ask,q.bid,target,selected.cap,selected.fee⟩
+        let n := row[6]!
+        checkRow (exactLot b n) s!"lot {x.day}"
+        let f ← fill x q w n os
+        w := f.1
+        os := f.2
+    let mut pos := 0
+    if w.units > 0 then
+      let q ← findPrice x w.mat
+      pos := w.units*q.bid/100
+    let nav := pos+w.cash
+    let mut expected := #[x.day,nav,bench,w.cash,pos,w.mat,w.units,
+                          if pos*10000 > selected.cap*nav then 1 else 0, if decideNow then 1 else 0]
+    if decideNow then
+      checkRow (accepts selected pos nav) "cap"
+      expected := expected ++ #[i,market[t]!.day,rates t,target,title,pos,nav,if last then 1 else 0]
+    for j in [0:os.size:10] do
+      flows := flows.push ⟨os[j+5]!,os[j+6]!,os[j+7]!,os[j+8]!⟩
+    fills := fills+os.size/10
+    checkRow (row == expected ++ os) s!"ledger {x.day}"
+  checkRow (w.units == 0 && w.mat == 0) "terminal"
+  checkRow (closeLedger 10000000 flows.toList == some w.cash) "cash conservation"
+  IO.println s!"CRIVO_OK {count} {size-start} {fills} {w.cash}"

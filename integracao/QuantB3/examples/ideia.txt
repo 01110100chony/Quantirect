@@ -1,0 +1,1 @@
+Escolha 3 ações por maior momentum de 20 pregões, com liquidez de 5 pregões acima de 1000000, rebalanceamento mensal e limite de 35% por ação.

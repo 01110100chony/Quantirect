@@ -1,0 +1,42 @@
+{
+  "coleta": "2026-12-23",
+  "inicio": "2018-01-01",
+  "fim": "2025-12-31",
+  "licenca": "ODbL-1.0",
+  "fontes": {
+    "tesouro.csv": {
+      "url": "https://www.tesourotransparente.gov.br/ckan/dataset/df56aa42-484a-4a59-8184-7676580c81e3/resource/796d2059-14e9-44e3-80c9-2d9e30b405c1/download/precotaxatesourodireto.csv",
+      "sha256": "1f631c7e72a2dd0e353a819a584b21eb6d221b6850280c43021c7b1cdf10e755",
+      "bytes": 14806314
+    },
+    "bcb11.json": {
+      "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.11/dados?formato=json&dataInicial=01/01/2018&dataFinal=31/12/2025",
+      "sha256": "beafaec10f3a5e62f000e69680fb380ebb8290c735369a2b10f9267de993067b",
+      "bytes": 82411
+    },
+    "ipe.zip": {
+      "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2025.zip",
+      "sha256": "b004b6b0cfcba63ebe5e3b5860fa3ec8b5702ce3edc29c90fd52940beaf6dca6",
+      "bytes": 2268059
+    },
+    "itr.zip": {
+      "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2025.zip",
+      "sha256": "3808e5fb10e6b743e6e5073f8914534deac4e1d8f88bf2a1209ca1f524270aae",
+      "bytes": 31744360
+    }
+  },
+  "arquivos": {
+    "prefixados.csv": {
+      "linhas": 9857,
+      "sha256": "1ef3a18c67633ba020ead7abe85582368dc6ff16c670aeffc3f94c25c6715bc6"
+    },
+    "selic.csv": {
+      "linhas": 2010,
+      "sha256": "a213c2f25b8a52e03c74fb459d5ddd237d4e6eccc4dd8f7e8009a1ff358cfc02"
+    },
+    "cvm.csv": {
+      "linhas": 3,
+      "sha256": "f7e15e4c5c61b29981e3e2b2d5109f9cd307166a53e1d5d0cadf4c8673448b57"
+    }
+  }
+}

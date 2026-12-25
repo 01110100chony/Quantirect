@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src /*REDE*/; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme"  content="light"><title>Quantirect · Pesquisa e auditoria</title>
+<style>/*ESTILO*/</style>
+</head>
+<body>
+<header class="top">
+ <div class="brand"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0d453e"/><path d="M9 24L16 16L21 21L31 10M11 31L17 25L21 29L31 19" stroke="#b7f3cb" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>Quantirect<span class="version"><!--VERSAO--></span></div>
+ <span class="mode" id="mode"></span><div class="grow"></div>
+ <button class="bare" data-a="history" id="hist"></button>
+ <button class="solid" data-a="new" id="new">＋ Nova hipótese</button>
+</header>
+<div class="shell">
+ <aside id="col">
+  <div class="ashead"><b id="asname">Assistente de pesquisa</b><button class="bare sm" data-a="help" id="help" aria-label="Como usar"></button></div>
+  <div id="talk" role="log" aria-live="polite"></div>
+  <div id="compose"><div id="fast"></div>
+   <form id="form"><textarea maxlength="8000" aria-label="Pedido ao Quantirect" rows="3" id="text" placeholder="Descreva sua hipótese ou pergunte sobre o estudo…"></textarea>
+    <div class="row"><button type="button" data-a="ideas" class="bare sm" id="ideas">Exemplos</button><div class="grow"></div><button type="submit" class="solid send" id="send" aria-label="Enviar"></button></div>
+   </form><div class="caption" id="foot"></div>
+  </div>
+ </aside>
+ <main id="main">
+  <div id="head"></div>
+  <nav id="tabs" aria-label="Análise"></nav>
+  <section id="body"></section>
+  <div id="print"></div>
+  <footer>Pesquisa histórica. Sinais simulados na amostra, sem envio de ordens ou previsão de retorno.</footer>
+ </main>
+</div>
+<dialog id="dialog"><div class="row"><h2 id="modalname"></h2><div class="grow"></div><button class="bare" data-a="close" aria-label="Fechar">✕</button></div><div id="modal"></div></dialog>
+<div id="msg" role="status" hidden></div>
+<script>const cfg=/*ENTRADA*/;</script><script>/*APLICATIVO*/</script>
+</body></html>

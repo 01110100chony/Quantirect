@@ -1,0 +1,82 @@
+{
+  "controle": {
+    "estado": "verificado",
+    "lean": "4.19.0",
+    "teoremas": 15,
+    "escopo": "sinal_dsl_e_execucao",
+    "sessoes": 1745,
+    "ordens": 35,
+    "saldo_cent": 18596993,
+    "replay": 85,
+    "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "codigo": "3933acf762a825c78389332b662bd2986e38f55faa5225de1c3fc506764af835",
+    "testemunho": "1cb9814ba51585cb075f6bda7d9042c528ca00e645dc31b4b253867cfedc603c"
+  },
+  "bloqueios": 15,
+  "casos": {
+    "lote_1_alvo_40": {
+      "avaliar_livro": "Auditoria recusou • lote em 2022-03-18, esperado [('2029-01-01', 10181)], recebido [('2029-01-01', 254)]",
+      "verificar": "uncaught exception: mismatch lot 20220318"
+    },
+    "lote_49_alvo_40": {
+      "avaliar_livro": "Auditoria recusou • lote em 2022-03-18, esperado [('2029-01-01', 10181)], recebido [('2029-01-01', 12472)]",
+      "verificar": "uncaught exception: mismatch lot 20220318"
+    },
+    "ordens_tarifa": {
+      "avaliar_livro": "Auditoria recusou • liquidação 2022-03-18",
+      "verificar": "uncaught exception: mismatch ledger 20220318"
+    },
+    "ordens_pu": {
+      "avaliar_livro": "Auditoria recusou • liquidação 2022-03-18",
+      "verificar": "uncaught exception: mismatch ledger 20220318"
+    },
+    "ordens_fluxo": {
+      "avaliar_livro": "Auditoria recusou • liquidação 2022-03-18",
+      "verificar": "uncaught exception: mismatch ledger 20220318"
+    },
+    "ordens_spread": {
+      "avaliar_livro": "Auditoria recusou • liquidação 2022-03-18",
+      "verificar": "uncaught exception: mismatch ledger 20220318"
+    },
+    "dias_nav": {
+      "avaliar_livro": "Auditoria recusou • marcação 2019-01-03",
+      "verificar": "uncaught exception: mismatch ledger 20190103"
+    },
+    "dias_selic": {
+      "avaliar_livro": "Auditoria recusou • marcação 2019-01-03",
+      "verificar": "uncaught exception: mismatch ledger 20190103"
+    },
+    "dias_caixa": {
+      "avaliar_livro": "Auditoria recusou • marcação 2019-01-03",
+      "verificar": "uncaught exception: mismatch ledger 20190103"
+    },
+    "decisoes_alvo": {
+      "avaliar_livro": "Auditoria recusou • sinal 2019-01-02",
+      "verificar": "uncaught exception: mismatch ledger 20190102"
+    },
+    "decisoes_taxa": {
+      "avaliar_livro": "Auditoria recusou • sinal 2019-01-02",
+      "verificar": "uncaught exception: mismatch ledger 20190102"
+    },
+    "sem_ultimo_ordens": {
+      "avaliar_livro": "Auditoria recusou • lote em 2025-12-30, esperado [('2032-01-01', -16038)], recebido []",
+      "verificar": "uncaught exception: mismatch ledger 20251230"
+    },
+    "sem_ultimo_decisoes": {
+      "avaliar_livro": "Auditoria recusou • agenda",
+      "verificar": "uncaught exception: mismatch ledger 20251230"
+    },
+    "duplicata": {
+      "avaliar_livro": "Auditoria recusou • lote em 2022-03-18, esperado [('2029-01-01', 10181)], recebido [('2029-01-01', 10181), ('2029-01-01', 10181)]",
+      "verificar": "uncaught exception: mismatch ledger 20220318"
+    },
+    "publicacao_tardia": {
+      "avaliar_livro": "Auditoria recusou • dado tardio 2019-01-02",
+      "verificar": "uncaught exception: mismatch knowledge 20190102"
+    }
+  }
+}

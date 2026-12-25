@@ -1,0 +1,77 @@
+{
+  "lean": true,
+  "estados": [
+    {
+      "seq": 1,
+      "evento": "reservar",
+      "unidades": 70,
+      "pendente": 70,
+      "posicao": 0,
+      "aceito": true,
+      "disponivel": 30
+    },
+    {
+      "seq": 2,
+      "evento": "executar",
+      "unidades": 30,
+      "pendente": 40,
+      "posicao": 30,
+      "aceito": true,
+      "disponivel": 30
+    },
+    {
+      "seq": 3,
+      "evento": "reservar",
+      "unidades": 50,
+      "pendente": 40,
+      "posicao": 30,
+      "aceito": false,
+      "disponivel": 30
+    },
+    {
+      "seq": 4,
+      "evento": "cancelar",
+      "unidades": 20,
+      "pendente": 20,
+      "posicao": 30,
+      "aceito": true,
+      "disponivel": 50
+    },
+    {
+      "seq": 5,
+      "evento": "vender",
+      "unidades": 35,
+      "pendente": 20,
+      "posicao": 30,
+      "aceito": false,
+      "disponivel": 50
+    },
+    {
+      "seq": 6,
+      "evento": "vender",
+      "unidades": 10,
+      "pendente": 20,
+      "posicao": 20,
+      "aceito": true,
+      "disponivel": 60
+    },
+    {
+      "seq": 7,
+      "evento": "reservar",
+      "unidades": 60,
+      "pendente": 80,
+      "posicao": 20,
+      "aceito": true,
+      "disponivel": 0
+    },
+    {
+      "seq": 8,
+      "evento": "executar",
+      "unidades": 80,
+      "pendente": 0,
+      "posicao": 100,
+      "aceito": true,
+      "disponivel": 0
+    }
+  ]
+}

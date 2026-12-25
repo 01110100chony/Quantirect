@@ -1,0 +1,12 @@
+name = "quantb3"
+version = "0.2.0"
+defaultTargets = ["QuantB3", "Checks", "Replay"]
+
+[[lean_lib]]
+name = "QuantB3"
+
+[[lean_lib]]
+name = "Checks"
+
+[[lean_lib]]
+name = "Replay"

@@ -1,0 +1,246 @@
+{
+  "version": "0.2.0",
+  "strategy": {
+    "name": "PilotoBR",
+    "universe": "B3",
+    "rebalance": "daily",
+    "where": {
+      "op": "and",
+      "left": {
+        "op": "gt",
+        "left": {
+          "op": "profit"
+        },
+        "right": {
+          "op": "const",
+          "unit": "brl",
+          "value": "0"
+        }
+      },
+      "right": {
+        "op": "gt",
+        "left": {
+          "op": "roe"
+        },
+        "right": {
+          "op": "const",
+          "unit": "ratio",
+          "value": "0"
+        }
+      }
+    },
+    "rank": {
+      "op": "volatility",
+      "n": 3
+    },
+    "direction": "asc",
+    "top": 2,
+    "weight": "equal",
+    "cap_bps": 4500,
+    "execution": "next_open",
+    "fee_bps": 2,
+    "slippage_bps": 5,
+    "lot": 100,
+    "cash_cents": 10000000
+  },
+  "ast_sha256": "f56b1e73865052d8f9ee34cd9c761089b3c21bb68a90b15597bd558be4f07af4",
+  "data": {
+    "files": [
+      "COTAHIST_M052024.ZIP"
+    ],
+    "synthetic": false,
+    "first": "2024-05-02",
+    "last": "2024-05-31",
+    "sessions": 21,
+    "calendar": "provided",
+    "calendar_sha256": "b840acda40f81b8488d5d2bbf078fe63cc66d9740f0cb5248ab260da6121014d",
+    "actions_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "actions": 0,
+    "ingest": {
+      "cotahist_records": 212965,
+      "cotahist_files": 1,
+      "calendar_source": "provided",
+      "cash_market_bdi": {
+        "02": 7083,
+        "07": 61,
+        "08": 421,
+        "10": 121,
+        "12": 6065,
+        "13": 642,
+        "14": 2391,
+        "22": 145,
+        "34": 7746,
+        "35": 186,
+        "36": 1431,
+        "58": 22
+      },
+      "selected_ignored_bdi": {},
+      "observed_sessions": 21,
+      "empty_sessions": 0,
+      "bars": 84,
+      "actions": 0
+    },
+    "symbols": 4,
+    "bars": 84,
+    "filings": 16,
+    "bars_sha256": "f228eaf376ca2afdc918f422e26b7300a0d95d8d5da013917bc9e44046404c06",
+    "filings_sha256": "7a3894f897ecaf7f1dfd3f1097128972c0480c6a3cfcc130365e05ecca00235f",
+    "cvm": {
+      "mode": "ttm",
+      "lag_days": 1,
+      "inputs": [
+        {
+          "file": "dfp_cia_aberta_2023.zip",
+          "sha256": "1764c73cf973f5a5dd9c0849005cc3477c8ebc992936c0f6b7360c245553a58f"
+        },
+        {
+          "file": "itr_cia_aberta_2024.zip",
+          "sha256": "e575b8a840ded109ae8e7505d659904103de046b711b14f1ce5ae7abce229336"
+        },
+        {
+          "file": "piloto.csv",
+          "sha256": "aacf91ed7eea5dd16067e85c7823b6747d16b64995af2aebd0d64f9e64222e28"
+        }
+      ],
+      "indexed_versions": 17,
+      "rows": 16,
+      "warnings": [
+        "009512 DFP 2023-12-31 v1 doc 134555 recebido 2024-03-08: versão omitida por falta de lucro do período, patrimônio líquido."
+      ],
+      "fundamentals_sha256": "f998455509a65bcce64d0702b75b6ef6e6c8b57eb97f422d9e125fd79a39379f"
+    },
+    "bars_files": [
+      {
+        "file": "COTAHIST_M052024.ZIP",
+        "sha256": "f4d29ea46f0b30629539e6b99a35273eb4eddbe7549129e2e3f6e63346e18594"
+      }
+    ],
+    "preset": "maio2024"
+  },
+  "formal": {
+    "status": "checked",
+    "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+    "ast_sha256": "f56b1e73865052d8f9ee34cd9c761089b3c21bb68a90b15597bd558be4f07af4",
+    "instance_sha256": "b4ca070aa20c8734679e32690c2a1269121a99da465d7ae25eab70f087e253e3",
+    "model_sha256": "cc0a03ee06ad8a8ec91c45285a61139333637df07df4a7c63f75e63eb7262952",
+    "theorems": [
+      "filter_ok",
+      "ranking_ok",
+      "filings_ok",
+      "filings_rank_ok",
+      "filings_basket_ok",
+      "index_equivalence_ok",
+      "portfolio_ok",
+      "allocation_ok",
+      "weights_ok",
+      "size_ok",
+      "cash_ok"
+    ],
+    "axioms_report": "'Generated.filter_ok' depends on axioms: [propext, Quot.sound]\n'Generated.ranking_ok' depends on axioms: [propext, Quot.sound]\n'Generated.filings_ok' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Generated.filings_rank_ok' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Generated.filings_basket_ok' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Generated.index_equivalence_ok' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Generated.portfolio_ok' depends on axioms: [propext, Quot.sound]\n'Generated.allocation_ok' depends on axioms: [propext, Quot.sound]\n'Generated.weights_ok' depends on axioms: [propext]\n'Generated.size_ok' depends on axioms: [propext, Quot.sound]\n'Generated.cash_ok' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "scope": "Modelo Lean de sinais, filtros, índice de divulgações, alvos e orçamento de compra. A execução do Python é comparada em casos concretos.",
+    "replay": {
+      "status": "matched",
+      "rebalance_count": 21,
+      "nonempty": 18,
+      "clock_checks": 21,
+      "filings_count": 16,
+      "version_checks": 84,
+      "version_matches": 84,
+      "quote_checks": 84,
+      "reading_checks": 252,
+      "signals": [
+        "profit",
+        "roe",
+        "volatility(3)"
+      ],
+      "versions_sha256": "17daa3f8c402c5b9dd381154abf7b7c8606c1d089d72750978decd9e04e91800",
+      "quotes_sha256": "88ba46992ad4e4be8e0f5f76d980d832d0d0317192863b064a3182846431fc02",
+      "targets_sha256": "7f2e3e337bb91ef965ef7e394ad86d0e87cb00ccb468ff852b3b57e331db0241",
+      "replay_sha256": "c08b91be17526c3411b69c0cc07c9f18e3be1d0cca019f289b263df5a64a8421",
+      "driver_sha256": "7b880d8c6bc2e03a927ddc144ccd68659d0bd3377f26d70f4049dfb9a41cc0b5",
+      "scope": "Calendário de decisões, cortes, versões, leituras, filtros, notas e alvos recalculados em Lean sobre pregões, cotações e divulgações normalizados."
+    },
+    "settlement": {
+      "status": "matched",
+      "sessions": 21,
+      "plan_checks": 48,
+      "order_checks": 26,
+      "trades": 26,
+      "pending_python": 2,
+      "input_sha256": "6e33020b23eb4553851de961f94d834c5e572cdd3cf909eacc15bb93f251ee1a",
+      "model_sha256": "9536a2400ad35824e9545414344aa036a1cece6ffaa479859ca68097109979aa",
+      "output_sha256": "ea7d9cb7003799d478f407a8adffaacafdd525fa104c5ff183ad62b9005c6b40",
+      "scope": "Planos, lotes, preços executados, custos e caixa em Lean. Posições, patrimônio e créditos de eventos em Python."
+    }
+  },
+  "warnings": [
+    "2 ordem(ns) do último fechamento sem pregão seguinte na amostra.",
+    "009512 DFP 2023-12-31 v1 doc 134555 recebido 2024-03-08: versão omitida por falta de lucro do período, patrimônio líquido.",
+    "Teste de integração com preços brutos. Sem arquivo de proventos ou ajuste de retorno total.",
+    "Dados locais. Valide universo, calendários, proventos e desdobramentos."
+  ],
+  "case": "Integração COTAHIST + DFP e ITR em maio de 2024, sem proventos",
+  "symbols": [
+    "ABEV3",
+    "PETR4",
+    "VALE3",
+    "WEGE3"
+  ],
+  "transitions": [
+    {
+      "date": "2024-05-02",
+      "symbol": "ABEV3",
+      "available_at": "2024-03-01T00:00:00-03:00",
+      "period": "2023-12-31",
+      "source": "CVM 023264 DFP 2023-12-31 v1 doc 134335 | ttm"
+    },
+    {
+      "date": "2024-05-02",
+      "symbol": "PETR4",
+      "available_at": "2024-03-26T00:00:00-03:00",
+      "period": "2023-12-31",
+      "source": "CVM 009512 DFP 2023-12-31 v2 doc 135086 | ttm"
+    },
+    {
+      "date": "2024-05-02",
+      "symbol": "VALE3",
+      "available_at": "2024-04-25T00:00:00-03:00",
+      "period": "2024-03-31",
+      "source": "CVM 004170 ITR 2024-03-31 v1 doc 135918 + DFP 2023-12-31 v1 doc 134200 | ttm"
+    },
+    {
+      "date": "2024-05-02",
+      "symbol": "WEGE3",
+      "available_at": "2024-02-22T00:00:00-03:00",
+      "period": "2023-12-31",
+      "source": "CVM 005410 DFP 2023-12-31 v1 doc 134151 | ttm"
+    },
+    {
+      "date": "2024-05-03",
+      "symbol": "WEGE3",
+      "available_at": "2024-05-03T00:00:00-03:00",
+      "period": "2024-03-31",
+      "source": "CVM 005410 ITR 2024-03-31 v1 doc 136105 + DFP 2023-12-31 v1 doc 134151 | ttm"
+    },
+    {
+      "date": "2024-05-09",
+      "symbol": "ABEV3",
+      "available_at": "2024-05-09T00:00:00-03:00",
+      "period": "2024-03-31",
+      "source": "CVM 023264 ITR 2024-03-31 v1 doc 136639 + DFP 2023-12-31 v1 doc 134335 | ttm"
+    },
+    {
+      "date": "2024-05-14",
+      "symbol": "PETR4",
+      "available_at": "2024-05-14T00:00:00-03:00",
+      "period": "2024-03-31",
+      "source": "CVM 009512 ITR 2024-03-31 v1 doc 137205 + DFP 2023-12-31 v2 doc 135086 | ttm"
+    }
+  ],
+  "audit": {
+    "prefix_ok": true,
+    "ledger_ok": true,
+    "issues": [],
+    "trades": 26
+  }
+}

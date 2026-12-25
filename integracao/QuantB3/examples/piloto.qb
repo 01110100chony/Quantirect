@@ -1,0 +1,15 @@
+# Integração B3 e CVM | maio de 2024
+strategy PilotoBR {
+  universe B3;
+  rebalance daily;
+  where profit > 0 and roe > 0%;
+  rank volatility(3) asc;
+  top 2;
+  weight equal;
+  cap 45%;
+  execution next_open;
+  fee 2 bps;
+  slippage 5 bps;
+  lot 100;
+  cash 100000;
+}

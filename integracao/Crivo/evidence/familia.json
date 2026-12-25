@@ -1,0 +1,22 @@
+{
+  "recorte": "2023-01-01",
+  "n": 749,
+  "bloco": 21,
+  "semente": 1729,
+  "replicas": 5000,
+  "metodo": "máximo de somas centradas de log-retorno relativo, unilateral",
+  "estrategias": {
+    "ciclo": {
+      "p_bruto": 0.694661,
+      "p_max": 0.912218
+    },
+    "premio": {
+      "p_bruto": 0.484703,
+      "p_max": 0.731254
+    },
+    "contraria": {
+      "p_bruto": 0.812637,
+      "p_max": 0.946811
+    }
+  }
+}

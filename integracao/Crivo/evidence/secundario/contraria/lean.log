@@ -1,0 +1,17 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'Crivo.causal' depends on axioms: [Quot.sound]
+'Crivo.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crivo.delayed' depends on axioms: [propext, Quot.sound]
+'Crivo.exposure' depends on axioms: [propext, Quot.sound]
+'Crivo.stepSafe' depends on axioms: [propext, Quot.sound]
+'Crivo.sequenceSafe' depends on axioms: [propext, Quot.sound]
+'Crivo.conservation' depends on axioms: [propext, Quot.sound]
+'Crivo.ledgerConservation' depends on axioms: [propext, Quot.sound]
+'Crivo.maximalLot' depends on axioms: [propext, Quot.sound]
+'Crivo.uniqueLot' depends on axioms: [propext, Quot.sound]
+'Crivo.noFuture' depends on axioms: [propext, Quot.sound]
+'Crivo.financedLot' depends on axioms: [propext, Quot.sound]
+'Crivo.finalCash' depends on axioms: [propext, Quot.sound]
+'selectedValid' does not depend on any axioms
+'selectedBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CRIVO_OK 177 1760 105 17628672

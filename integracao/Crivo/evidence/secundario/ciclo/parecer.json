@@ -1,0 +1,534 @@
+{
+  "versao": "0.2.0",
+  "base": "61e672b00cf5c1608ec3d58c7d37f36a5c409dea361c7f7e2b3e022113ec678a",
+  "dados_atipicos": [
+    {
+      "dia": "2024-11-25",
+      "vencimento": "2025-01-01",
+      "taxa_pb": 12824,
+      "serie_sinal": false,
+      "carteira": false
+    }
+  ],
+  "mercado": "secundario",
+  "benchmark": "CDI",
+  "origem_sinal": {
+    "modo": "dsl"
+  },
+  "adversario": {
+    "calendario": {
+      "fases": [
+        {
+          "fase": 0,
+          "acumulado_pp": 8.72028,
+          "teste_aa": 0.01266093,
+          "ordens": 53,
+          "deriva": 0
+        },
+        {
+          "fase": 1,
+          "acumulado_pp": 10.94183,
+          "teste_aa": 0.01515667,
+          "ordens": 56,
+          "deriva": 0
+        },
+        {
+          "fase": 2,
+          "acumulado_pp": 7.81422,
+          "teste_aa": 0.01285346,
+          "ordens": 57,
+          "deriva": 0
+        },
+        {
+          "fase": 3,
+          "acumulado_pp": 4.44707,
+          "teste_aa": 0.01412125,
+          "ordens": 51,
+          "deriva": 0
+        },
+        {
+          "fase": 4,
+          "acumulado_pp": -1.44887,
+          "teste_aa": 0.01446175,
+          "ordens": 51,
+          "deriva": 0
+        },
+        {
+          "fase": 5,
+          "acumulado_pp": 3.3745,
+          "teste_aa": 0.01628043,
+          "ordens": 54,
+          "deriva": 0
+        },
+        {
+          "fase": 6,
+          "acumulado_pp": 4.28402,
+          "teste_aa": 0.01354549,
+          "ordens": 50,
+          "deriva": 0
+        },
+        {
+          "fase": 7,
+          "acumulado_pp": 10.17213,
+          "teste_aa": 0.01197863,
+          "ordens": 45,
+          "deriva": 0
+        },
+        {
+          "fase": 8,
+          "acumulado_pp": 1.09166,
+          "teste_aa": -0.00020569,
+          "ordens": 46,
+          "deriva": 0
+        },
+        {
+          "fase": 9,
+          "acumulado_pp": 0.22052,
+          "teste_aa": -0.00205683,
+          "ordens": 47,
+          "deriva": 0
+        },
+        {
+          "fase": 10,
+          "acumulado_pp": -7.1964,
+          "teste_aa": -0.00340729,
+          "ordens": 49,
+          "deriva": 0
+        },
+        {
+          "fase": 11,
+          "acumulado_pp": -8.06958,
+          "teste_aa": -0.00731378,
+          "ordens": 49,
+          "deriva": 0
+        },
+        {
+          "fase": 12,
+          "acumulado_pp": -13.71948,
+          "teste_aa": -0.01002044,
+          "ordens": 48,
+          "deriva": 0
+        },
+        {
+          "fase": 13,
+          "acumulado_pp": -9.88515,
+          "teste_aa": -0.0034705,
+          "ordens": 49,
+          "deriva": 0
+        },
+        {
+          "fase": 14,
+          "acumulado_pp": -8.26077,
+          "teste_aa": -0.00427727,
+          "ordens": 51,
+          "deriva": 0
+        },
+        {
+          "fase": 15,
+          "acumulado_pp": -1.44616,
+          "teste_aa": -0.00307939,
+          "ordens": 52,
+          "deriva": 0
+        },
+        {
+          "fase": 16,
+          "acumulado_pp": -1.42787,
+          "teste_aa": -0.00353015,
+          "ordens": 49,
+          "deriva": 0
+        },
+        {
+          "fase": 17,
+          "acumulado_pp": 5.65515,
+          "teste_aa": 0.00134773,
+          "ordens": 53,
+          "deriva": 0
+        },
+        {
+          "fase": 18,
+          "acumulado_pp": 4.73013,
+          "teste_aa": 0.00391108,
+          "ordens": 48,
+          "deriva": 0
+        },
+        {
+          "fase": 19,
+          "acumulado_pp": 1.74129,
+          "teste_aa": 0.00129957,
+          "ordens": 45,
+          "deriva": 0
+        },
+        {
+          "fase": 20,
+          "acumulado_pp": 5.42252,
+          "teste_aa": 0.00108508,
+          "ordens": 52,
+          "deriva": 0
+        }
+      ],
+      "pior": {
+        "fase": 12,
+        "acumulado_pp": -13.71948,
+        "teste_aa": -0.01002044,
+        "ordens": 48,
+        "deriva": 0
+      },
+      "melhor": {
+        "fase": 1,
+        "acumulado_pp": 10.94183,
+        "teste_aa": 0.01515667,
+        "ordens": 56,
+        "deriva": 0
+      },
+      "mediana_teste_aa": 0.00129957,
+      "positivas": 12
+    },
+    "choque_combinado": {
+      "fase": 12,
+      "custo_pb": 17,
+      "acumulado_pp": -19.7174,
+      "teste_aa": -0.01537952,
+      "ordens": 48,
+      "deriva": 0
+    },
+    "placebo": {
+      "semente": 91027,
+      "amostras": 32,
+      "excessos_pp": [
+        5.56055,
+        -4.38255,
+        -4.38971,
+        8.18641,
+        -7.63824,
+        -4.91781,
+        3.41083,
+        -0.21453,
+        14.61681,
+        -0.59763,
+        4.63043,
+        0.33513,
+        -19.76709,
+        -16.54119,
+        -2.25568,
+        4.9833,
+        -10.46036,
+        -3.92121,
+        -4.85858,
+        5.21222,
+        0.62886,
+        -3.85161,
+        -16.27987,
+        -6.48385,
+        -16.57908,
+        -9.14459,
+        -0.63067,
+        -2.54092,
+        0.87329,
+        5.17866,
+        -7.17236,
+        2.54938
+      ],
+      "melhores_ou_iguais": 1
+    },
+    "parametros": {
+      "original": {
+        "acumulado_pp": 8.72028,
+        "teste_aa": 0.01266093,
+        "ordens": 53,
+        "deriva": 0
+      },
+      "passo_16": {
+        "acumulado_pp": -3.82024,
+        "teste_aa": -0.00453586,
+        "ordens": 59,
+        "deriva": 0
+      },
+      "passo_26": {
+        "acumulado_pp": 8.71634,
+        "teste_aa": 0.01219178,
+        "ordens": 41,
+        "deriva": 0
+      },
+      "atraso_4": {
+        "acumulado_pp": 7.33228,
+        "teste_aa": 0.00610617,
+        "ordens": 46,
+        "deriva": 0
+      },
+      "regra1_janela_37": {
+        "acumulado_pp": 10.6564,
+        "teste_aa": 0.01266154,
+        "ordens": 55,
+        "deriva": 0
+      },
+      "regra1_janela_47": {
+        "acumulado_pp": 8.72028,
+        "teste_aa": 0.01266093,
+        "ordens": 53,
+        "deriva": 0
+      }
+    },
+    "walk_forward": [
+      {
+        "ano": "2023",
+        "escolha": "atraso_4",
+        "treino_ate": "2022-12-30",
+        "teste_inicio": "2023-01-02",
+        "teste_fim": "2023-12-29",
+        "acumulado_pp": 2.42844,
+        "teste_aa": 0.02175426,
+        "ordens": 11,
+        "deriva": 0
+      },
+      {
+        "ano": "2024",
+        "escolha": "atraso_4",
+        "treino_ate": "2023-12-29",
+        "teste_inicio": "2024-01-02",
+        "teste_fim": "2024-12-31",
+        "acumulado_pp": -1.6805,
+        "teste_aa": -0.01510399,
+        "ordens": 4,
+        "deriva": 0
+      },
+      {
+        "ano": "2025",
+        "escolha": "atraso_4",
+        "treino_ate": "2024-12-31",
+        "teste_inicio": "2025-01-02",
+        "teste_fim": "2025-12-31",
+        "acumulado_pp": -0.96593,
+        "teste_aa": -0.0084537,
+        "ordens": 10,
+        "deriva": 0
+      }
+    ],
+    "dsr": {
+      "dsr": 0.5585778,
+      "n": 1760,
+      "tentativas": 6,
+      "sr_diario": 0.01523732,
+      "limiar_diario": 0.011781121,
+      "assimetria": 2.852079,
+      "curtose": 190.839948
+    },
+    "cscv": {
+      "pbo": 0.5857143,
+      "particoes": 70,
+      "total": 70,
+      "configuracoes": 6
+    },
+    "regimes": {
+      "serie": "Meta Selic",
+      "grupos": {
+        "alta": {
+          "dias": 595,
+          "relativo": 0.0277551
+        },
+        "queda": {
+          "dias": 501,
+          "relativo": 0.02250643
+        },
+        "estavel": {
+          "dias": 664,
+          "relativo": -0.00307798
+        }
+      }
+    },
+    "liquidez": {
+      "max_fracao": 0.00539486,
+      "dia": "2023-12-07",
+      "limite": 0.01
+    },
+    "alertas": [
+      "Alguma fase perdeu para a referência ou empatou",
+      "Pior fase com custo adicional sem vantagem",
+      "Sharpe deflacionado ausente ou abaixo de 0,95",
+      "CSCV inconclusivo ou PBO de pelo menos 50%"
+    ]
+  },
+  "motor": "bcc78de11c2ea793eaa3f94030421190eb7b81e8229b7aabadbb09a29bc86382",
+  "programa": "fa199e3de2782ac77a82b03f1fbdaafe8776417d91f77ccfb0746c4c30a29f70",
+  "plano": {
+    "nome": "Ciclo",
+    "regras": [
+      {
+        "tipo": "abaixo",
+        "janela": 42,
+        "pb": 0
+      },
+      {
+        "tipo": "queda",
+        "janela": 21,
+        "pb": 10
+      }
+    ],
+    "qualquer": false,
+    "peso": 6000,
+    "limite": 7000,
+    "passo": 21,
+    "atraso": 2,
+    "custo": 2
+  },
+  "resumo": {
+    "final_cent": 19172109,
+    "retorno": 0.9172109,
+    "diferenca_pp": 8.72028,
+    "drawdown": -0.039449239,
+    "sharpe_excesso": 0.24254,
+    "ordens": 53,
+    "tarifa_cent": 64598,
+    "spread_cent": 0,
+    "dias_deriva": 0,
+    "decisoes": 85,
+    "cdi_cent": 18300081,
+    "retorno_cdi": 0.8300081
+  },
+  "anos": [
+    {
+      "ano": "2019",
+      "retorno": 0.0847494,
+      "teste": false,
+      "cdi": 0.0594175
+    },
+    {
+      "ano": "2020",
+      "retorno": 0.03594213,
+      "teste": false,
+      "cdi": 0.02767719
+    },
+    {
+      "ano": "2021",
+      "retorno": 0.03309919,
+      "teste": false,
+      "cdi": 0.0439513
+    },
+    {
+      "ano": "2022",
+      "retorno": 0.11001071,
+      "teste": false,
+      "cdi": 0.12372985
+    },
+    {
+      "ano": "2023",
+      "retorno": 0.15913601,
+      "teste": true,
+      "cdi": 0.13047391
+    },
+    {
+      "ano": "2024",
+      "retorno": 0.10218725,
+      "teste": true,
+      "cdi": 0.1087403
+    },
+    {
+      "ano": "2025",
+      "retorno": 0.16451747,
+      "teste": true,
+      "cdi": 0.14313263
+    }
+  ],
+  "estatistica": {
+    "inicio": "2023-01-01",
+    "n": 754,
+    "bloco": 21,
+    "replicas": 1000,
+    "semente": 1729,
+    "relativo_anual": 0.01266093,
+    "p025": -0.00879831,
+    "p975": 0.03605714
+  },
+  "auditor": {
+    "saldos": 1760,
+    "ordens": 53,
+    "agenda": 85,
+    "divergencias": 0
+  },
+  "formal": {
+    "estado": "verificado",
+    "lean": "4.19.0",
+    "teoremas": 15,
+    "escopo": "sinal_dsl_e_execucao",
+    "sessoes": 1760,
+    "ordens": 53,
+    "saldo_cent": 19172109,
+    "replay": 85,
+    "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "codigo": "6686026ed3eb61b2ebb7d67bf2438ebbbb5329104e8e00b2e1235d6eeb4627f6",
+    "testemunho": "2ed51551c252d021fe41d249fc6df912bc4974592a0647acf32e1940c529feb1"
+  },
+  "critica_local": null,
+  "estresse": [
+    {
+      "cenario": "tarifa_alta",
+      "retorno": 0.8717439,
+      "diferenca_pp": 4.17358,
+      "drawdown": -0.039447772,
+      "parametros": {
+        "custo": 12
+      }
+    },
+    {
+      "cenario": "mais_atraso",
+      "retorno": 0.9033309,
+      "diferenca_pp": 7.33228,
+      "drawdown": -0.039449239,
+      "parametros": {
+        "atraso": 4
+      }
+    },
+    {
+      "cenario": "meio_peso",
+      "retorno": 0.8737342,
+      "diferenca_pp": 4.37261,
+      "drawdown": -0.019276666,
+      "parametros": {
+        "peso": 3000
+      }
+    },
+    {
+      "cenario": "sem_tarifa",
+      "retorno": 0.9264309,
+      "diferenca_pp": 9.64228,
+      "drawdown": -0.039450634,
+      "parametros": {
+        "custo": 0
+      }
+    }
+  ],
+  "revisao_documental": [
+    {
+      "corte": "07:00:00",
+      "ajustado": null,
+      "sinal": null,
+      "sobrescrito": true
+    },
+    {
+      "corte": "09:00:00",
+      "ajustado": -53400000,
+      "sinal": false,
+      "sobrescrito": true
+    },
+    {
+      "corte": "22:00:00",
+      "ajustado": 675000000,
+      "sinal": true,
+      "sobrescrito": true
+    }
+  ],
+  "alertas": [
+    "Alguma fase perdeu para a referência ou empatou",
+    "Pior fase com custo adicional sem vantagem",
+    "Sharpe deflacionado ausente ou abaixo de 0,95",
+    "CSCV inconclusivo ou PBO de pelo menos 50%",
+    "Vantagem sobre a referência sem suporte no limite inferior do intervalo"
+  ],
+  "parecer": "RETER",
+  "permissao": "SOMENTE_SIMULACAO",
+  "trilha": "e50d13f4c1833284b387366dc4a1d198dc392fbb07879cb664b7aed068a8a877",
+  "id": "463260328c3e3810bedfc68036ec51a57de70c966a620fbfddd2cbe1826f0c35"
+}

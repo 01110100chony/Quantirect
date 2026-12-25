@@ -1,0 +1,11 @@
+{
+  "source": "strategy VolatilidadeBR {\n  universe B3;\n  rebalance weekly;\n  where profit > 0 and volatility(10) < 5%;\n  rank volatility(20) asc;\n  top 3;\n  weight equal;\n  cap 40%;\n  execution next_open;\n  fee 2 bps;\n  slippage 5 bps;\n  lot 100;\n  cash 100000;\n}\n",
+  "assumptions": [
+    "Volatilidade diária populacional sem anualização.",
+    "Pesos iguais. Ações compradas na abertura seguinte com lote de 100.",
+    "Capital inicial de R$ 100 mil. Taxa de 2 bps e slippage de 5 bps."
+  ],
+  "questions": [
+    "O teto de 40% por ação e o lucro dos últimos doze meses refletem a hipótese pretendida?"
+  ]
+}

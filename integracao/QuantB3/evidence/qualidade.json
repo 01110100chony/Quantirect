@@ -1,0 +1,183 @@
+{
+  "version": "0.2.0",
+  "data": {
+    "files": [
+      "prices.csv"
+    ],
+    "synthetic": true,
+    "first": "2024-01-02",
+    "last": "2025-03-24",
+    "sessions": 320,
+    "calendar": "observed",
+    "calendar_sha256": "a5dc14cdd96656ca08eddafeb125f54bb6ff9cca1d988b775fbe4a7aaa426cce",
+    "actions_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "actions": 0,
+    "ingest": {
+      "csv_rows": 2513,
+      "calendar_source": "observed",
+      "cash_market_bdi": {},
+      "selected_ignored_bdi": {},
+      "observed_sessions": 320,
+      "empty_sessions": 0,
+      "bars": 2513,
+      "actions": 0
+    },
+    "symbols": 8,
+    "bars": 2513,
+    "filings": 49,
+    "bars_sha256": "ba8c37491a2a83e8b0abc52dd58066b0857d6999467025db628fc65cb4590807",
+    "filings_sha256": "d9e51222cbdc6f20bf0424890f98344aabd923dd11ffd8176959ecdda68eed6c"
+  },
+  "strategy": {
+    "name": "QualidadeBR",
+    "universe": "B3",
+    "rebalance": "weekly",
+    "where": {
+      "op": "and",
+      "left": {
+        "op": "and",
+        "left": {
+          "op": "gt",
+          "left": {
+            "op": "profit"
+          },
+          "right": {
+            "op": "const",
+            "unit": "brl",
+            "value": "0"
+          }
+        },
+        "right": {
+          "op": "ge",
+          "left": {
+            "op": "roe"
+          },
+          "right": {
+            "op": "const",
+            "unit": "ratio",
+            "value": "0.08"
+          }
+        }
+      },
+      "right": {
+        "op": "ge",
+        "left": {
+          "op": "close"
+        },
+        "right": {
+          "op": "sma",
+          "n": 10
+        }
+      }
+    },
+    "rank": {
+      "op": "lag",
+      "n": 1,
+      "arg": {
+        "op": "roe"
+      }
+    },
+    "direction": "desc",
+    "top": 4,
+    "weight": "equal",
+    "cap_bps": 3000,
+    "execution": "next_open",
+    "fee_bps": 3,
+    "slippage_bps": 8,
+    "lot": 100,
+    "cash_cents": 10000000
+  },
+  "ast_sha256": "0376f195a698ff78209158b885b8dc0632910de9c4e775159da1f1aed734a369",
+  "formal": {
+    "status": "checked",
+    "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+    "ast_sha256": "0376f195a698ff78209158b885b8dc0632910de9c4e775159da1f1aed734a369",
+    "instance_sha256": "b3424a9b6d5b116d733714164f682494cfe1e7a6586045a809515c2cf51344a5",
+    "model_sha256": "cc0a03ee06ad8a8ec91c45285a61139333637df07df4a7c63f75e63eb7262952",
+    "theorems": [
+      "filter_ok",
+      "ranking_ok",
+      "filings_ok",
+      "filings_rank_ok",
+      "filings_basket_ok",
+      "index_equivalence_ok",
+      "portfolio_ok",
+      "allocation_ok",
+      "weights_ok",
+      "size_ok",
+      "cash_ok"
+    ],
+    "axioms_report": "'Generated.filter_ok' depends on axioms: [propext, Quot.sound]\n'Generated.ranking_ok' depends on axioms: [propext, Quot.sound]\n'Generated.filings_ok' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Generated.filings_rank_ok' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Generated.filings_basket_ok' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Generated.index_equivalence_ok' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Generated.portfolio_ok' depends on axioms: [propext, Quot.sound]\n'Generated.allocation_ok' depends on axioms: [propext, Quot.sound]\n'Generated.weights_ok' depends on axioms: [propext]\n'Generated.size_ok' depends on axioms: [propext, Quot.sound]\n'Generated.cash_ok' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "scope": "Modelo Lean de sinais, filtros, índice de divulgações, alvos e orçamento de compra. A execução do Python é comparada em casos concretos.",
+    "replay": {
+      "status": "matched",
+      "rebalance_count": 65,
+      "nonempty": 54,
+      "clock_checks": 320,
+      "filings_count": 49,
+      "version_checks": 2560,
+      "version_matches": 2488,
+      "quote_checks": 509,
+      "reading_checks": 2545,
+      "signals": [
+        "profit",
+        "roe",
+        "close",
+        "sma(10)",
+        "lag(roe,1)"
+      ],
+      "versions_sha256": "4b571056f714cb58b114c9238b3ea9ce2017c2ead7010fa052aecd46edd6b5a8",
+      "quotes_sha256": "a6d95da307880d8585572e38f1be10b7d9d8b42814e6999b4d3f304d98310624",
+      "targets_sha256": "99f9f31db79bda8c008ee640cad478d1fad046c1e4d94281dffa4bbce594f6e2",
+      "replay_sha256": "c08b91be17526c3411b69c0cc07c9f18e3be1d0cca019f289b263df5a64a8421",
+      "driver_sha256": "55e33b59d7738e651a554337ae2b30e8088c695ad468b275b8eace0156e7a700",
+      "scope": "Calendário de decisões, cortes, versões, leituras, filtros, notas e alvos recalculados em Lean sobre pregões, cotações e divulgações normalizados."
+    },
+    "settlement": {
+      "status": "matched",
+      "sessions": 320,
+      "plan_checks": 184,
+      "order_checks": 133,
+      "trades": 132,
+      "pending_python": 4,
+      "input_sha256": "c33f84e4276bc4c35ce1d1ffeeba788439648940dfb767a36c6e33d51448b08c",
+      "model_sha256": "9536a2400ad35824e9545414344aa036a1cece6ffaa479859ca68097109979aa",
+      "output_sha256": "ab47c84704a4eefd315f35cfc1656a084a0a1164d6b81e2e466addb7aa293651",
+      "scope": "Planos, lotes, preços executados, custos e caixa em Lean. Posições, patrimônio e créditos de eventos em Python."
+    }
+  },
+  "metrics": {
+    "initial_equity_cents": 10000000,
+    "final_equity_cents": 9649397,
+    "total_return": -0.0350603,
+    "max_drawdown": -0.1001995,
+    "volatility_annualized": 0.0773985427103114,
+    "turnover": 32.16251806609042,
+    "fees_cents": 92603,
+    "slippage_cents": 246200,
+    "dividends_cents": 144500,
+    "dividends_paid_cents": 144500,
+    "receivables_cents": 0,
+    "delist_proceeds_cents": 0,
+    "trade_count": 132,
+    "pending_order_count": 4,
+    "stale_days": 0
+  },
+  "warnings": [
+    "4 ordem(ns) do último fechamento sem pregão seguinte na amostra."
+  ],
+  "checks": {
+    "prefix_ok": true,
+    "cutoff": "2024-10-24",
+    "ledger_ok": true,
+    "stress_costs": {
+      "fee_bps": 6,
+      "slippage_bps": 16
+    },
+    "stress_return": -0.0671106,
+    "benchmark_return": -0.0616811,
+    "issues": [
+      "A referência equiponderada teve posições com preços antigos."
+    ]
+  }
+}

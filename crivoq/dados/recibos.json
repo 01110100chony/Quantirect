@@ -1,0 +1,3941 @@
+[
+  {
+    "contrato": "estudo/0.1",
+    "nativo": {
+      "motor": "Crivo",
+      "versao": "0.2.0",
+      "distribuicao": "83fe3fe039bcfd508cd0e17f23ce9d96ee9d340ac3b2ba97a757480296d72814",
+      "id": "8f346463093fddbcab69119daaf4157fe4172334d471b7a3d9396170da3b5628",
+      "recibo": {
+        "nome": "evidence/ciclo/parecer.json",
+        "sha256": "fa529c76018038691014e6d52b31a0d273d6b94667cd3bef2ccc0c0ef1e1324d"
+      },
+      "parecer": "RETER",
+      "formal": "verificado",
+      "escopo": "sinal_dsl_e_execucao",
+      "artefato_lean": "6686026ed3eb61b2ebb7d67bf2438ebbbb5329104e8e00b2e1235d6eeb4627f6",
+      "motivos": [
+        "Alguma fase perdeu para a referência ou empatou",
+        "Pior fase com custo adicional sem vantagem",
+        "Sharpe deflacionado ausente ou abaixo de 0,95",
+        "Vantagem sobre a referência sem suporte no limite inferior do intervalo",
+        "Ao menos um cenário ficou na referência ou abaixo dela",
+        "Estratégia não superou a referência no período completo"
+      ]
+    },
+    "regra": {
+      "nome": "Ciclo",
+      "linguagem": "crivo",
+      "texto_sha256": "fa199e3de2782ac77a82b03f1fbdaafe8776417d91f77ccfb0746c4c30a29f70",
+      "ir_sha256": "3da61dc6816764aea382fd44c9687f651fc27ab8a6507e943b532b8dbefcc129",
+      "parametros": {
+        "nome": "Ciclo",
+        "regras": [
+          {
+            "tipo": "abaixo",
+            "janela": 42,
+            "pb": 0
+          },
+          {
+            "tipo": "queda",
+            "janela": 21,
+            "pb": 10
+          }
+        ],
+        "qualquer": false,
+        "peso": 6000,
+        "limite": 7000,
+        "passo": 21,
+        "atraso": 2,
+        "custo": 2
+      },
+      "sinal": "dsl",
+      "fita_sha256": null,
+      "proposta": "EXEMPLO"
+    },
+    "dados": {
+      "perfil": "tesouro",
+      "origem": "HISTORICO_DOCUMENTADO",
+      "brutos": [
+        {
+          "nome": "bcb11.json",
+          "sha256": "beafaec10f3a5e62f000e69680fb380ebb8290c735369a2b10f9267de993067b"
+        },
+        {
+          "nome": "ipe.zip",
+          "sha256": "b004b6b0cfcba63ebe5e3b5860fa3ec8b5702ce3edc29c90fd52940beaf6dca6"
+        },
+        {
+          "nome": "itr.zip",
+          "sha256": "3808e5fb10e6b743e6e5073f8914534deac4e1d8f88bf2a1209ca1f524270aae"
+        },
+        {
+          "nome": "tesouro.csv",
+          "sha256": "1f631c7e72a2dd0e353a819a584b21eb6d221b6850280c43021c7b1cdf10e755"
+        }
+      ],
+      "normalizados": [
+        {
+          "nome": "cvm.csv",
+          "sha256": "f7e15e4c5c61b29981e3e2b2d5109f9cd307166a53e1d5d0cadf4c8673448b57"
+        },
+        {
+          "nome": "manifesto.json",
+          "sha256": "290dd6bd399263a6f08d56535e8c2ebad32a3e498eb6b845c5bd2cf0f38a83c9"
+        },
+        {
+          "nome": "prefixados.csv",
+          "sha256": "1ef3a18c67633ba020ead7abe85582368dc6ff16c670aeffc3f94c25c6715bc6"
+        },
+        {
+          "nome": "selic.csv",
+          "sha256": "a213c2f25b8a52e03c74fb459d5ddd237d4e6eccc4dd8f7e8009a1ff358cfc02"
+        }
+      ],
+      "calendario_sha256": "041d5fc787b5b08d32b077b1a20d63eb493628cc4bd8658928282b2495730e9f",
+      "escopo_calendario": "sessões simuladas sem aquecimento, JSON canônico",
+      "primeiro": "2019-01-02",
+      "ultimo": "2025-12-30",
+      "disponibilidade": "aproximada ao fim da sessão seguinte",
+      "insumos_no_pacote": true
+    },
+    "politica": {
+      "moeda": "BRL",
+      "caixa_inicial": "SEM_POSICOES",
+      "capital_cent": 10000000,
+      "q_por_unidade": 100,
+      "referencia": "Selic",
+      "execucao": "dimensionamento retrospectivo",
+      "preco": "PU de compra e venda",
+      "limite": "posição após rebalancear e alerta entre datas",
+      "encerramento": "liquidar"
+    },
+    "pesquisa": {
+      "familia": null,
+      "pai": null,
+      "corte_reservado": null
+    },
+    "contagens": {
+      "sessoes": 1745,
+      "decisoes": 85,
+      "ordens_tentadas": null,
+      "negocios": 53,
+      "pendentes": null
+    },
+    "revisao": {
+      "integridade": "PASSOU",
+      "reexecucao": "NAO_EXECUTADO",
+      "livro_python_declarado": "PASSOU",
+      "origem_cliente": "NAO_EXECUTADO",
+      "estatistica": "NAO_EXECUTADO",
+      "aceite_humano": "NAO_EXECUTADO",
+      "envio_ordens": false,
+      "promocao": false
+    },
+    "id": "7a4286b1f5ad14b8568fc731ae6f16b9f37aef6fd8574df9698ccfc73a53e44f"
+  },
+  {
+    "contrato": "estudo/0.1",
+    "nativo": {
+      "motor": "Crivo",
+      "versao": "0.2.0",
+      "distribuicao": "83fe3fe039bcfd508cd0e17f23ce9d96ee9d340ac3b2ba97a757480296d72814",
+      "id": "09a90bec2dbd05ba587a9a16b0fb42a5fdf0ec375bb2433845cdd101b40f75e6",
+      "recibo": {
+        "nome": "evidence/contraria/parecer.json",
+        "sha256": "cdb015b9f8f42ba3dc0b2eed69157f3ebf3b5da71d19dd55edd4debdbb926337"
+      },
+      "parecer": "RETER",
+      "formal": "verificado",
+      "escopo": "sinal_dsl_e_execucao",
+      "artefato_lean": "00c1fcd6fe60e63b1b7ca2cc34087f68b08665648221249c5f300694d3bb9386",
+      "motivos": [
+        "Alguma fase perdeu para a referência ou empatou",
+        "Mediana das fases sem vantagem no teste",
+        "Pior fase com custo adicional sem vantagem",
+        "Sharpe deflacionado ausente ou abaixo de 0,95",
+        "Vantagem sobre a referência sem suporte no limite inferior do intervalo",
+        "Ao menos um cenário ficou na referência ou abaixo dela",
+        "Estratégia não superou a referência no período completo"
+      ]
+    },
+    "regra": {
+      "nome": "Contraria",
+      "linguagem": "crivo",
+      "texto_sha256": "cb01891464806cb6b8cb0ae0584489d93ad2667c46c975ed491cd22c5b2b417c",
+      "ir_sha256": "39e04f00378df2cf78b239c9e739d95574ad04d763ddcf560c05c602ea56b0c2",
+      "parametros": {
+        "nome": "Contraria",
+        "regras": [
+          {
+            "tipo": "alta",
+            "janela": 42,
+            "pb": 65
+          },
+          {
+            "tipo": "acima",
+            "janela": 126,
+            "pb": 0
+          }
+        ],
+        "qualquer": true,
+        "peso": 3500,
+        "limite": 4500,
+        "passo": 10,
+        "atraso": 3,
+        "custo": 3
+      },
+      "sinal": "dsl",
+      "fita_sha256": null,
+      "proposta": "EXEMPLO"
+    },
+    "dados": {
+      "perfil": "tesouro",
+      "origem": "HISTORICO_DOCUMENTADO",
+      "brutos": [
+        {
+          "nome": "bcb11.json",
+          "sha256": "beafaec10f3a5e62f000e69680fb380ebb8290c735369a2b10f9267de993067b"
+        },
+        {
+          "nome": "ipe.zip",
+          "sha256": "b004b6b0cfcba63ebe5e3b5860fa3ec8b5702ce3edc29c90fd52940beaf6dca6"
+        },
+        {
+          "nome": "itr.zip",
+          "sha256": "3808e5fb10e6b743e6e5073f8914534deac4e1d8f88bf2a1209ca1f524270aae"
+        },
+        {
+          "nome": "tesouro.csv",
+          "sha256": "1f631c7e72a2dd0e353a819a584b21eb6d221b6850280c43021c7b1cdf10e755"
+        }
+      ],
+      "normalizados": [
+        {
+          "nome": "cvm.csv",
+          "sha256": "f7e15e4c5c61b29981e3e2b2d5109f9cd307166a53e1d5d0cadf4c8673448b57"
+        },
+        {
+          "nome": "manifesto.json",
+          "sha256": "290dd6bd399263a6f08d56535e8c2ebad32a3e498eb6b845c5bd2cf0f38a83c9"
+        },
+        {
+          "nome": "prefixados.csv",
+          "sha256": "1ef3a18c67633ba020ead7abe85582368dc6ff16c670aeffc3f94c25c6715bc6"
+        },
+        {
+          "nome": "selic.csv",
+          "sha256": "a213c2f25b8a52e03c74fb459d5ddd237d4e6eccc4dd8f7e8009a1ff358cfc02"
+        }
+      ],
+      "calendario_sha256": "041d5fc787b5b08d32b077b1a20d63eb493628cc4bd8658928282b2495730e9f",
+      "escopo_calendario": "sessões simuladas sem aquecimento, JSON canônico",
+      "primeiro": "2019-01-02",
+      "ultimo": "2025-12-30",
+      "disponibilidade": "aproximada ao fim da sessão seguinte",
+      "insumos_no_pacote": true
+    },
+    "politica": {
+      "moeda": "BRL",
+      "caixa_inicial": "SEM_POSICOES",
+      "capital_cent": 10000000,
+      "q_por_unidade": 100,
+      "referencia": "Selic",
+      "execucao": "dimensionamento retrospectivo",
+      "preco": "PU de compra e venda",
+      "limite": "posição após rebalancear e alerta entre datas",
+      "encerramento": "liquidar"
+    },
+    "pesquisa": {
+      "familia": null,
+      "pai": null,
+      "corte_reservado": null
+    },
+    "contagens": {
+      "sessoes": 1745,
+      "decisoes": 176,
+      "ordens_tentadas": null,
+      "negocios": 102,
+      "pendentes": null
+    },
+    "revisao": {
+      "integridade": "PASSOU",
+      "reexecucao": "NAO_EXECUTADO",
+      "livro_python_declarado": "PASSOU",
+      "origem_cliente": "NAO_EXECUTADO",
+      "estatistica": "NAO_EXECUTADO",
+      "aceite_humano": "NAO_EXECUTADO",
+      "envio_ordens": false,
+      "promocao": false
+    },
+    "id": "3faad73d64c954128d0af829a48948934c22c1056f79f778bae0aa6d717bb23e"
+  },
+  {
+    "contrato": "estudo/0.1",
+    "nativo": {
+      "motor": "Crivo",
+      "versao": "0.2.0",
+      "distribuicao": "83fe3fe039bcfd508cd0e17f23ce9d96ee9d340ac3b2ba97a757480296d72814",
+      "id": "a00f905cafdcfcbce0138330b9539c5a5000956361b2caaaf7ec5a0b839c0ed6",
+      "recibo": {
+        "nome": "evidence/ia/2/parecer.json",
+        "sha256": "6da6e0c97c99471e9bdef348d1528fffadd8ce7c52c00522b3fce5ca26d941d5"
+      },
+      "parecer": "RETER",
+      "formal": "verificado",
+      "escopo": "sinal_dsl_e_execucao",
+      "artefato_lean": "243c6b8be12831496ea4dbd9da1afba715ed4e388b66c1e50788485c7f6d9df5",
+      "motivos": [
+        "Alguma fase perdeu para a referência ou empatou",
+        "Mediana das fases sem vantagem no teste",
+        "Pior fase com custo adicional sem vantagem",
+        "Sharpe deflacionado ausente ou abaixo de 0,95",
+        "Vantagem sobre a referência sem suporte no limite inferior do intervalo",
+        "Ao menos um cenário ficou na referência ou abaixo dela",
+        "Estratégia não superou a referência no período completo"
+      ]
+    },
+    "regra": {
+      "nome": "PropostaLocal",
+      "linguagem": "crivo",
+      "texto_sha256": "5ee8ffb87a6dca755ed5b62daa743180972b3e25e155adb73e1260dadd86506d",
+      "ir_sha256": "0ec62b4c9cf09c38ced974d83fde6ad979b6f608fdfaf5a4d819e3ffb89b512b",
+      "parametros": {
+        "nome": "PropostaLocal",
+        "regras": [
+          {
+            "tipo": "acima",
+            "janela": 21,
+            "pb": 0
+          }
+        ],
+        "qualquer": false,
+        "peso": 4000,
+        "limite": 7000,
+        "passo": 21,
+        "atraso": 2,
+        "custo": 2
+      },
+      "sinal": "dsl",
+      "fita_sha256": null,
+      "proposta": "IA"
+    },
+    "dados": {
+      "perfil": "tesouro",
+      "origem": "HISTORICO_DOCUMENTADO",
+      "brutos": [
+        {
+          "nome": "bcb11.json",
+          "sha256": "beafaec10f3a5e62f000e69680fb380ebb8290c735369a2b10f9267de993067b"
+        },
+        {
+          "nome": "ipe.zip",
+          "sha256": "b004b6b0cfcba63ebe5e3b5860fa3ec8b5702ce3edc29c90fd52940beaf6dca6"
+        },
+        {
+          "nome": "itr.zip",
+          "sha256": "3808e5fb10e6b743e6e5073f8914534deac4e1d8f88bf2a1209ca1f524270aae"
+        },
+        {
+          "nome": "tesouro.csv",
+          "sha256": "1f631c7e72a2dd0e353a819a584b21eb6d221b6850280c43021c7b1cdf10e755"
+        }
+      ],
+      "normalizados": [
+        {
+          "nome": "cvm.csv",
+          "sha256": "f7e15e4c5c61b29981e3e2b2d5109f9cd307166a53e1d5d0cadf4c8673448b57"
+        },
+        {
+          "nome": "manifesto.json",
+          "sha256": "290dd6bd399263a6f08d56535e8c2ebad32a3e498eb6b845c5bd2cf0f38a83c9"
+        },
+        {
+          "nome": "prefixados.csv",
+          "sha256": "1ef3a18c67633ba020ead7abe85582368dc6ff16c670aeffc3f94c25c6715bc6"
+        },
+        {
+          "nome": "selic.csv",
+          "sha256": "a213c2f25b8a52e03c74fb459d5ddd237d4e6eccc4dd8f7e8009a1ff358cfc02"
+        }
+      ],
+      "calendario_sha256": "041d5fc787b5b08d32b077b1a20d63eb493628cc4bd8658928282b2495730e9f",
+      "escopo_calendario": "sessões simuladas sem aquecimento, JSON canônico",
+      "primeiro": "2019-01-02",
+      "ultimo": "2025-12-30",
+      "disponibilidade": "aproximada ao fim da sessão seguinte",
+      "insumos_no_pacote": true
+    },
+    "politica": {
+      "moeda": "BRL",
+      "caixa_inicial": "SEM_POSICOES",
+      "capital_cent": 10000000,
+      "q_por_unidade": 100,
+      "referencia": "Selic",
+      "execucao": "dimensionamento retrospectivo",
+      "preco": "PU de compra e venda",
+      "limite": "posição após rebalancear e alerta entre datas",
+      "encerramento": "liquidar"
+    },
+    "pesquisa": {
+      "familia": null,
+      "pai": null,
+      "corte_reservado": null
+    },
+    "contagens": {
+      "sessoes": 1745,
+      "decisoes": 85,
+      "ordens_tentadas": null,
+      "negocios": 63,
+      "pendentes": null
+    },
+    "revisao": {
+      "integridade": "PASSOU",
+      "reexecucao": "NAO_EXECUTADO",
+      "livro_python_declarado": "PASSOU",
+      "origem_cliente": "NAO_EXECUTADO",
+      "estatistica": "NAO_EXECUTADO",
+      "aceite_humano": "NAO_EXECUTADO",
+      "envio_ordens": false,
+      "promocao": false
+    },
+    "id": "522b8a5d872d737ed222d700b1340fc64bb5b4666844887ab324bb49e44cfa92"
+  },
+  {
+    "contrato": "estudo/0.1",
+    "nativo": {
+      "motor": "Crivo",
+      "versao": "0.2.0",
+      "distribuicao": "83fe3fe039bcfd508cd0e17f23ce9d96ee9d340ac3b2ba97a757480296d72814",
+      "id": "edb2fed18816818d936328fa68ca2038ea8706c18ed2ce4d0e385c930f59da60",
+      "recibo": {
+        "nome": "evidence/ia/3/parecer.json",
+        "sha256": "14b51ea9b18c59f5744b59b41c32cac50455d84a00db69f37e390bd2047b602f"
+      },
+      "parecer": "RETER",
+      "formal": "verificado",
+      "escopo": "sinal_dsl_e_execucao",
+      "artefato_lean": "cfbc737c4325828d1bce1b2dcc7dc0e07d63f98e811a836949d0566fe01676a1",
+      "motivos": [
+        "Alguma fase perdeu para a referência ou empatou",
+        "Pior fase com custo adicional sem vantagem",
+        "Sharpe deflacionado ausente ou abaixo de 0,95",
+        "Vantagem sobre a referência sem suporte no limite inferior do intervalo",
+        "Ao menos um cenário ficou na referência ou abaixo dela",
+        "Estratégia não superou a referência no período completo"
+      ]
+    },
+    "regra": {
+      "nome": "PropostaLocal",
+      "linguagem": "crivo",
+      "texto_sha256": "e188aad6709fa2e5d537d3eb126b66ce2ef98f48f4e399990863efe6c1e76dcf",
+      "ir_sha256": "ac74460c3f95223d4d8b4b2ba201af528721eb2baaef9c3d15c5a30723cd5758",
+      "parametros": {
+        "nome": "PropostaLocal",
+        "regras": [
+          {
+            "tipo": "abaixo",
+            "janela": 42,
+            "pb": 0
+          }
+        ],
+        "qualquer": false,
+        "peso": 3000,
+        "limite": 7000,
+        "passo": 21,
+        "atraso": 2,
+        "custo": 2
+      },
+      "sinal": "dsl",
+      "fita_sha256": null,
+      "proposta": "IA"
+    },
+    "dados": {
+      "perfil": "tesouro",
+      "origem": "HISTORICO_DOCUMENTADO",
+      "brutos": [
+        {
+          "nome": "bcb11.json",
+          "sha256": "beafaec10f3a5e62f000e69680fb380ebb8290c735369a2b10f9267de993067b"
+        },
+        {
+          "nome": "ipe.zip",
+          "sha256": "b004b6b0cfcba63ebe5e3b5860fa3ec8b5702ce3edc29c90fd52940beaf6dca6"
+        },
+        {
+          "nome": "itr.zip",
+          "sha256": "3808e5fb10e6b743e6e5073f8914534deac4e1d8f88bf2a1209ca1f524270aae"
+        },
+        {
+          "nome": "tesouro.csv",
+          "sha256": "1f631c7e72a2dd0e353a819a584b21eb6d221b6850280c43021c7b1cdf10e755"
+        }
+      ],
+      "normalizados": [
+        {
+          "nome": "cvm.csv",
+          "sha256": "f7e15e4c5c61b29981e3e2b2d5109f9cd307166a53e1d5d0cadf4c8673448b57"
+        },
+        {
+          "nome": "manifesto.json",
+          "sha256": "290dd6bd399263a6f08d56535e8c2ebad32a3e498eb6b845c5bd2cf0f38a83c9"
+        },
+        {
+          "nome": "prefixados.csv",
+          "sha256": "1ef3a18c67633ba020ead7abe85582368dc6ff16c670aeffc3f94c25c6715bc6"
+        },
+        {
+          "nome": "selic.csv",
+          "sha256": "a213c2f25b8a52e03c74fb459d5ddd237d4e6eccc4dd8f7e8009a1ff358cfc02"
+        }
+      ],
+      "calendario_sha256": "041d5fc787b5b08d32b077b1a20d63eb493628cc4bd8658928282b2495730e9f",
+      "escopo_calendario": "sessões simuladas sem aquecimento, JSON canônico",
+      "primeiro": "2019-01-02",
+      "ultimo": "2025-12-30",
+      "disponibilidade": "aproximada ao fim da sessão seguinte",
+      "insumos_no_pacote": true
+    },
+    "politica": {
+      "moeda": "BRL",
+      "caixa_inicial": "SEM_POSICOES",
+      "capital_cent": 10000000,
+      "q_por_unidade": 100,
+      "referencia": "Selic",
+      "execucao": "dimensionamento retrospectivo",
+      "preco": "PU de compra e venda",
+      "limite": "posição após rebalancear e alerta entre datas",
+      "encerramento": "liquidar"
+    },
+    "pesquisa": {
+      "familia": null,
+      "pai": null,
+      "corte_reservado": null
+    },
+    "contagens": {
+      "sessoes": 1745,
+      "decisoes": 85,
+      "ordens_tentadas": null,
+      "negocios": 56,
+      "pendentes": null
+    },
+    "revisao": {
+      "integridade": "PASSOU",
+      "reexecucao": "NAO_EXECUTADO",
+      "livro_python_declarado": "PASSOU",
+      "origem_cliente": "NAO_EXECUTADO",
+      "estatistica": "NAO_EXECUTADO",
+      "aceite_humano": "NAO_EXECUTADO",
+      "envio_ordens": false,
+      "promocao": false
+    },
+    "id": "35b41ef267e5c6e0a1c5e579b0fc128fe93ca9b3a601a253a48679cc498abc12"
+  },
+  {
+    "contrato": "estudo/0.1",
+    "nativo": {
+      "motor": "Crivo",
+      "versao": "0.2.0",
+      "distribuicao": "83fe3fe039bcfd508cd0e17f23ce9d96ee9d340ac3b2ba97a757480296d72814",
+      "id": "8ccca2ef883699f8145a791436ea22af6dbe9d46f6be0313aecb3784446403e7",
+      "recibo": {
+        "nome": "evidence/premio/parecer.json",
+        "sha256": "f2ea37f1939cd7912c9ce6c152f960df361684f43ff26394ba76ebcc1413509d"
+      },
+      "parecer": "RETER",
+      "formal": "verificado",
+      "escopo": "sinal_dsl_e_execucao",
+      "artefato_lean": "3933acf762a825c78389332b662bd2986e38f55faa5225de1c3fc506764af835",
+      "motivos": [
+        "Alguma fase perdeu para a referência ou empatou",
+        "Mediana das fases sem vantagem no teste",
+        "Pior fase com custo adicional sem vantagem",
+        "Sharpe deflacionado ausente ou abaixo de 0,95",
+        "Vantagem sobre a referência sem suporte no limite inferior do intervalo"
+      ]
+    },
+    "regra": {
+      "nome": "Premio",
+      "linguagem": "crivo",
+      "texto_sha256": "4a6978903b313e0fd8d1a29b9996029ebc40171af776deff0d749c74799c5f3a",
+      "ir_sha256": "9606ef3d208f1cbf55013854c090ae5ab7d7399ef704e084790970e9136ec0c3",
+      "parametros": {
+        "nome": "Premio",
+        "regras": [
+          {
+            "tipo": "piso",
+            "janela": 1,
+            "pb": 1200
+          }
+        ],
+        "qualquer": false,
+        "peso": 4000,
+        "limite": 5000,
+        "passo": 21,
+        "atraso": 2,
+        "custo": 4
+      },
+      "sinal": "dsl",
+      "fita_sha256": null,
+      "proposta": "EXEMPLO"
+    },
+    "dados": {
+      "perfil": "tesouro",
+      "origem": "HISTORICO_DOCUMENTADO",
+      "brutos": [
+        {
+          "nome": "bcb11.json",
+          "sha256": "beafaec10f3a5e62f000e69680fb380ebb8290c735369a2b10f9267de993067b"
+        },
+        {
+          "nome": "ipe.zip",
+          "sha256": "b004b6b0cfcba63ebe5e3b5860fa3ec8b5702ce3edc29c90fd52940beaf6dca6"
+        },
+        {
+          "nome": "itr.zip",
+          "sha256": "3808e5fb10e6b743e6e5073f8914534deac4e1d8f88bf2a1209ca1f524270aae"
+        },
+        {
+          "nome": "tesouro.csv",
+          "sha256": "1f631c7e72a2dd0e353a819a584b21eb6d221b6850280c43021c7b1cdf10e755"
+        }
+      ],
+      "normalizados": [
+        {
+          "nome": "cvm.csv",
+          "sha256": "f7e15e4c5c61b29981e3e2b2d5109f9cd307166a53e1d5d0cadf4c8673448b57"
+        },
+        {
+          "nome": "manifesto.json",
+          "sha256": "290dd6bd399263a6f08d56535e8c2ebad32a3e498eb6b845c5bd2cf0f38a83c9"
+        },
+        {
+          "nome": "prefixados.csv",
+          "sha256": "1ef3a18c67633ba020ead7abe85582368dc6ff16c670aeffc3f94c25c6715bc6"
+        },
+        {
+          "nome": "selic.csv",
+          "sha256": "a213c2f25b8a52e03c74fb459d5ddd237d4e6eccc4dd8f7e8009a1ff358cfc02"
+        }
+      ],
+      "calendario_sha256": "041d5fc787b5b08d32b077b1a20d63eb493628cc4bd8658928282b2495730e9f",
+      "escopo_calendario": "sessões simuladas sem aquecimento, JSON canônico",
+      "primeiro": "2019-01-02",
+      "ultimo": "2025-12-30",
+      "disponibilidade": "aproximada ao fim da sessão seguinte",
+      "insumos_no_pacote": true
+    },
+    "politica": {
+      "moeda": "BRL",
+      "caixa_inicial": "SEM_POSICOES",
+      "capital_cent": 10000000,
+      "q_por_unidade": 100,
+      "referencia": "Selic",
+      "execucao": "dimensionamento retrospectivo",
+      "preco": "PU de compra e venda",
+      "limite": "posição após rebalancear e alerta entre datas",
+      "encerramento": "liquidar"
+    },
+    "pesquisa": {
+      "familia": null,
+      "pai": null,
+      "corte_reservado": null
+    },
+    "contagens": {
+      "sessoes": 1745,
+      "decisoes": 85,
+      "ordens_tentadas": null,
+      "negocios": 35,
+      "pendentes": null
+    },
+    "revisao": {
+      "integridade": "PASSOU",
+      "reexecucao": "NAO_EXECUTADO",
+      "livro_python_declarado": "PASSOU",
+      "origem_cliente": "NAO_EXECUTADO",
+      "estatistica": "NAO_EXECUTADO",
+      "aceite_humano": "NAO_EXECUTADO",
+      "envio_ordens": false,
+      "promocao": false
+    },
+    "id": "4cf5f375479c6d79ee8b130ce19c04b8dfca57f7eb369d58eaf486f1a7041fb2"
+  },
+  {
+    "contrato": "estudo/0.1",
+    "nativo": {
+      "motor": "Crivo",
+      "versao": "0.2.0",
+      "distribuicao": "83fe3fe039bcfd508cd0e17f23ce9d96ee9d340ac3b2ba97a757480296d72814",
+      "id": "e432d21c4d77d4148287997944dd8c6859d5db6de963f0e3be10d2e31053cab3",
+      "recibo": {
+        "nome": "evidence/python/comparado/parecer.json",
+        "sha256": "8be3d58f2b1b418f48fbec7d9c5e53c2ef3da030105c6e5269c07926fe503650"
+      },
+      "parecer": "RETER",
+      "formal": "verificado",
+      "escopo": "sinal_dsl_e_execucao",
+      "artefato_lean": "3933acf762a825c78389332b662bd2986e38f55faa5225de1c3fc506764af835",
+      "motivos": [
+        "Alguma fase perdeu para a referência ou empatou",
+        "Mediana das fases sem vantagem no teste",
+        "Pior fase com custo adicional sem vantagem",
+        "Sharpe deflacionado ausente ou abaixo de 0,95",
+        "Vantagem sobre a referência sem suporte no limite inferior do intervalo",
+        "Ao menos um cenário ficou na referência ou abaixo dela"
+      ]
+    },
+    "regra": {
+      "nome": "Premio",
+      "linguagem": "crivo",
+      "texto_sha256": "4a6978903b313e0fd8d1a29b9996029ebc40171af776deff0d749c74799c5f3a",
+      "ir_sha256": "9606ef3d208f1cbf55013854c090ae5ab7d7399ef704e084790970e9136ec0c3",
+      "parametros": {
+        "nome": "Premio",
+        "regras": [
+          {
+            "tipo": "piso",
+            "janela": 1,
+            "pb": 1200
+          }
+        ],
+        "qualquer": false,
+        "peso": 4000,
+        "limite": 5000,
+        "passo": 21,
+        "atraso": 2,
+        "custo": 4
+      },
+      "sinal": "comparado",
+      "fita_sha256": "fff32c7720d14758b6fd7420214a39c42c5cfc5c3f3476f9c839368d39c9f5c2",
+      "proposta": "SDK"
+    },
+    "dados": {
+      "perfil": "ltn",
+      "origem": "HISTORICO_DOCUMENTADO",
+      "brutos": [
+        {
+          "nome": "NegT201801.ZIP",
+          "sha256": "22df87394fe1e8628568b2622f24e86f0b1b4ba92feace09ec111a3dfd3f03e6"
+        },
+        {
+          "nome": "NegT201802.ZIP",
+          "sha256": "109b2067d23b08698b3ae617c6ab9f3948ab4609d7efc69f27baf49986c2e474"
+        },
+        {
+          "nome": "NegT201803.ZIP",
+          "sha256": "89c27865038b2f4d8ced4c42adc3aa1ed39d88241aa51ec73cc32461d6b2e1a3"
+        },
+        {
+          "nome": "NegT201804.ZIP",
+          "sha256": "31fe1323c83c40d999f6034102d470ad6a99e707942a647933e206a89ec85b13"
+        },
+        {
+          "nome": "NegT201805.ZIP",
+          "sha256": "13e3734d16ca104a3336012698ad05c6f380e5207e2810da05993fdaa51062f3"
+        },
+        {
+          "nome": "NegT201806.ZIP",
+          "sha256": "77661404bb4c099de50b5d1a8f9b354d777198150ac7f59d637184f782336b67"
+        },
+        {
+          "nome": "NegT201807.ZIP",
+          "sha256": "f7896f25fa96c5ad8407979b5ab801f293e3b9a92fdd0a1f0b36231d4ed68e98"
+        },
+        {
+          "nome": "NegT201808.ZIP",
+          "sha256": "ad6367cd81027e6e0eabdd1498ab2f9fdcb8086086338b8d07553d7af01fe2e6"
+        },
+        {
+          "nome": "NegT201809.ZIP",
+          "sha256": "b478dcea17ae5c46b41e699d058ce67f9ca08e34be339881d443b850b7ac1e6b"
+        },
+        {
+          "nome": "NegT201810.ZIP",
+          "sha256": "0f3dcf4e937f7bc31c08e8a3bd8a80f2e86be0a8a332ddcea16379837c79ab65"
+        },
+        {
+          "nome": "NegT201811.ZIP",
+          "sha256": "ec6ddfc101872a5fb0f5d64be78c26e93e0ce7a92ae4ec84aa2fa8e867f8b498"
+        },
+        {
+          "nome": "NegT201812.ZIP",
+          "sha256": "39be9581d7b8de8768b00cbec1eb3411be69288ad1cc147f582b2af16ae44a66"
+        },
+        {
+          "nome": "NegT201901.ZIP",
+          "sha256": "a664f20fee00869e28c102279f0cd426d70e6191203c6b32da8963ca65830bf7"
+        },
+        {
+          "nome": "NegT201902.ZIP",
+          "sha256": "e315d318704f55558b758944d4c3608e78467e94db07422a6be0677d294537a2"
+        },
+        {
+          "nome": "NegT201903.ZIP",
+          "sha256": "52d295abf7604690e1d67cd902cfb90c6605c0d08d51d5d8c8e129da38f7e668"
+        },
+        {
+          "nome": "NegT201904.ZIP",
+          "sha256": "8abdfd1cc278594ecc061ee9cabd0abed94f1a27e224027682489d5d744082e8"
+        },
+        {
+          "nome": "NegT201905.ZIP",
+          "sha256": "a524bdb0aba808b12da635c45f81215367e79a9ea31020d923b554017818315b"
+        },
+        {
+          "nome": "NegT201906.ZIP",
+          "sha256": "fc8bf9e90f743b814436c7167cf04bc94488c16d3a60f46024c7c6ca36550dcf"
+        },
+        {
+          "nome": "NegT201907.ZIP",
+          "sha256": "ad95a9f760eed5dd0e3e5ccd1aa8459b6e33904f3aaeb99c7b921fff8d9674ec"
+        },
+        {
+          "nome": "NegT201908.ZIP",
+          "sha256": "d6415e81834510fe7fd38402ec36615b48a03288f8c3a4880f66581dbc459347"
+        },
+        {
+          "nome": "NegT201909.ZIP",
+          "sha256": "6583c3e60fb8fabdbc13d5af23fd6f6c0fc07eddab8a1ffeb6f4b2e5763a730f"
+        },
+        {
+          "nome": "NegT201910.ZIP",
+          "sha256": "216deb9b4992c006012b8e34b8cc51ddbfb04a79995a95f34cd438af1f781db7"
+        },
+        {
+          "nome": "NegT201911.ZIP",
+          "sha256": "7e6d93d83bd5a69cd955811466a5f0b6f734c56173bc04e4d99a9f22db273ee2"
+        },
+        {
+          "nome": "NegT201912.ZIP",
+          "sha256": "5ddfd8f5a4e69f2cc886b3133bc7651d9cae5a813d0bc27587b39a36a3a90642"
+        },
+        {
+          "nome": "NegT202001.ZIP",
+          "sha256": "786904743b282bbbaa4ec2f99f6a83d223754d84e7406cf1514e640170103614"
+        },
+        {
+          "nome": "NegT202002.ZIP",
+          "sha256": "85b967d3cfe028dbf30dd7c6eaaee00289994126b9adf6a4e5b111634c5e9ae5"
+        },
+        {
+          "nome": "NegT202003.ZIP",
+          "sha256": "193a367f5d2b22854867eec04dabdb0abd69f81850cd5c25e1e2240bcb288572"
+        },
+        {
+          "nome": "NegT202004.ZIP",
+          "sha256": "4bf2f2f0b7f38927ecf119d80ce26b62a27e09e22b46ae1dae1f413a7777d9fb"
+        },
+        {
+          "nome": "NegT202005.ZIP",
+          "sha256": "7766a3b6acbcb15b1e3e734bd9bd5fd7feb60b8427594ee5f0ed4aabbc388913"
+        },
+        {
+          "nome": "NegT202006.ZIP",
+          "sha256": "85b54f271b34942846d067207e4111dff839e5368d18422a38160c58d969e001"
+        },
+        {
+          "nome": "NegT202007.ZIP",
+          "sha256": "9372c28d4b307c4ad4f50999df4021392e897450bd96bd3245012bfb0e1868a5"
+        },
+        {
+          "nome": "NegT202008.ZIP",
+          "sha256": "10407942b9172fb0ced3239e8d0d21d120fbfe3c1d7c1b93260f4cd4da9aee32"
+        },
+        {
+          "nome": "NegT202009.ZIP",
+          "sha256": "bae7c0a9519fbc700fdb81463ac448217d3843a2bb38a473307ee52d4b95fe47"
+        },
+        {
+          "nome": "NegT202010.ZIP",
+          "sha256": "4d517aebbe04cd66a88a4bd15e09a3558c0149f6d1c21aa04d4a84060f6c57cb"
+        },
+        {
+          "nome": "NegT202011.ZIP",
+          "sha256": "ec04a92162140b4af8d642d845f5bb00ee520922243ad13c5510c0d3b2e04ca7"
+        },
+        {
+          "nome": "NegT202012.ZIP",
+          "sha256": "29a6bb1fcfa0bba7b417e102d3e7c3993cc12dcbfb422c0ebb7373d9c498589d"
+        },
+        {
+          "nome": "NegT202101.ZIP",
+          "sha256": "70077cb7d29d3daf6fc3493a5f963c904502b8f891c5a3206c908c193b1f3dbe"
+        },
+        {
+          "nome": "NegT202102.ZIP",
+          "sha256": "d9bc487d86bc62af28e6ecb1e21a187e7b2057a060f171e859fd0f0e9be3c90e"
+        },
+        {
+          "nome": "NegT202103.ZIP",
+          "sha256": "cfefbc2f7b928a44d5e661d2983ad79e10fc7aef0eeb78cc68539ef63cc55358"
+        },
+        {
+          "nome": "NegT202104.ZIP",
+          "sha256": "66a9f75a1fceeeac21e6b7b8a76214005f119b2087fcb1a1c72ac56f5c928f9f"
+        },
+        {
+          "nome": "NegT202105.ZIP",
+          "sha256": "b3156ab83ad606ddb83958533cd3c0734ab641e42506821d55d6b7db6d693cda"
+        },
+        {
+          "nome": "NegT202106.ZIP",
+          "sha256": "13a37ab12d2bd033c4ce13a012b63999a8bf05a9ac4813855acb6689966601fb"
+        },
+        {
+          "nome": "NegT202107.ZIP",
+          "sha256": "6cf4a60b2d4a53835c6b235a89f0e51c4c3eb5066508caeda4c8c11805338891"
+        },
+        {
+          "nome": "NegT202108.ZIP",
+          "sha256": "db91558292551e2945a4d101c199ea0e4fe54d0e27018fa0164eb36778b5bff3"
+        },
+        {
+          "nome": "NegT202109.ZIP",
+          "sha256": "38ee506b1c488886e876267122e6827b914883f5b6d64834c22f81b0e49bc2f2"
+        },
+        {
+          "nome": "NegT202110.ZIP",
+          "sha256": "6621340637e571d0f486b88ad5011a58d1593caafd94da008eccbfbd9e17047f"
+        },
+        {
+          "nome": "NegT202111.ZIP",
+          "sha256": "f8530713601d0cc7cb3182fcf882357763e1abad277efb4d0a58504ff64777c5"
+        },
+        {
+          "nome": "NegT202112.ZIP",
+          "sha256": "83a479668f82bafd850dce05cddb6d63ee739e270729c10bb13f8858224e0742"
+        },
+        {
+          "nome": "NegT202201.ZIP",
+          "sha256": "0015431940edfb000991f55cdafc002a4839c61224ac9ee2f2f4114d0101a103"
+        },
+        {
+          "nome": "NegT202202.ZIP",
+          "sha256": "b1975530cb2fbfc3d760b96600bae14eeeea2c6a802810b9d22fb6b793d6ba36"
+        },
+        {
+          "nome": "NegT202203.ZIP",
+          "sha256": "6f1d0b8dd73a84ce53284d6dd0ebcea9d43012a20901ca5d78b335e252341ea2"
+        },
+        {
+          "nome": "NegT202204.ZIP",
+          "sha256": "b5ca095c3c3362cdd02ab1c8a6bb916cfbfe0ef4cdc81089ea818ebea5ffbd9a"
+        },
+        {
+          "nome": "NegT202205.ZIP",
+          "sha256": "916acb33c1c7d1467796c519a430cc4d380906c1a02d25ac801589314648f387"
+        },
+        {
+          "nome": "NegT202206.ZIP",
+          "sha256": "1210a1c1aafeeec0efda529fb1d614ecdab7d0d2620bd4ca3e6696519767db2f"
+        },
+        {
+          "nome": "NegT202207.ZIP",
+          "sha256": "4fe1d525996825d886a66f962f6030e9c853f207f843fe62897d29a901bf1ead"
+        },
+        {
+          "nome": "NegT202208.ZIP",
+          "sha256": "de3f1513dd1fce8ae092903ec09ee6e30709378a715a020bfe3c0a543752ebad"
+        },
+        {
+          "nome": "NegT202209.ZIP",
+          "sha256": "4da960f574bc928d02b0bcb35422fc80db9716b36c9532ed27dfec5667e8c37c"
+        },
+        {
+          "nome": "NegT202210.ZIP",
+          "sha256": "8e9609982fcbb37ec83c8b300445d964a6422509ed92c0544d75c7a7433ade28"
+        },
+        {
+          "nome": "NegT202211.ZIP",
+          "sha256": "6ddab2b8328bdbba4a4e6a931ff8bc8e6d5e3539983a467fd97c04f03e6d1745"
+        },
+        {
+          "nome": "NegT202212.ZIP",
+          "sha256": "6880264eef5fcb2796f47d5cadcdc50a1aef7aaf2d9269986ace4a3392ff792c"
+        },
+        {
+          "nome": "NegT202301.ZIP",
+          "sha256": "0dfe4dfeb941c7a9593eb0829e62cd8b558447405ba0007c338335a7134024d2"
+        },
+        {
+          "nome": "NegT202302.ZIP",
+          "sha256": "86ff08ca7ca7db14a4a0fe275c32cba50e73c63f41ff52959f0a2dfc68fc0ae0"
+        },
+        {
+          "nome": "NegT202303.ZIP",
+          "sha256": "297092e54ae188199f0fc9f8fc4c0803b160ceaa7bb5bdd1d4da088b225d636e"
+        },
+        {
+          "nome": "NegT202304.ZIP",
+          "sha256": "4861feb70c83955b7309d4ed4bc664fb2086675b630d6e5e9c2079fd6a99dba4"
+        },
+        {
+          "nome": "NegT202305.ZIP",
+          "sha256": "07465284d9f967381352dc0104c11b93831416d13532f4e88c9ed73ecc5a0f8f"
+        },
+        {
+          "nome": "NegT202306.ZIP",
+          "sha256": "265b01ff93f757bfd40db14ff53689d1e266c330b1b56b71064a450e77dcc329"
+        },
+        {
+          "nome": "NegT202307.ZIP",
+          "sha256": "ee7a10faacb82de2a8dbd4c1ef605d886b2cafde203159b085e39f6064b42b5e"
+        },
+        {
+          "nome": "NegT202308.ZIP",
+          "sha256": "0ad32d170583a494cf0407875918b00e07f76b821f598db6608f9ff2a71db16a"
+        },
+        {
+          "nome": "NegT202309.ZIP",
+          "sha256": "6dffc1cce313d3956a3c0a112251b550e1d98ce563bd734c9c307c838211e8b9"
+        },
+        {
+          "nome": "NegT202310.ZIP",
+          "sha256": "38e97f8e42f486689d8392bc8fdd6983c8f36c4199d1fd175c278d3fb4a8d043"
+        },
+        {
+          "nome": "NegT202311.ZIP",
+          "sha256": "3378970dbd74abf64200a002a765783033e84d04100b55e6ec49489ede35154d"
+        },
+        {
+          "nome": "NegT202312.ZIP",
+          "sha256": "c5c266f0aff890c970396e59952603dab26b8154da219709d9b9a26807992f83"
+        },
+        {
+          "nome": "NegT202401.ZIP",
+          "sha256": "8db7c0780180d6a873ec8a1ef669f14f6a8089e16a3a8dd354cee01b535c741a"
+        },
+        {
+          "nome": "NegT202402.ZIP",
+          "sha256": "7a211fab6dd5ef2a41c248d033b34716ca5e2f989166307777a442ba895f58bd"
+        },
+        {
+          "nome": "NegT202403.ZIP",
+          "sha256": "0c707ec6e4ef20a39a50f6bd0102e048c041ea70ed1dc6c36298a5dcb7a47368"
+        },
+        {
+          "nome": "NegT202404.ZIP",
+          "sha256": "be8262e926c70efd95a87ea2efba49c8b036cf89c4bae3d8f8338f9c71688920"
+        },
+        {
+          "nome": "NegT202405.ZIP",
+          "sha256": "21366804dac3a004dfacce406233eff1793e8e595303505581f2c9d1f7c7e72d"
+        },
+        {
+          "nome": "NegT202406.ZIP",
+          "sha256": "1ad2a29de1e2285fe38ea295316c8b02fa0abb8522e58c42fdef3ce021276cc2"
+        },
+        {
+          "nome": "NegT202407.ZIP",
+          "sha256": "7025fd715133849e14ec7f105b84e1b44ff25383636e47a20adf496c9f76d30d"
+        },
+        {
+          "nome": "NegT202408.ZIP",
+          "sha256": "27245a25d9593fcb842832872eeaab6e48d3f2db6eeeda785303257db8cdf89e"
+        },
+        {
+          "nome": "NegT202409.ZIP",
+          "sha256": "bd9a0ae81f7888e31deb82e281a0b74cbf5cc6374bf3ec83c52c39323c4b09c4"
+        },
+        {
+          "nome": "NegT202410.ZIP",
+          "sha256": "a0e7e1d9513f740e2dbf8cd537e23f9c70ed093a44e0f34d21b047d1ae7a6408"
+        },
+        {
+          "nome": "NegT202411.ZIP",
+          "sha256": "ea1c987dba7f767c282d8e2c61fa093271b0a870b64627e876d10a19a4c9bacc"
+        },
+        {
+          "nome": "NegT202412.ZIP",
+          "sha256": "bd3fc7e3805f983c1bacc67fe6b1e7c261af9c7f36176039d4c4659b4a31bec6"
+        },
+        {
+          "nome": "NegT202501.ZIP",
+          "sha256": "e1443b7013b8d7f565c3e596ace3d20e3cbe96b8ef49315e9493c6b8c69e7b60"
+        },
+        {
+          "nome": "NegT202502.ZIP",
+          "sha256": "1aab3f330fed0afe42fd3a390f0cfdde303f8cedd20859e61d4b9b7f5efe2b62"
+        },
+        {
+          "nome": "NegT202503.ZIP",
+          "sha256": "dfee9a76812eaf2cc8d9a594dbd865f48cd91bf43773265c22ce174645ffd072"
+        },
+        {
+          "nome": "NegT202504.ZIP",
+          "sha256": "0b29893a3ca4e3580a1d4269362913e4cf1b6748a2def303cfa7f68fae931dc6"
+        },
+        {
+          "nome": "NegT202505.ZIP",
+          "sha256": "a5ecbbf6dcf07df8b7b7c39b0286a65c8666aaa896d3f98d68e8eda93a5181bb"
+        },
+        {
+          "nome": "NegT202506.ZIP",
+          "sha256": "745189640093103668dc8d1790f3cba9e9418e71f68a4938ba582b11af15dc3a"
+        },
+        {
+          "nome": "NegT202507.ZIP",
+          "sha256": "ee17cff89b0fb52302602ef7bd07e456daade7f70e7adc4607702a492ac353b6"
+        },
+        {
+          "nome": "NegT202508.ZIP",
+          "sha256": "7cf1598c6f0460427427d969bb7ee68d6df5d17903110c016303ec56c0bb8010"
+        },
+        {
+          "nome": "NegT202509.ZIP",
+          "sha256": "755272a9fc5883c3938187587a98153069204d987ca439e112cb48fa40631076"
+        },
+        {
+          "nome": "NegT202510.ZIP",
+          "sha256": "5243bb38e99112a1475bc64dcf18d2b169d432c2dc4f2bcb14af19cae2728784"
+        },
+        {
+          "nome": "NegT202511.ZIP",
+          "sha256": "fa985dc1b4a0ecb565b5928430fa380fafdfceb4cb9e477ede5cbe45cb9f6e66"
+        },
+        {
+          "nome": "NegT202512.ZIP",
+          "sha256": "52f119a61a06042c477a6efb00426ff101105518f79768ccae66cc76531afa2c"
+        },
+        {
+          "nome": "bcb12.json",
+          "sha256": "a813dee328fb52b29be7658c88c3f97663949ac0cabdf564168100cfb4e40130"
+        },
+        {
+          "nome": "bcb432.json",
+          "sha256": "e86d10166e2d77645813cb0df9d7254c9d90267f4a9bdebc2ca355077839013a"
+        }
+      ],
+      "normalizados": [
+        {
+          "nome": "juros.csv",
+          "sha256": "c92fb6dffd986cca9af1c75ee5df43f12d9eb499a56bdedb9119811cbf8cd015"
+        },
+        {
+          "nome": "manifesto.json",
+          "sha256": "61e672b00cf5c1608ec3d58c7d37f36a5c409dea361c7f7e2b3e022113ec678a"
+        },
+        {
+          "nome": "titulos.csv.gz",
+          "sha256": "2226e5cb457680a7e04a531c03c6622c10015e00e7d1ade85f894f91805ca474"
+        }
+      ],
+      "calendario_sha256": "1dd65a2fa500c87bfd1a1ecb1538afef51c857eb7acc32f99af519ac7dea335e",
+      "escopo_calendario": "sessões simuladas sem aquecimento, JSON canônico",
+      "primeiro": "2019-01-02",
+      "ultimo": "2025-12-31",
+      "disponibilidade": "aproximada ao fim da sessão seguinte",
+      "insumos_no_pacote": true
+    },
+    "politica": {
+      "moeda": "BRL",
+      "caixa_inicial": "SEM_POSICOES",
+      "capital_cent": 10000000,
+      "q_por_unidade": 100,
+      "referencia": "CDI",
+      "execucao": "dimensionamento retrospectivo",
+      "preco": "PU médio",
+      "limite": "posição após rebalancear e alerta entre datas",
+      "encerramento": "liquidar"
+    },
+    "pesquisa": {
+      "familia": null,
+      "pai": null,
+      "corte_reservado": null
+    },
+    "contagens": {
+      "sessoes": 1760,
+      "decisoes": 85,
+      "ordens_tentadas": null,
+      "negocios": 35,
+      "pendentes": null
+    },
+    "revisao": {
+      "integridade": "PASSOU",
+      "reexecucao": "NAO_EXECUTADO",
+      "livro_python_declarado": "PASSOU",
+      "origem_cliente": "NAO_EXECUTADO",
+      "estatistica": "NAO_EXECUTADO",
+      "aceite_humano": "NAO_EXECUTADO",
+      "envio_ordens": false,
+      "promocao": false
+    },
+    "id": "3332e6520061d82b8c24e0495b87b5c323cec7e802729823cc6504e711fbf256"
+  },
+  {
+    "contrato": "estudo/0.1",
+    "nativo": {
+      "motor": "Crivo",
+      "versao": "0.2.0",
+      "distribuicao": "83fe3fe039bcfd508cd0e17f23ce9d96ee9d340ac3b2ba97a757480296d72814",
+      "id": "9b32d8eca214a75bd2bd3915af841f5023502524195a68e192c9094ff5ed3462",
+      "recibo": {
+        "nome": "evidence/python/externo/parecer.json",
+        "sha256": "dc33fe81c1ec9fe20964b27d49dbcd14b0a7faf51e0196552426f00e43ad67ce"
+      },
+      "parecer": "RETER",
+      "formal": "verificado",
+      "escopo": "execucao_fita_externa",
+      "artefato_lean": "c54f87095a7e18df5be80da11852f9d430192de5bcb7be0a32fd2dfddc86f3f5",
+      "motivos": [
+        "Alguma fase perdeu para a referência ou empatou",
+        "Mediana das fases sem vantagem no teste",
+        "Pior fase com custo adicional sem vantagem",
+        "Sharpe deflacionado ausente ou abaixo de 0,95",
+        "Sem prova da origem de sinais externos",
+        "Vantagem sobre a referência sem suporte no limite inferior do intervalo",
+        "Ao menos um cenário ficou na referência ou abaixo dela"
+      ]
+    },
+    "regra": {
+      "nome": "PythonLocal",
+      "linguagem": "crivo",
+      "texto_sha256": "65eaf2caac78fb519723f17cf98e6c7928bcd6cb910be6c70a035df830036d76",
+      "ir_sha256": "8b513497d18b3a6bd34c63c8c0f667437307aa4cec6cf16716521335b0aa8aa7",
+      "parametros": {
+        "nome": "PythonLocal",
+        "regras": [
+          {
+            "tipo": "externo",
+            "janela": 1,
+            "pb": 0
+          }
+        ],
+        "qualquer": false,
+        "peso": 4000,
+        "limite": 5000,
+        "passo": 21,
+        "atraso": 2,
+        "custo": 4
+      },
+      "sinal": "externo",
+      "fita_sha256": "48443ec143d6095e8faf81095b28fd3d4fe59c3e487727ba9a2bd7ca92c0ba59",
+      "proposta": "SDK"
+    },
+    "dados": {
+      "perfil": "ltn",
+      "origem": "HISTORICO_DOCUMENTADO",
+      "brutos": [
+        {
+          "nome": "NegT201801.ZIP",
+          "sha256": "22df87394fe1e8628568b2622f24e86f0b1b4ba92feace09ec111a3dfd3f03e6"
+        },
+        {
+          "nome": "NegT201802.ZIP",
+          "sha256": "109b2067d23b08698b3ae617c6ab9f3948ab4609d7efc69f27baf49986c2e474"
+        },
+        {
+          "nome": "NegT201803.ZIP",
+          "sha256": "89c27865038b2f4d8ced4c42adc3aa1ed39d88241aa51ec73cc32461d6b2e1a3"
+        },
+        {
+          "nome": "NegT201804.ZIP",
+          "sha256": "31fe1323c83c40d999f6034102d470ad6a99e707942a647933e206a89ec85b13"
+        },
+        {
+          "nome": "NegT201805.ZIP",
+          "sha256": "13e3734d16ca104a3336012698ad05c6f380e5207e2810da05993fdaa51062f3"
+        },
+        {
+          "nome": "NegT201806.ZIP",
+          "sha256": "77661404bb4c099de50b5d1a8f9b354d777198150ac7f59d637184f782336b67"
+        },
+        {
+          "nome": "NegT201807.ZIP",
+          "sha256": "f7896f25fa96c5ad8407979b5ab801f293e3b9a92fdd0a1f0b36231d4ed68e98"
+        },
+        {
+          "nome": "NegT201808.ZIP",
+          "sha256": "ad6367cd81027e6e0eabdd1498ab2f9fdcb8086086338b8d07553d7af01fe2e6"
+        },
+        {
+          "nome": "NegT201809.ZIP",
+          "sha256": "b478dcea17ae5c46b41e699d058ce67f9ca08e34be339881d443b850b7ac1e6b"
+        },
+        {
+          "nome": "NegT201810.ZIP",
+          "sha256": "0f3dcf4e937f7bc31c08e8a3bd8a80f2e86be0a8a332ddcea16379837c79ab65"
+        },
+        {
+          "nome": "NegT201811.ZIP",
+          "sha256": "ec6ddfc101872a5fb0f5d64be78c26e93e0ce7a92ae4ec84aa2fa8e867f8b498"
+        },
+        {
+          "nome": "NegT201812.ZIP",
+          "sha256": "39be9581d7b8de8768b00cbec1eb3411be69288ad1cc147f582b2af16ae44a66"
+        },
+        {
+          "nome": "NegT201901.ZIP",
+          "sha256": "a664f20fee00869e28c102279f0cd426d70e6191203c6b32da8963ca65830bf7"
+        },
+        {
+          "nome": "NegT201902.ZIP",
+          "sha256": "e315d318704f55558b758944d4c3608e78467e94db07422a6be0677d294537a2"
+        },
+        {
+          "nome": "NegT201903.ZIP",
+          "sha256": "52d295abf7604690e1d67cd902cfb90c6605c0d08d51d5d8c8e129da38f7e668"
+        },
+        {
+          "nome": "NegT201904.ZIP",
+          "sha256": "8abdfd1cc278594ecc061ee9cabd0abed94f1a27e224027682489d5d744082e8"
+        },
+        {
+          "nome": "NegT201905.ZIP",
+          "sha256": "a524bdb0aba808b12da635c45f81215367e79a9ea31020d923b554017818315b"
+        },
+        {
+          "nome": "NegT201906.ZIP",
+          "sha256": "fc8bf9e90f743b814436c7167cf04bc94488c16d3a60f46024c7c6ca36550dcf"
+        },
+        {
+          "nome": "NegT201907.ZIP",
+          "sha256": "ad95a9f760eed5dd0e3e5ccd1aa8459b6e33904f3aaeb99c7b921fff8d9674ec"
+        },
+        {
+          "nome": "NegT201908.ZIP",
+          "sha256": "d6415e81834510fe7fd38402ec36615b48a03288f8c3a4880f66581dbc459347"
+        },
+        {
+          "nome": "NegT201909.ZIP",
+          "sha256": "6583c3e60fb8fabdbc13d5af23fd6f6c0fc07eddab8a1ffeb6f4b2e5763a730f"
+        },
+        {
+          "nome": "NegT201910.ZIP",
+          "sha256": "216deb9b4992c006012b8e34b8cc51ddbfb04a79995a95f34cd438af1f781db7"
+        },
+        {
+          "nome": "NegT201911.ZIP",
+          "sha256": "7e6d93d83bd5a69cd955811466a5f0b6f734c56173bc04e4d99a9f22db273ee2"
+        },
+        {
+          "nome": "NegT201912.ZIP",
+          "sha256": "5ddfd8f5a4e69f2cc886b3133bc7651d9cae5a813d0bc27587b39a36a3a90642"
+        },
+        {
+          "nome": "NegT202001.ZIP",
+          "sha256": "786904743b282bbbaa4ec2f99f6a83d223754d84e7406cf1514e640170103614"
+        },
+        {
+          "nome": "NegT202002.ZIP",
+          "sha256": "85b967d3cfe028dbf30dd7c6eaaee00289994126b9adf6a4e5b111634c5e9ae5"
+        },
+        {
+          "nome": "NegT202003.ZIP",
+          "sha256": "193a367f5d2b22854867eec04dabdb0abd69f81850cd5c25e1e2240bcb288572"
+        },
+        {
+          "nome": "NegT202004.ZIP",
+          "sha256": "4bf2f2f0b7f38927ecf119d80ce26b62a27e09e22b46ae1dae1f413a7777d9fb"
+        },
+        {
+          "nome": "NegT202005.ZIP",
+          "sha256": "7766a3b6acbcb15b1e3e734bd9bd5fd7feb60b8427594ee5f0ed4aabbc388913"
+        },
+        {
+          "nome": "NegT202006.ZIP",
+          "sha256": "85b54f271b34942846d067207e4111dff839e5368d18422a38160c58d969e001"
+        },
+        {
+          "nome": "NegT202007.ZIP",
+          "sha256": "9372c28d4b307c4ad4f50999df4021392e897450bd96bd3245012bfb0e1868a5"
+        },
+        {
+          "nome": "NegT202008.ZIP",
+          "sha256": "10407942b9172fb0ced3239e8d0d21d120fbfe3c1d7c1b93260f4cd4da9aee32"
+        },
+        {
+          "nome": "NegT202009.ZIP",
+          "sha256": "bae7c0a9519fbc700fdb81463ac448217d3843a2bb38a473307ee52d4b95fe47"
+        },
+        {
+          "nome": "NegT202010.ZIP",
+          "sha256": "4d517aebbe04cd66a88a4bd15e09a3558c0149f6d1c21aa04d4a84060f6c57cb"
+        },
+        {
+          "nome": "NegT202011.ZIP",
+          "sha256": "ec04a92162140b4af8d642d845f5bb00ee520922243ad13c5510c0d3b2e04ca7"
+        },
+        {
+          "nome": "NegT202012.ZIP",
+          "sha256": "29a6bb1fcfa0bba7b417e102d3e7c3993cc12dcbfb422c0ebb7373d9c498589d"
+        },
+        {
+          "nome": "NegT202101.ZIP",
+          "sha256": "70077cb7d29d3daf6fc3493a5f963c904502b8f891c5a3206c908c193b1f3dbe"
+        },
+        {
+          "nome": "NegT202102.ZIP",
+          "sha256": "d9bc487d86bc62af28e6ecb1e21a187e7b2057a060f171e859fd0f0e9be3c90e"
+        },
+        {
+          "nome": "NegT202103.ZIP",
+          "sha256": "cfefbc2f7b928a44d5e661d2983ad79e10fc7aef0eeb78cc68539ef63cc55358"
+        },
+        {
+          "nome": "NegT202104.ZIP",
+          "sha256": "66a9f75a1fceeeac21e6b7b8a76214005f119b2087fcb1a1c72ac56f5c928f9f"
+        },
+        {
+          "nome": "NegT202105.ZIP",
+          "sha256": "b3156ab83ad606ddb83958533cd3c0734ab641e42506821d55d6b7db6d693cda"
+        },
+        {
+          "nome": "NegT202106.ZIP",
+          "sha256": "13a37ab12d2bd033c4ce13a012b63999a8bf05a9ac4813855acb6689966601fb"
+        },
+        {
+          "nome": "NegT202107.ZIP",
+          "sha256": "6cf4a60b2d4a53835c6b235a89f0e51c4c3eb5066508caeda4c8c11805338891"
+        },
+        {
+          "nome": "NegT202108.ZIP",
+          "sha256": "db91558292551e2945a4d101c199ea0e4fe54d0e27018fa0164eb36778b5bff3"
+        },
+        {
+          "nome": "NegT202109.ZIP",
+          "sha256": "38ee506b1c488886e876267122e6827b914883f5b6d64834c22f81b0e49bc2f2"
+        },
+        {
+          "nome": "NegT202110.ZIP",
+          "sha256": "6621340637e571d0f486b88ad5011a58d1593caafd94da008eccbfbd9e17047f"
+        },
+        {
+          "nome": "NegT202111.ZIP",
+          "sha256": "f8530713601d0cc7cb3182fcf882357763e1abad277efb4d0a58504ff64777c5"
+        },
+        {
+          "nome": "NegT202112.ZIP",
+          "sha256": "83a479668f82bafd850dce05cddb6d63ee739e270729c10bb13f8858224e0742"
+        },
+        {
+          "nome": "NegT202201.ZIP",
+          "sha256": "0015431940edfb000991f55cdafc002a4839c61224ac9ee2f2f4114d0101a103"
+        },
+        {
+          "nome": "NegT202202.ZIP",
+          "sha256": "b1975530cb2fbfc3d760b96600bae14eeeea2c6a802810b9d22fb6b793d6ba36"
+        },
+        {
+          "nome": "NegT202203.ZIP",
+          "sha256": "6f1d0b8dd73a84ce53284d6dd0ebcea9d43012a20901ca5d78b335e252341ea2"
+        },
+        {
+          "nome": "NegT202204.ZIP",
+          "sha256": "b5ca095c3c3362cdd02ab1c8a6bb916cfbfe0ef4cdc81089ea818ebea5ffbd9a"
+        },
+        {
+          "nome": "NegT202205.ZIP",
+          "sha256": "916acb33c1c7d1467796c519a430cc4d380906c1a02d25ac801589314648f387"
+        },
+        {
+          "nome": "NegT202206.ZIP",
+          "sha256": "1210a1c1aafeeec0efda529fb1d614ecdab7d0d2620bd4ca3e6696519767db2f"
+        },
+        {
+          "nome": "NegT202207.ZIP",
+          "sha256": "4fe1d525996825d886a66f962f6030e9c853f207f843fe62897d29a901bf1ead"
+        },
+        {
+          "nome": "NegT202208.ZIP",
+          "sha256": "de3f1513dd1fce8ae092903ec09ee6e30709378a715a020bfe3c0a543752ebad"
+        },
+        {
+          "nome": "NegT202209.ZIP",
+          "sha256": "4da960f574bc928d02b0bcb35422fc80db9716b36c9532ed27dfec5667e8c37c"
+        },
+        {
+          "nome": "NegT202210.ZIP",
+          "sha256": "8e9609982fcbb37ec83c8b300445d964a6422509ed92c0544d75c7a7433ade28"
+        },
+        {
+          "nome": "NegT202211.ZIP",
+          "sha256": "6ddab2b8328bdbba4a4e6a931ff8bc8e6d5e3539983a467fd97c04f03e6d1745"
+        },
+        {
+          "nome": "NegT202212.ZIP",
+          "sha256": "6880264eef5fcb2796f47d5cadcdc50a1aef7aaf2d9269986ace4a3392ff792c"
+        },
+        {
+          "nome": "NegT202301.ZIP",
+          "sha256": "0dfe4dfeb941c7a9593eb0829e62cd8b558447405ba0007c338335a7134024d2"
+        },
+        {
+          "nome": "NegT202302.ZIP",
+          "sha256": "86ff08ca7ca7db14a4a0fe275c32cba50e73c63f41ff52959f0a2dfc68fc0ae0"
+        },
+        {
+          "nome": "NegT202303.ZIP",
+          "sha256": "297092e54ae188199f0fc9f8fc4c0803b160ceaa7bb5bdd1d4da088b225d636e"
+        },
+        {
+          "nome": "NegT202304.ZIP",
+          "sha256": "4861feb70c83955b7309d4ed4bc664fb2086675b630d6e5e9c2079fd6a99dba4"
+        },
+        {
+          "nome": "NegT202305.ZIP",
+          "sha256": "07465284d9f967381352dc0104c11b93831416d13532f4e88c9ed73ecc5a0f8f"
+        },
+        {
+          "nome": "NegT202306.ZIP",
+          "sha256": "265b01ff93f757bfd40db14ff53689d1e266c330b1b56b71064a450e77dcc329"
+        },
+        {
+          "nome": "NegT202307.ZIP",
+          "sha256": "ee7a10faacb82de2a8dbd4c1ef605d886b2cafde203159b085e39f6064b42b5e"
+        },
+        {
+          "nome": "NegT202308.ZIP",
+          "sha256": "0ad32d170583a494cf0407875918b00e07f76b821f598db6608f9ff2a71db16a"
+        },
+        {
+          "nome": "NegT202309.ZIP",
+          "sha256": "6dffc1cce313d3956a3c0a112251b550e1d98ce563bd734c9c307c838211e8b9"
+        },
+        {
+          "nome": "NegT202310.ZIP",
+          "sha256": "38e97f8e42f486689d8392bc8fdd6983c8f36c4199d1fd175c278d3fb4a8d043"
+        },
+        {
+          "nome": "NegT202311.ZIP",
+          "sha256": "3378970dbd74abf64200a002a765783033e84d04100b55e6ec49489ede35154d"
+        },
+        {
+          "nome": "NegT202312.ZIP",
+          "sha256": "c5c266f0aff890c970396e59952603dab26b8154da219709d9b9a26807992f83"
+        },
+        {
+          "nome": "NegT202401.ZIP",
+          "sha256": "8db7c0780180d6a873ec8a1ef669f14f6a8089e16a3a8dd354cee01b535c741a"
+        },
+        {
+          "nome": "NegT202402.ZIP",
+          "sha256": "7a211fab6dd5ef2a41c248d033b34716ca5e2f989166307777a442ba895f58bd"
+        },
+        {
+          "nome": "NegT202403.ZIP",
+          "sha256": "0c707ec6e4ef20a39a50f6bd0102e048c041ea70ed1dc6c36298a5dcb7a47368"
+        },
+        {
+          "nome": "NegT202404.ZIP",
+          "sha256": "be8262e926c70efd95a87ea2efba49c8b036cf89c4bae3d8f8338f9c71688920"
+        },
+        {
+          "nome": "NegT202405.ZIP",
+          "sha256": "21366804dac3a004dfacce406233eff1793e8e595303505581f2c9d1f7c7e72d"
+        },
+        {
+          "nome": "NegT202406.ZIP",
+          "sha256": "1ad2a29de1e2285fe38ea295316c8b02fa0abb8522e58c42fdef3ce021276cc2"
+        },
+        {
+          "nome": "NegT202407.ZIP",
+          "sha256": "7025fd715133849e14ec7f105b84e1b44ff25383636e47a20adf496c9f76d30d"
+        },
+        {
+          "nome": "NegT202408.ZIP",
+          "sha256": "27245a25d9593fcb842832872eeaab6e48d3f2db6eeeda785303257db8cdf89e"
+        },
+        {
+          "nome": "NegT202409.ZIP",
+          "sha256": "bd9a0ae81f7888e31deb82e281a0b74cbf5cc6374bf3ec83c52c39323c4b09c4"
+        },
+        {
+          "nome": "NegT202410.ZIP",
+          "sha256": "a0e7e1d9513f740e2dbf8cd537e23f9c70ed093a44e0f34d21b047d1ae7a6408"
+        },
+        {
+          "nome": "NegT202411.ZIP",
+          "sha256": "ea1c987dba7f767c282d8e2c61fa093271b0a870b64627e876d10a19a4c9bacc"
+        },
+        {
+          "nome": "NegT202412.ZIP",
+          "sha256": "bd3fc7e3805f983c1bacc67fe6b1e7c261af9c7f36176039d4c4659b4a31bec6"
+        },
+        {
+          "nome": "NegT202501.ZIP",
+          "sha256": "e1443b7013b8d7f565c3e596ace3d20e3cbe96b8ef49315e9493c6b8c69e7b60"
+        },
+        {
+          "nome": "NegT202502.ZIP",
+          "sha256": "1aab3f330fed0afe42fd3a390f0cfdde303f8cedd20859e61d4b9b7f5efe2b62"
+        },
+        {
+          "nome": "NegT202503.ZIP",
+          "sha256": "dfee9a76812eaf2cc8d9a594dbd865f48cd91bf43773265c22ce174645ffd072"
+        },
+        {
+          "nome": "NegT202504.ZIP",
+          "sha256": "0b29893a3ca4e3580a1d4269362913e4cf1b6748a2def303cfa7f68fae931dc6"
+        },
+        {
+          "nome": "NegT202505.ZIP",
+          "sha256": "a5ecbbf6dcf07df8b7b7c39b0286a65c8666aaa896d3f98d68e8eda93a5181bb"
+        },
+        {
+          "nome": "NegT202506.ZIP",
+          "sha256": "745189640093103668dc8d1790f3cba9e9418e71f68a4938ba582b11af15dc3a"
+        },
+        {
+          "nome": "NegT202507.ZIP",
+          "sha256": "ee17cff89b0fb52302602ef7bd07e456daade7f70e7adc4607702a492ac353b6"
+        },
+        {
+          "nome": "NegT202508.ZIP",
+          "sha256": "7cf1598c6f0460427427d969bb7ee68d6df5d17903110c016303ec56c0bb8010"
+        },
+        {
+          "nome": "NegT202509.ZIP",
+          "sha256": "755272a9fc5883c3938187587a98153069204d987ca439e112cb48fa40631076"
+        },
+        {
+          "nome": "NegT202510.ZIP",
+          "sha256": "5243bb38e99112a1475bc64dcf18d2b169d432c2dc4f2bcb14af19cae2728784"
+        },
+        {
+          "nome": "NegT202511.ZIP",
+          "sha256": "fa985dc1b4a0ecb565b5928430fa380fafdfceb4cb9e477ede5cbe45cb9f6e66"
+        },
+        {
+          "nome": "NegT202512.ZIP",
+          "sha256": "52f119a61a06042c477a6efb00426ff101105518f79768ccae66cc76531afa2c"
+        },
+        {
+          "nome": "bcb12.json",
+          "sha256": "a813dee328fb52b29be7658c88c3f97663949ac0cabdf564168100cfb4e40130"
+        },
+        {
+          "nome": "bcb432.json",
+          "sha256": "e86d10166e2d77645813cb0df9d7254c9d90267f4a9bdebc2ca355077839013a"
+        }
+      ],
+      "normalizados": [
+        {
+          "nome": "juros.csv",
+          "sha256": "c92fb6dffd986cca9af1c75ee5df43f12d9eb499a56bdedb9119811cbf8cd015"
+        },
+        {
+          "nome": "manifesto.json",
+          "sha256": "61e672b00cf5c1608ec3d58c7d37f36a5c409dea361c7f7e2b3e022113ec678a"
+        },
+        {
+          "nome": "titulos.csv.gz",
+          "sha256": "2226e5cb457680a7e04a531c03c6622c10015e00e7d1ade85f894f91805ca474"
+        }
+      ],
+      "calendario_sha256": "1dd65a2fa500c87bfd1a1ecb1538afef51c857eb7acc32f99af519ac7dea335e",
+      "escopo_calendario": "sessões simuladas sem aquecimento, JSON canônico",
+      "primeiro": "2019-01-02",
+      "ultimo": "2025-12-31",
+      "disponibilidade": "aproximada ao fim da sessão seguinte",
+      "insumos_no_pacote": true
+    },
+    "politica": {
+      "moeda": "BRL",
+      "caixa_inicial": "SEM_POSICOES",
+      "capital_cent": 10000000,
+      "q_por_unidade": 100,
+      "referencia": "CDI",
+      "execucao": "dimensionamento retrospectivo",
+      "preco": "PU médio",
+      "limite": "posição após rebalancear e alerta entre datas",
+      "encerramento": "liquidar"
+    },
+    "pesquisa": {
+      "familia": null,
+      "pai": null,
+      "corte_reservado": null
+    },
+    "contagens": {
+      "sessoes": 1760,
+      "decisoes": 85,
+      "ordens_tentadas": null,
+      "negocios": 35,
+      "pendentes": null
+    },
+    "revisao": {
+      "integridade": "PASSOU",
+      "reexecucao": "NAO_EXECUTADO",
+      "livro_python_declarado": "PASSOU",
+      "origem_cliente": "NAO_EXECUTADO",
+      "estatistica": "NAO_EXECUTADO",
+      "aceite_humano": "NAO_EXECUTADO",
+      "envio_ordens": false,
+      "promocao": false
+    },
+    "id": "07053aba01d1306d7a9e635bd5cb75ab329f0f8ff2785a509bb6fe7262ec91a4"
+  },
+  {
+    "contrato": "estudo/0.1",
+    "nativo": {
+      "motor": "Crivo",
+      "versao": "0.2.0",
+      "distribuicao": "83fe3fe039bcfd508cd0e17f23ce9d96ee9d340ac3b2ba97a757480296d72814",
+      "id": "7210b782aff72a9c936e1b65e2727e4b0a4325004d25f6bfca72972e9dfae4f8",
+      "recibo": {
+        "nome": "evidence/secundario/ciclo/parecer.json",
+        "sha256": "b7dc5ea0251079e936080810b70556ee5c631cede46439c02cc15d4feeb25446"
+      },
+      "parecer": "RETER",
+      "formal": "verificado",
+      "escopo": "sinal_dsl_e_execucao",
+      "artefato_lean": "6686026ed3eb61b2ebb7d67bf2438ebbbb5329104e8e00b2e1235d6eeb4627f6",
+      "motivos": [
+        "Alguma fase perdeu para a referência ou empatou",
+        "Pior fase com custo adicional sem vantagem",
+        "Sharpe deflacionado ausente ou abaixo de 0,95",
+        "CSCV inconclusivo ou PBO de pelo menos 50%",
+        "Vantagem sobre a referência sem suporte no limite inferior do intervalo"
+      ]
+    },
+    "regra": {
+      "nome": "Ciclo",
+      "linguagem": "crivo",
+      "texto_sha256": "fa199e3de2782ac77a82b03f1fbdaafe8776417d91f77ccfb0746c4c30a29f70",
+      "ir_sha256": "3da61dc6816764aea382fd44c9687f651fc27ab8a6507e943b532b8dbefcc129",
+      "parametros": {
+        "nome": "Ciclo",
+        "regras": [
+          {
+            "tipo": "abaixo",
+            "janela": 42,
+            "pb": 0
+          },
+          {
+            "tipo": "queda",
+            "janela": 21,
+            "pb": 10
+          }
+        ],
+        "qualquer": false,
+        "peso": 6000,
+        "limite": 7000,
+        "passo": 21,
+        "atraso": 2,
+        "custo": 2
+      },
+      "sinal": "dsl",
+      "fita_sha256": null,
+      "proposta": "EXEMPLO"
+    },
+    "dados": {
+      "perfil": "ltn",
+      "origem": "HISTORICO_DOCUMENTADO",
+      "brutos": [
+        {
+          "nome": "NegT201801.ZIP",
+          "sha256": "22df87394fe1e8628568b2622f24e86f0b1b4ba92feace09ec111a3dfd3f03e6"
+        },
+        {
+          "nome": "NegT201802.ZIP",
+          "sha256": "109b2067d23b08698b3ae617c6ab9f3948ab4609d7efc69f27baf49986c2e474"
+        },
+        {
+          "nome": "NegT201803.ZIP",
+          "sha256": "89c27865038b2f4d8ced4c42adc3aa1ed39d88241aa51ec73cc32461d6b2e1a3"
+        },
+        {
+          "nome": "NegT201804.ZIP",
+          "sha256": "31fe1323c83c40d999f6034102d470ad6a99e707942a647933e206a89ec85b13"
+        },
+        {
+          "nome": "NegT201805.ZIP",
+          "sha256": "13e3734d16ca104a3336012698ad05c6f380e5207e2810da05993fdaa51062f3"
+        },
+        {
+          "nome": "NegT201806.ZIP",
+          "sha256": "77661404bb4c099de50b5d1a8f9b354d777198150ac7f59d637184f782336b67"
+        },
+        {
+          "nome": "NegT201807.ZIP",
+          "sha256": "f7896f25fa96c5ad8407979b5ab801f293e3b9a92fdd0a1f0b36231d4ed68e98"
+        },
+        {
+          "nome": "NegT201808.ZIP",
+          "sha256": "ad6367cd81027e6e0eabdd1498ab2f9fdcb8086086338b8d07553d7af01fe2e6"
+        },
+        {
+          "nome": "NegT201809.ZIP",
+          "sha256": "b478dcea17ae5c46b41e699d058ce67f9ca08e34be339881d443b850b7ac1e6b"
+        },
+        {
+          "nome": "NegT201810.ZIP",
+          "sha256": "0f3dcf4e937f7bc31c08e8a3bd8a80f2e86be0a8a332ddcea16379837c79ab65"
+        },
+        {
+          "nome": "NegT201811.ZIP",
+          "sha256": "ec6ddfc101872a5fb0f5d64be78c26e93e0ce7a92ae4ec84aa2fa8e867f8b498"
+        },
+        {
+          "nome": "NegT201812.ZIP",
+          "sha256": "39be9581d7b8de8768b00cbec1eb3411be69288ad1cc147f582b2af16ae44a66"
+        },
+        {
+          "nome": "NegT201901.ZIP",
+          "sha256": "a664f20fee00869e28c102279f0cd426d70e6191203c6b32da8963ca65830bf7"
+        },
+        {
+          "nome": "NegT201902.ZIP",
+          "sha256": "e315d318704f55558b758944d4c3608e78467e94db07422a6be0677d294537a2"
+        },
+        {
+          "nome": "NegT201903.ZIP",
+          "sha256": "52d295abf7604690e1d67cd902cfb90c6605c0d08d51d5d8c8e129da38f7e668"
+        },
+        {
+          "nome": "NegT201904.ZIP",
+          "sha256": "8abdfd1cc278594ecc061ee9cabd0abed94f1a27e224027682489d5d744082e8"
+        },
+        {
+          "nome": "NegT201905.ZIP",
+          "sha256": "a524bdb0aba808b12da635c45f81215367e79a9ea31020d923b554017818315b"
+        },
+        {
+          "nome": "NegT201906.ZIP",
+          "sha256": "fc8bf9e90f743b814436c7167cf04bc94488c16d3a60f46024c7c6ca36550dcf"
+        },
+        {
+          "nome": "NegT201907.ZIP",
+          "sha256": "ad95a9f760eed5dd0e3e5ccd1aa8459b6e33904f3aaeb99c7b921fff8d9674ec"
+        },
+        {
+          "nome": "NegT201908.ZIP",
+          "sha256": "d6415e81834510fe7fd38402ec36615b48a03288f8c3a4880f66581dbc459347"
+        },
+        {
+          "nome": "NegT201909.ZIP",
+          "sha256": "6583c3e60fb8fabdbc13d5af23fd6f6c0fc07eddab8a1ffeb6f4b2e5763a730f"
+        },
+        {
+          "nome": "NegT201910.ZIP",
+          "sha256": "216deb9b4992c006012b8e34b8cc51ddbfb04a79995a95f34cd438af1f781db7"
+        },
+        {
+          "nome": "NegT201911.ZIP",
+          "sha256": "7e6d93d83bd5a69cd955811466a5f0b6f734c56173bc04e4d99a9f22db273ee2"
+        },
+        {
+          "nome": "NegT201912.ZIP",
+          "sha256": "5ddfd8f5a4e69f2cc886b3133bc7651d9cae5a813d0bc27587b39a36a3a90642"
+        },
+        {
+          "nome": "NegT202001.ZIP",
+          "sha256": "786904743b282bbbaa4ec2f99f6a83d223754d84e7406cf1514e640170103614"
+        },
+        {
+          "nome": "NegT202002.ZIP",
+          "sha256": "85b967d3cfe028dbf30dd7c6eaaee00289994126b9adf6a4e5b111634c5e9ae5"
+        },
+        {
+          "nome": "NegT202003.ZIP",
+          "sha256": "193a367f5d2b22854867eec04dabdb0abd69f81850cd5c25e1e2240bcb288572"
+        },
+        {
+          "nome": "NegT202004.ZIP",
+          "sha256": "4bf2f2f0b7f38927ecf119d80ce26b62a27e09e22b46ae1dae1f413a7777d9fb"
+        },
+        {
+          "nome": "NegT202005.ZIP",
+          "sha256": "7766a3b6acbcb15b1e3e734bd9bd5fd7feb60b8427594ee5f0ed4aabbc388913"
+        },
+        {
+          "nome": "NegT202006.ZIP",
+          "sha256": "85b54f271b34942846d067207e4111dff839e5368d18422a38160c58d969e001"
+        },
+        {
+          "nome": "NegT202007.ZIP",
+          "sha256": "9372c28d4b307c4ad4f50999df4021392e897450bd96bd3245012bfb0e1868a5"
+        },
+        {
+          "nome": "NegT202008.ZIP",
+          "sha256": "10407942b9172fb0ced3239e8d0d21d120fbfe3c1d7c1b93260f4cd4da9aee32"
+        },
+        {
+          "nome": "NegT202009.ZIP",
+          "sha256": "bae7c0a9519fbc700fdb81463ac448217d3843a2bb38a473307ee52d4b95fe47"
+        },
+        {
+          "nome": "NegT202010.ZIP",
+          "sha256": "4d517aebbe04cd66a88a4bd15e09a3558c0149f6d1c21aa04d4a84060f6c57cb"
+        },
+        {
+          "nome": "NegT202011.ZIP",
+          "sha256": "ec04a92162140b4af8d642d845f5bb00ee520922243ad13c5510c0d3b2e04ca7"
+        },
+        {
+          "nome": "NegT202012.ZIP",
+          "sha256": "29a6bb1fcfa0bba7b417e102d3e7c3993cc12dcbfb422c0ebb7373d9c498589d"
+        },
+        {
+          "nome": "NegT202101.ZIP",
+          "sha256": "70077cb7d29d3daf6fc3493a5f963c904502b8f891c5a3206c908c193b1f3dbe"
+        },
+        {
+          "nome": "NegT202102.ZIP",
+          "sha256": "d9bc487d86bc62af28e6ecb1e21a187e7b2057a060f171e859fd0f0e9be3c90e"
+        },
+        {
+          "nome": "NegT202103.ZIP",
+          "sha256": "cfefbc2f7b928a44d5e661d2983ad79e10fc7aef0eeb78cc68539ef63cc55358"
+        },
+        {
+          "nome": "NegT202104.ZIP",
+          "sha256": "66a9f75a1fceeeac21e6b7b8a76214005f119b2087fcb1a1c72ac56f5c928f9f"
+        },
+        {
+          "nome": "NegT202105.ZIP",
+          "sha256": "b3156ab83ad606ddb83958533cd3c0734ab641e42506821d55d6b7db6d693cda"
+        },
+        {
+          "nome": "NegT202106.ZIP",
+          "sha256": "13a37ab12d2bd033c4ce13a012b63999a8bf05a9ac4813855acb6689966601fb"
+        },
+        {
+          "nome": "NegT202107.ZIP",
+          "sha256": "6cf4a60b2d4a53835c6b235a89f0e51c4c3eb5066508caeda4c8c11805338891"
+        },
+        {
+          "nome": "NegT202108.ZIP",
+          "sha256": "db91558292551e2945a4d101c199ea0e4fe54d0e27018fa0164eb36778b5bff3"
+        },
+        {
+          "nome": "NegT202109.ZIP",
+          "sha256": "38ee506b1c488886e876267122e6827b914883f5b6d64834c22f81b0e49bc2f2"
+        },
+        {
+          "nome": "NegT202110.ZIP",
+          "sha256": "6621340637e571d0f486b88ad5011a58d1593caafd94da008eccbfbd9e17047f"
+        },
+        {
+          "nome": "NegT202111.ZIP",
+          "sha256": "f8530713601d0cc7cb3182fcf882357763e1abad277efb4d0a58504ff64777c5"
+        },
+        {
+          "nome": "NegT202112.ZIP",
+          "sha256": "83a479668f82bafd850dce05cddb6d63ee739e270729c10bb13f8858224e0742"
+        },
+        {
+          "nome": "NegT202201.ZIP",
+          "sha256": "0015431940edfb000991f55cdafc002a4839c61224ac9ee2f2f4114d0101a103"
+        },
+        {
+          "nome": "NegT202202.ZIP",
+          "sha256": "b1975530cb2fbfc3d760b96600bae14eeeea2c6a802810b9d22fb6b793d6ba36"
+        },
+        {
+          "nome": "NegT202203.ZIP",
+          "sha256": "6f1d0b8dd73a84ce53284d6dd0ebcea9d43012a20901ca5d78b335e252341ea2"
+        },
+        {
+          "nome": "NegT202204.ZIP",
+          "sha256": "b5ca095c3c3362cdd02ab1c8a6bb916cfbfe0ef4cdc81089ea818ebea5ffbd9a"
+        },
+        {
+          "nome": "NegT202205.ZIP",
+          "sha256": "916acb33c1c7d1467796c519a430cc4d380906c1a02d25ac801589314648f387"
+        },
+        {
+          "nome": "NegT202206.ZIP",
+          "sha256": "1210a1c1aafeeec0efda529fb1d614ecdab7d0d2620bd4ca3e6696519767db2f"
+        },
+        {
+          "nome": "NegT202207.ZIP",
+          "sha256": "4fe1d525996825d886a66f962f6030e9c853f207f843fe62897d29a901bf1ead"
+        },
+        {
+          "nome": "NegT202208.ZIP",
+          "sha256": "de3f1513dd1fce8ae092903ec09ee6e30709378a715a020bfe3c0a543752ebad"
+        },
+        {
+          "nome": "NegT202209.ZIP",
+          "sha256": "4da960f574bc928d02b0bcb35422fc80db9716b36c9532ed27dfec5667e8c37c"
+        },
+        {
+          "nome": "NegT202210.ZIP",
+          "sha256": "8e9609982fcbb37ec83c8b300445d964a6422509ed92c0544d75c7a7433ade28"
+        },
+        {
+          "nome": "NegT202211.ZIP",
+          "sha256": "6ddab2b8328bdbba4a4e6a931ff8bc8e6d5e3539983a467fd97c04f03e6d1745"
+        },
+        {
+          "nome": "NegT202212.ZIP",
+          "sha256": "6880264eef5fcb2796f47d5cadcdc50a1aef7aaf2d9269986ace4a3392ff792c"
+        },
+        {
+          "nome": "NegT202301.ZIP",
+          "sha256": "0dfe4dfeb941c7a9593eb0829e62cd8b558447405ba0007c338335a7134024d2"
+        },
+        {
+          "nome": "NegT202302.ZIP",
+          "sha256": "86ff08ca7ca7db14a4a0fe275c32cba50e73c63f41ff52959f0a2dfc68fc0ae0"
+        },
+        {
+          "nome": "NegT202303.ZIP",
+          "sha256": "297092e54ae188199f0fc9f8fc4c0803b160ceaa7bb5bdd1d4da088b225d636e"
+        },
+        {
+          "nome": "NegT202304.ZIP",
+          "sha256": "4861feb70c83955b7309d4ed4bc664fb2086675b630d6e5e9c2079fd6a99dba4"
+        },
+        {
+          "nome": "NegT202305.ZIP",
+          "sha256": "07465284d9f967381352dc0104c11b93831416d13532f4e88c9ed73ecc5a0f8f"
+        },
+        {
+          "nome": "NegT202306.ZIP",
+          "sha256": "265b01ff93f757bfd40db14ff53689d1e266c330b1b56b71064a450e77dcc329"
+        },
+        {
+          "nome": "NegT202307.ZIP",
+          "sha256": "ee7a10faacb82de2a8dbd4c1ef605d886b2cafde203159b085e39f6064b42b5e"
+        },
+        {
+          "nome": "NegT202308.ZIP",
+          "sha256": "0ad32d170583a494cf0407875918b00e07f76b821f598db6608f9ff2a71db16a"
+        },
+        {
+          "nome": "NegT202309.ZIP",
+          "sha256": "6dffc1cce313d3956a3c0a112251b550e1d98ce563bd734c9c307c838211e8b9"
+        },
+        {
+          "nome": "NegT202310.ZIP",
+          "sha256": "38e97f8e42f486689d8392bc8fdd6983c8f36c4199d1fd175c278d3fb4a8d043"
+        },
+        {
+          "nome": "NegT202311.ZIP",
+          "sha256": "3378970dbd74abf64200a002a765783033e84d04100b55e6ec49489ede35154d"
+        },
+        {
+          "nome": "NegT202312.ZIP",
+          "sha256": "c5c266f0aff890c970396e59952603dab26b8154da219709d9b9a26807992f83"
+        },
+        {
+          "nome": "NegT202401.ZIP",
+          "sha256": "8db7c0780180d6a873ec8a1ef669f14f6a8089e16a3a8dd354cee01b535c741a"
+        },
+        {
+          "nome": "NegT202402.ZIP",
+          "sha256": "7a211fab6dd5ef2a41c248d033b34716ca5e2f989166307777a442ba895f58bd"
+        },
+        {
+          "nome": "NegT202403.ZIP",
+          "sha256": "0c707ec6e4ef20a39a50f6bd0102e048c041ea70ed1dc6c36298a5dcb7a47368"
+        },
+        {
+          "nome": "NegT202404.ZIP",
+          "sha256": "be8262e926c70efd95a87ea2efba49c8b036cf89c4bae3d8f8338f9c71688920"
+        },
+        {
+          "nome": "NegT202405.ZIP",
+          "sha256": "21366804dac3a004dfacce406233eff1793e8e595303505581f2c9d1f7c7e72d"
+        },
+        {
+          "nome": "NegT202406.ZIP",
+          "sha256": "1ad2a29de1e2285fe38ea295316c8b02fa0abb8522e58c42fdef3ce021276cc2"
+        },
+        {
+          "nome": "NegT202407.ZIP",
+          "sha256": "7025fd715133849e14ec7f105b84e1b44ff25383636e47a20adf496c9f76d30d"
+        },
+        {
+          "nome": "NegT202408.ZIP",
+          "sha256": "27245a25d9593fcb842832872eeaab6e48d3f2db6eeeda785303257db8cdf89e"
+        },
+        {
+          "nome": "NegT202409.ZIP",
+          "sha256": "bd9a0ae81f7888e31deb82e281a0b74cbf5cc6374bf3ec83c52c39323c4b09c4"
+        },
+        {
+          "nome": "NegT202410.ZIP",
+          "sha256": "a0e7e1d9513f740e2dbf8cd537e23f9c70ed093a44e0f34d21b047d1ae7a6408"
+        },
+        {
+          "nome": "NegT202411.ZIP",
+          "sha256": "ea1c987dba7f767c282d8e2c61fa093271b0a870b64627e876d10a19a4c9bacc"
+        },
+        {
+          "nome": "NegT202412.ZIP",
+          "sha256": "bd3fc7e3805f983c1bacc67fe6b1e7c261af9c7f36176039d4c4659b4a31bec6"
+        },
+        {
+          "nome": "NegT202501.ZIP",
+          "sha256": "e1443b7013b8d7f565c3e596ace3d20e3cbe96b8ef49315e9493c6b8c69e7b60"
+        },
+        {
+          "nome": "NegT202502.ZIP",
+          "sha256": "1aab3f330fed0afe42fd3a390f0cfdde303f8cedd20859e61d4b9b7f5efe2b62"
+        },
+        {
+          "nome": "NegT202503.ZIP",
+          "sha256": "dfee9a76812eaf2cc8d9a594dbd865f48cd91bf43773265c22ce174645ffd072"
+        },
+        {
+          "nome": "NegT202504.ZIP",
+          "sha256": "0b29893a3ca4e3580a1d4269362913e4cf1b6748a2def303cfa7f68fae931dc6"
+        },
+        {
+          "nome": "NegT202505.ZIP",
+          "sha256": "a5ecbbf6dcf07df8b7b7c39b0286a65c8666aaa896d3f98d68e8eda93a5181bb"
+        },
+        {
+          "nome": "NegT202506.ZIP",
+          "sha256": "745189640093103668dc8d1790f3cba9e9418e71f68a4938ba582b11af15dc3a"
+        },
+        {
+          "nome": "NegT202507.ZIP",
+          "sha256": "ee17cff89b0fb52302602ef7bd07e456daade7f70e7adc4607702a492ac353b6"
+        },
+        {
+          "nome": "NegT202508.ZIP",
+          "sha256": "7cf1598c6f0460427427d969bb7ee68d6df5d17903110c016303ec56c0bb8010"
+        },
+        {
+          "nome": "NegT202509.ZIP",
+          "sha256": "755272a9fc5883c3938187587a98153069204d987ca439e112cb48fa40631076"
+        },
+        {
+          "nome": "NegT202510.ZIP",
+          "sha256": "5243bb38e99112a1475bc64dcf18d2b169d432c2dc4f2bcb14af19cae2728784"
+        },
+        {
+          "nome": "NegT202511.ZIP",
+          "sha256": "fa985dc1b4a0ecb565b5928430fa380fafdfceb4cb9e477ede5cbe45cb9f6e66"
+        },
+        {
+          "nome": "NegT202512.ZIP",
+          "sha256": "52f119a61a06042c477a6efb00426ff101105518f79768ccae66cc76531afa2c"
+        },
+        {
+          "nome": "bcb12.json",
+          "sha256": "a813dee328fb52b29be7658c88c3f97663949ac0cabdf564168100cfb4e40130"
+        },
+        {
+          "nome": "bcb432.json",
+          "sha256": "e86d10166e2d77645813cb0df9d7254c9d90267f4a9bdebc2ca355077839013a"
+        }
+      ],
+      "normalizados": [
+        {
+          "nome": "juros.csv",
+          "sha256": "c92fb6dffd986cca9af1c75ee5df43f12d9eb499a56bdedb9119811cbf8cd015"
+        },
+        {
+          "nome": "manifesto.json",
+          "sha256": "61e672b00cf5c1608ec3d58c7d37f36a5c409dea361c7f7e2b3e022113ec678a"
+        },
+        {
+          "nome": "titulos.csv.gz",
+          "sha256": "2226e5cb457680a7e04a531c03c6622c10015e00e7d1ade85f894f91805ca474"
+        }
+      ],
+      "calendario_sha256": "1dd65a2fa500c87bfd1a1ecb1538afef51c857eb7acc32f99af519ac7dea335e",
+      "escopo_calendario": "sessões simuladas sem aquecimento, JSON canônico",
+      "primeiro": "2019-01-02",
+      "ultimo": "2025-12-31",
+      "disponibilidade": "aproximada ao fim da sessão seguinte",
+      "insumos_no_pacote": true
+    },
+    "politica": {
+      "moeda": "BRL",
+      "caixa_inicial": "SEM_POSICOES",
+      "capital_cent": 10000000,
+      "q_por_unidade": 100,
+      "referencia": "CDI",
+      "execucao": "dimensionamento retrospectivo",
+      "preco": "PU médio",
+      "limite": "posição após rebalancear e alerta entre datas",
+      "encerramento": "liquidar"
+    },
+    "pesquisa": {
+      "familia": null,
+      "pai": null,
+      "corte_reservado": null
+    },
+    "contagens": {
+      "sessoes": 1760,
+      "decisoes": 85,
+      "ordens_tentadas": null,
+      "negocios": 53,
+      "pendentes": null
+    },
+    "revisao": {
+      "integridade": "PASSOU",
+      "reexecucao": "NAO_EXECUTADO",
+      "livro_python_declarado": "PASSOU",
+      "origem_cliente": "NAO_EXECUTADO",
+      "estatistica": "NAO_EXECUTADO",
+      "aceite_humano": "NAO_EXECUTADO",
+      "envio_ordens": false,
+      "promocao": false
+    },
+    "id": "92069085c1fd51505c47b5c83c032c2b162fb26a8e47f988c4552c678617ad6f"
+  },
+  {
+    "contrato": "estudo/0.1",
+    "nativo": {
+      "motor": "Crivo",
+      "versao": "0.2.0",
+      "distribuicao": "83fe3fe039bcfd508cd0e17f23ce9d96ee9d340ac3b2ba97a757480296d72814",
+      "id": "6290926a10a3ceedf1a56ad15003cee10f5d65a77b266a003c213f8a11268e71",
+      "recibo": {
+        "nome": "evidence/secundario/contraria/parecer.json",
+        "sha256": "148462c18b419ea71302e1b449c17af9df9cdb179a11e34310dd4596d992ddb4"
+      },
+      "parecer": "RETER",
+      "formal": "verificado",
+      "escopo": "sinal_dsl_e_execucao",
+      "artefato_lean": "00c1fcd6fe60e63b1b7ca2cc34087f68b08665648221249c5f300694d3bb9386",
+      "motivos": [
+        "Alguma fase perdeu para a referência ou empatou",
+        "Mediana das fases sem vantagem no teste",
+        "Pior fase com custo adicional sem vantagem",
+        "Sharpe deflacionado ausente ou abaixo de 0,95",
+        "Vantagem sobre a referência sem suporte no limite inferior do intervalo",
+        "Ao menos um cenário ficou na referência ou abaixo dela",
+        "Estratégia não superou a referência no período completo"
+      ]
+    },
+    "regra": {
+      "nome": "Contraria",
+      "linguagem": "crivo",
+      "texto_sha256": "cb01891464806cb6b8cb0ae0584489d93ad2667c46c975ed491cd22c5b2b417c",
+      "ir_sha256": "39e04f00378df2cf78b239c9e739d95574ad04d763ddcf560c05c602ea56b0c2",
+      "parametros": {
+        "nome": "Contraria",
+        "regras": [
+          {
+            "tipo": "alta",
+            "janela": 42,
+            "pb": 65
+          },
+          {
+            "tipo": "acima",
+            "janela": 126,
+            "pb": 0
+          }
+        ],
+        "qualquer": true,
+        "peso": 3500,
+        "limite": 4500,
+        "passo": 10,
+        "atraso": 3,
+        "custo": 3
+      },
+      "sinal": "dsl",
+      "fita_sha256": null,
+      "proposta": "EXEMPLO"
+    },
+    "dados": {
+      "perfil": "ltn",
+      "origem": "HISTORICO_DOCUMENTADO",
+      "brutos": [
+        {
+          "nome": "NegT201801.ZIP",
+          "sha256": "22df87394fe1e8628568b2622f24e86f0b1b4ba92feace09ec111a3dfd3f03e6"
+        },
+        {
+          "nome": "NegT201802.ZIP",
+          "sha256": "109b2067d23b08698b3ae617c6ab9f3948ab4609d7efc69f27baf49986c2e474"
+        },
+        {
+          "nome": "NegT201803.ZIP",
+          "sha256": "89c27865038b2f4d8ced4c42adc3aa1ed39d88241aa51ec73cc32461d6b2e1a3"
+        },
+        {
+          "nome": "NegT201804.ZIP",
+          "sha256": "31fe1323c83c40d999f6034102d470ad6a99e707942a647933e206a89ec85b13"
+        },
+        {
+          "nome": "NegT201805.ZIP",
+          "sha256": "13e3734d16ca104a3336012698ad05c6f380e5207e2810da05993fdaa51062f3"
+        },
+        {
+          "nome": "NegT201806.ZIP",
+          "sha256": "77661404bb4c099de50b5d1a8f9b354d777198150ac7f59d637184f782336b67"
+        },
+        {
+          "nome": "NegT201807.ZIP",
+          "sha256": "f7896f25fa96c5ad8407979b5ab801f293e3b9a92fdd0a1f0b36231d4ed68e98"
+        },
+        {
+          "nome": "NegT201808.ZIP",
+          "sha256": "ad6367cd81027e6e0eabdd1498ab2f9fdcb8086086338b8d07553d7af01fe2e6"
+        },
+        {
+          "nome": "NegT201809.ZIP",
+          "sha256": "b478dcea17ae5c46b41e699d058ce67f9ca08e34be339881d443b850b7ac1e6b"
+        },
+        {
+          "nome": "NegT201810.ZIP",
+          "sha256": "0f3dcf4e937f7bc31c08e8a3bd8a80f2e86be0a8a332ddcea16379837c79ab65"
+        },
+        {
+          "nome": "NegT201811.ZIP",
+          "sha256": "ec6ddfc101872a5fb0f5d64be78c26e93e0ce7a92ae4ec84aa2fa8e867f8b498"
+        },
+        {
+          "nome": "NegT201812.ZIP",
+          "sha256": "39be9581d7b8de8768b00cbec1eb3411be69288ad1cc147f582b2af16ae44a66"
+        },
+        {
+          "nome": "NegT201901.ZIP",
+          "sha256": "a664f20fee00869e28c102279f0cd426d70e6191203c6b32da8963ca65830bf7"
+        },
+        {
+          "nome": "NegT201902.ZIP",
+          "sha256": "e315d318704f55558b758944d4c3608e78467e94db07422a6be0677d294537a2"
+        },
+        {
+          "nome": "NegT201903.ZIP",
+          "sha256": "52d295abf7604690e1d67cd902cfb90c6605c0d08d51d5d8c8e129da38f7e668"
+        },
+        {
+          "nome": "NegT201904.ZIP",
+          "sha256": "8abdfd1cc278594ecc061ee9cabd0abed94f1a27e224027682489d5d744082e8"
+        },
+        {
+          "nome": "NegT201905.ZIP",
+          "sha256": "a524bdb0aba808b12da635c45f81215367e79a9ea31020d923b554017818315b"
+        },
+        {
+          "nome": "NegT201906.ZIP",
+          "sha256": "fc8bf9e90f743b814436c7167cf04bc94488c16d3a60f46024c7c6ca36550dcf"
+        },
+        {
+          "nome": "NegT201907.ZIP",
+          "sha256": "ad95a9f760eed5dd0e3e5ccd1aa8459b6e33904f3aaeb99c7b921fff8d9674ec"
+        },
+        {
+          "nome": "NegT201908.ZIP",
+          "sha256": "d6415e81834510fe7fd38402ec36615b48a03288f8c3a4880f66581dbc459347"
+        },
+        {
+          "nome": "NegT201909.ZIP",
+          "sha256": "6583c3e60fb8fabdbc13d5af23fd6f6c0fc07eddab8a1ffeb6f4b2e5763a730f"
+        },
+        {
+          "nome": "NegT201910.ZIP",
+          "sha256": "216deb9b4992c006012b8e34b8cc51ddbfb04a79995a95f34cd438af1f781db7"
+        },
+        {
+          "nome": "NegT201911.ZIP",
+          "sha256": "7e6d93d83bd5a69cd955811466a5f0b6f734c56173bc04e4d99a9f22db273ee2"
+        },
+        {
+          "nome": "NegT201912.ZIP",
+          "sha256": "5ddfd8f5a4e69f2cc886b3133bc7651d9cae5a813d0bc27587b39a36a3a90642"
+        },
+        {
+          "nome": "NegT202001.ZIP",
+          "sha256": "786904743b282bbbaa4ec2f99f6a83d223754d84e7406cf1514e640170103614"
+        },
+        {
+          "nome": "NegT202002.ZIP",
+          "sha256": "85b967d3cfe028dbf30dd7c6eaaee00289994126b9adf6a4e5b111634c5e9ae5"
+        },
+        {
+          "nome": "NegT202003.ZIP",
+          "sha256": "193a367f5d2b22854867eec04dabdb0abd69f81850cd5c25e1e2240bcb288572"
+        },
+        {
+          "nome": "NegT202004.ZIP",
+          "sha256": "4bf2f2f0b7f38927ecf119d80ce26b62a27e09e22b46ae1dae1f413a7777d9fb"
+        },
+        {
+          "nome": "NegT202005.ZIP",
+          "sha256": "7766a3b6acbcb15b1e3e734bd9bd5fd7feb60b8427594ee5f0ed4aabbc388913"
+        },
+        {
+          "nome": "NegT202006.ZIP",
+          "sha256": "85b54f271b34942846d067207e4111dff839e5368d18422a38160c58d969e001"
+        },
+        {
+          "nome": "NegT202007.ZIP",
+          "sha256": "9372c28d4b307c4ad4f50999df4021392e897450bd96bd3245012bfb0e1868a5"
+        },
+        {
+          "nome": "NegT202008.ZIP",
+          "sha256": "10407942b9172fb0ced3239e8d0d21d120fbfe3c1d7c1b93260f4cd4da9aee32"
+        },
+        {
+          "nome": "NegT202009.ZIP",
+          "sha256": "bae7c0a9519fbc700fdb81463ac448217d3843a2bb38a473307ee52d4b95fe47"
+        },
+        {
+          "nome": "NegT202010.ZIP",
+          "sha256": "4d517aebbe04cd66a88a4bd15e09a3558c0149f6d1c21aa04d4a84060f6c57cb"
+        },
+        {
+          "nome": "NegT202011.ZIP",
+          "sha256": "ec04a92162140b4af8d642d845f5bb00ee520922243ad13c5510c0d3b2e04ca7"
+        },
+        {
+          "nome": "NegT202012.ZIP",
+          "sha256": "29a6bb1fcfa0bba7b417e102d3e7c3993cc12dcbfb422c0ebb7373d9c498589d"
+        },
+        {
+          "nome": "NegT202101.ZIP",
+          "sha256": "70077cb7d29d3daf6fc3493a5f963c904502b8f891c5a3206c908c193b1f3dbe"
+        },
+        {
+          "nome": "NegT202102.ZIP",
+          "sha256": "d9bc487d86bc62af28e6ecb1e21a187e7b2057a060f171e859fd0f0e9be3c90e"
+        },
+        {
+          "nome": "NegT202103.ZIP",
+          "sha256": "cfefbc2f7b928a44d5e661d2983ad79e10fc7aef0eeb78cc68539ef63cc55358"
+        },
+        {
+          "nome": "NegT202104.ZIP",
+          "sha256": "66a9f75a1fceeeac21e6b7b8a76214005f119b2087fcb1a1c72ac56f5c928f9f"
+        },
+        {
+          "nome": "NegT202105.ZIP",
+          "sha256": "b3156ab83ad606ddb83958533cd3c0734ab641e42506821d55d6b7db6d693cda"
+        },
+        {
+          "nome": "NegT202106.ZIP",
+          "sha256": "13a37ab12d2bd033c4ce13a012b63999a8bf05a9ac4813855acb6689966601fb"
+        },
+        {
+          "nome": "NegT202107.ZIP",
+          "sha256": "6cf4a60b2d4a53835c6b235a89f0e51c4c3eb5066508caeda4c8c11805338891"
+        },
+        {
+          "nome": "NegT202108.ZIP",
+          "sha256": "db91558292551e2945a4d101c199ea0e4fe54d0e27018fa0164eb36778b5bff3"
+        },
+        {
+          "nome": "NegT202109.ZIP",
+          "sha256": "38ee506b1c488886e876267122e6827b914883f5b6d64834c22f81b0e49bc2f2"
+        },
+        {
+          "nome": "NegT202110.ZIP",
+          "sha256": "6621340637e571d0f486b88ad5011a58d1593caafd94da008eccbfbd9e17047f"
+        },
+        {
+          "nome": "NegT202111.ZIP",
+          "sha256": "f8530713601d0cc7cb3182fcf882357763e1abad277efb4d0a58504ff64777c5"
+        },
+        {
+          "nome": "NegT202112.ZIP",
+          "sha256": "83a479668f82bafd850dce05cddb6d63ee739e270729c10bb13f8858224e0742"
+        },
+        {
+          "nome": "NegT202201.ZIP",
+          "sha256": "0015431940edfb000991f55cdafc002a4839c61224ac9ee2f2f4114d0101a103"
+        },
+        {
+          "nome": "NegT202202.ZIP",
+          "sha256": "b1975530cb2fbfc3d760b96600bae14eeeea2c6a802810b9d22fb6b793d6ba36"
+        },
+        {
+          "nome": "NegT202203.ZIP",
+          "sha256": "6f1d0b8dd73a84ce53284d6dd0ebcea9d43012a20901ca5d78b335e252341ea2"
+        },
+        {
+          "nome": "NegT202204.ZIP",
+          "sha256": "b5ca095c3c3362cdd02ab1c8a6bb916cfbfe0ef4cdc81089ea818ebea5ffbd9a"
+        },
+        {
+          "nome": "NegT202205.ZIP",
+          "sha256": "916acb33c1c7d1467796c519a430cc4d380906c1a02d25ac801589314648f387"
+        },
+        {
+          "nome": "NegT202206.ZIP",
+          "sha256": "1210a1c1aafeeec0efda529fb1d614ecdab7d0d2620bd4ca3e6696519767db2f"
+        },
+        {
+          "nome": "NegT202207.ZIP",
+          "sha256": "4fe1d525996825d886a66f962f6030e9c853f207f843fe62897d29a901bf1ead"
+        },
+        {
+          "nome": "NegT202208.ZIP",
+          "sha256": "de3f1513dd1fce8ae092903ec09ee6e30709378a715a020bfe3c0a543752ebad"
+        },
+        {
+          "nome": "NegT202209.ZIP",
+          "sha256": "4da960f574bc928d02b0bcb35422fc80db9716b36c9532ed27dfec5667e8c37c"
+        },
+        {
+          "nome": "NegT202210.ZIP",
+          "sha256": "8e9609982fcbb37ec83c8b300445d964a6422509ed92c0544d75c7a7433ade28"
+        },
+        {
+          "nome": "NegT202211.ZIP",
+          "sha256": "6ddab2b8328bdbba4a4e6a931ff8bc8e6d5e3539983a467fd97c04f03e6d1745"
+        },
+        {
+          "nome": "NegT202212.ZIP",
+          "sha256": "6880264eef5fcb2796f47d5cadcdc50a1aef7aaf2d9269986ace4a3392ff792c"
+        },
+        {
+          "nome": "NegT202301.ZIP",
+          "sha256": "0dfe4dfeb941c7a9593eb0829e62cd8b558447405ba0007c338335a7134024d2"
+        },
+        {
+          "nome": "NegT202302.ZIP",
+          "sha256": "86ff08ca7ca7db14a4a0fe275c32cba50e73c63f41ff52959f0a2dfc68fc0ae0"
+        },
+        {
+          "nome": "NegT202303.ZIP",
+          "sha256": "297092e54ae188199f0fc9f8fc4c0803b160ceaa7bb5bdd1d4da088b225d636e"
+        },
+        {
+          "nome": "NegT202304.ZIP",
+          "sha256": "4861feb70c83955b7309d4ed4bc664fb2086675b630d6e5e9c2079fd6a99dba4"
+        },
+        {
+          "nome": "NegT202305.ZIP",
+          "sha256": "07465284d9f967381352dc0104c11b93831416d13532f4e88c9ed73ecc5a0f8f"
+        },
+        {
+          "nome": "NegT202306.ZIP",
+          "sha256": "265b01ff93f757bfd40db14ff53689d1e266c330b1b56b71064a450e77dcc329"
+        },
+        {
+          "nome": "NegT202307.ZIP",
+          "sha256": "ee7a10faacb82de2a8dbd4c1ef605d886b2cafde203159b085e39f6064b42b5e"
+        },
+        {
+          "nome": "NegT202308.ZIP",
+          "sha256": "0ad32d170583a494cf0407875918b00e07f76b821f598db6608f9ff2a71db16a"
+        },
+        {
+          "nome": "NegT202309.ZIP",
+          "sha256": "6dffc1cce313d3956a3c0a112251b550e1d98ce563bd734c9c307c838211e8b9"
+        },
+        {
+          "nome": "NegT202310.ZIP",
+          "sha256": "38e97f8e42f486689d8392bc8fdd6983c8f36c4199d1fd175c278d3fb4a8d043"
+        },
+        {
+          "nome": "NegT202311.ZIP",
+          "sha256": "3378970dbd74abf64200a002a765783033e84d04100b55e6ec49489ede35154d"
+        },
+        {
+          "nome": "NegT202312.ZIP",
+          "sha256": "c5c266f0aff890c970396e59952603dab26b8154da219709d9b9a26807992f83"
+        },
+        {
+          "nome": "NegT202401.ZIP",
+          "sha256": "8db7c0780180d6a873ec8a1ef669f14f6a8089e16a3a8dd354cee01b535c741a"
+        },
+        {
+          "nome": "NegT202402.ZIP",
+          "sha256": "7a211fab6dd5ef2a41c248d033b34716ca5e2f989166307777a442ba895f58bd"
+        },
+        {
+          "nome": "NegT202403.ZIP",
+          "sha256": "0c707ec6e4ef20a39a50f6bd0102e048c041ea70ed1dc6c36298a5dcb7a47368"
+        },
+        {
+          "nome": "NegT202404.ZIP",
+          "sha256": "be8262e926c70efd95a87ea2efba49c8b036cf89c4bae3d8f8338f9c71688920"
+        },
+        {
+          "nome": "NegT202405.ZIP",
+          "sha256": "21366804dac3a004dfacce406233eff1793e8e595303505581f2c9d1f7c7e72d"
+        },
+        {
+          "nome": "NegT202406.ZIP",
+          "sha256": "1ad2a29de1e2285fe38ea295316c8b02fa0abb8522e58c42fdef3ce021276cc2"
+        },
+        {
+          "nome": "NegT202407.ZIP",
+          "sha256": "7025fd715133849e14ec7f105b84e1b44ff25383636e47a20adf496c9f76d30d"
+        },
+        {
+          "nome": "NegT202408.ZIP",
+          "sha256": "27245a25d9593fcb842832872eeaab6e48d3f2db6eeeda785303257db8cdf89e"
+        },
+        {
+          "nome": "NegT202409.ZIP",
+          "sha256": "bd9a0ae81f7888e31deb82e281a0b74cbf5cc6374bf3ec83c52c39323c4b09c4"
+        },
+        {
+          "nome": "NegT202410.ZIP",
+          "sha256": "a0e7e1d9513f740e2dbf8cd537e23f9c70ed093a44e0f34d21b047d1ae7a6408"
+        },
+        {
+          "nome": "NegT202411.ZIP",
+          "sha256": "ea1c987dba7f767c282d8e2c61fa093271b0a870b64627e876d10a19a4c9bacc"
+        },
+        {
+          "nome": "NegT202412.ZIP",
+          "sha256": "bd3fc7e3805f983c1bacc67fe6b1e7c261af9c7f36176039d4c4659b4a31bec6"
+        },
+        {
+          "nome": "NegT202501.ZIP",
+          "sha256": "e1443b7013b8d7f565c3e596ace3d20e3cbe96b8ef49315e9493c6b8c69e7b60"
+        },
+        {
+          "nome": "NegT202502.ZIP",
+          "sha256": "1aab3f330fed0afe42fd3a390f0cfdde303f8cedd20859e61d4b9b7f5efe2b62"
+        },
+        {
+          "nome": "NegT202503.ZIP",
+          "sha256": "dfee9a76812eaf2cc8d9a594dbd865f48cd91bf43773265c22ce174645ffd072"
+        },
+        {
+          "nome": "NegT202504.ZIP",
+          "sha256": "0b29893a3ca4e3580a1d4269362913e4cf1b6748a2def303cfa7f68fae931dc6"
+        },
+        {
+          "nome": "NegT202505.ZIP",
+          "sha256": "a5ecbbf6dcf07df8b7b7c39b0286a65c8666aaa896d3f98d68e8eda93a5181bb"
+        },
+        {
+          "nome": "NegT202506.ZIP",
+          "sha256": "745189640093103668dc8d1790f3cba9e9418e71f68a4938ba582b11af15dc3a"
+        },
+        {
+          "nome": "NegT202507.ZIP",
+          "sha256": "ee17cff89b0fb52302602ef7bd07e456daade7f70e7adc4607702a492ac353b6"
+        },
+        {
+          "nome": "NegT202508.ZIP",
+          "sha256": "7cf1598c6f0460427427d969bb7ee68d6df5d17903110c016303ec56c0bb8010"
+        },
+        {
+          "nome": "NegT202509.ZIP",
+          "sha256": "755272a9fc5883c3938187587a98153069204d987ca439e112cb48fa40631076"
+        },
+        {
+          "nome": "NegT202510.ZIP",
+          "sha256": "5243bb38e99112a1475bc64dcf18d2b169d432c2dc4f2bcb14af19cae2728784"
+        },
+        {
+          "nome": "NegT202511.ZIP",
+          "sha256": "fa985dc1b4a0ecb565b5928430fa380fafdfceb4cb9e477ede5cbe45cb9f6e66"
+        },
+        {
+          "nome": "NegT202512.ZIP",
+          "sha256": "52f119a61a06042c477a6efb00426ff101105518f79768ccae66cc76531afa2c"
+        },
+        {
+          "nome": "bcb12.json",
+          "sha256": "a813dee328fb52b29be7658c88c3f97663949ac0cabdf564168100cfb4e40130"
+        },
+        {
+          "nome": "bcb432.json",
+          "sha256": "e86d10166e2d77645813cb0df9d7254c9d90267f4a9bdebc2ca355077839013a"
+        }
+      ],
+      "normalizados": [
+        {
+          "nome": "juros.csv",
+          "sha256": "c92fb6dffd986cca9af1c75ee5df43f12d9eb499a56bdedb9119811cbf8cd015"
+        },
+        {
+          "nome": "manifesto.json",
+          "sha256": "61e672b00cf5c1608ec3d58c7d37f36a5c409dea361c7f7e2b3e022113ec678a"
+        },
+        {
+          "nome": "titulos.csv.gz",
+          "sha256": "2226e5cb457680a7e04a531c03c6622c10015e00e7d1ade85f894f91805ca474"
+        }
+      ],
+      "calendario_sha256": "1dd65a2fa500c87bfd1a1ecb1538afef51c857eb7acc32f99af519ac7dea335e",
+      "escopo_calendario": "sessões simuladas sem aquecimento, JSON canônico",
+      "primeiro": "2019-01-02",
+      "ultimo": "2025-12-31",
+      "disponibilidade": "aproximada ao fim da sessão seguinte",
+      "insumos_no_pacote": true
+    },
+    "politica": {
+      "moeda": "BRL",
+      "caixa_inicial": "SEM_POSICOES",
+      "capital_cent": 10000000,
+      "q_por_unidade": 100,
+      "referencia": "CDI",
+      "execucao": "dimensionamento retrospectivo",
+      "preco": "PU médio",
+      "limite": "posição após rebalancear e alerta entre datas",
+      "encerramento": "liquidar"
+    },
+    "pesquisa": {
+      "familia": null,
+      "pai": null,
+      "corte_reservado": null
+    },
+    "contagens": {
+      "sessoes": 1760,
+      "decisoes": 177,
+      "ordens_tentadas": null,
+      "negocios": 105,
+      "pendentes": null
+    },
+    "revisao": {
+      "integridade": "PASSOU",
+      "reexecucao": "NAO_EXECUTADO",
+      "livro_python_declarado": "PASSOU",
+      "origem_cliente": "NAO_EXECUTADO",
+      "estatistica": "NAO_EXECUTADO",
+      "aceite_humano": "NAO_EXECUTADO",
+      "envio_ordens": false,
+      "promocao": false
+    },
+    "id": "afe3e7aaf0fbf7e54ae4703664bb349310445cac85d019c03a67cd923f51a69c"
+  },
+  {
+    "contrato": "estudo/0.1",
+    "nativo": {
+      "motor": "Crivo",
+      "versao": "0.2.0",
+      "distribuicao": "83fe3fe039bcfd508cd0e17f23ce9d96ee9d340ac3b2ba97a757480296d72814",
+      "id": "5cd2b5aeba73d1409d20295fd6e0864fe41c8f6f2ba0c6469e727fda6e4b7f9f",
+      "recibo": {
+        "nome": "evidence/secundario/premio/parecer.json",
+        "sha256": "68ad7fc1aabe36ea4ca303aed800dd4784ba861466bd23f91de066073de3fc14"
+      },
+      "parecer": "RETER",
+      "formal": "verificado",
+      "escopo": "sinal_dsl_e_execucao",
+      "artefato_lean": "3933acf762a825c78389332b662bd2986e38f55faa5225de1c3fc506764af835",
+      "motivos": [
+        "Alguma fase perdeu para a referência ou empatou",
+        "Mediana das fases sem vantagem no teste",
+        "Pior fase com custo adicional sem vantagem",
+        "Sharpe deflacionado ausente ou abaixo de 0,95",
+        "Vantagem sobre a referência sem suporte no limite inferior do intervalo",
+        "Ao menos um cenário ficou na referência ou abaixo dela"
+      ]
+    },
+    "regra": {
+      "nome": "Premio",
+      "linguagem": "crivo",
+      "texto_sha256": "4a6978903b313e0fd8d1a29b9996029ebc40171af776deff0d749c74799c5f3a",
+      "ir_sha256": "9606ef3d208f1cbf55013854c090ae5ab7d7399ef704e084790970e9136ec0c3",
+      "parametros": {
+        "nome": "Premio",
+        "regras": [
+          {
+            "tipo": "piso",
+            "janela": 1,
+            "pb": 1200
+          }
+        ],
+        "qualquer": false,
+        "peso": 4000,
+        "limite": 5000,
+        "passo": 21,
+        "atraso": 2,
+        "custo": 4
+      },
+      "sinal": "dsl",
+      "fita_sha256": null,
+      "proposta": "EXEMPLO"
+    },
+    "dados": {
+      "perfil": "ltn",
+      "origem": "HISTORICO_DOCUMENTADO",
+      "brutos": [
+        {
+          "nome": "NegT201801.ZIP",
+          "sha256": "22df87394fe1e8628568b2622f24e86f0b1b4ba92feace09ec111a3dfd3f03e6"
+        },
+        {
+          "nome": "NegT201802.ZIP",
+          "sha256": "109b2067d23b08698b3ae617c6ab9f3948ab4609d7efc69f27baf49986c2e474"
+        },
+        {
+          "nome": "NegT201803.ZIP",
+          "sha256": "89c27865038b2f4d8ced4c42adc3aa1ed39d88241aa51ec73cc32461d6b2e1a3"
+        },
+        {
+          "nome": "NegT201804.ZIP",
+          "sha256": "31fe1323c83c40d999f6034102d470ad6a99e707942a647933e206a89ec85b13"
+        },
+        {
+          "nome": "NegT201805.ZIP",
+          "sha256": "13e3734d16ca104a3336012698ad05c6f380e5207e2810da05993fdaa51062f3"
+        },
+        {
+          "nome": "NegT201806.ZIP",
+          "sha256": "77661404bb4c099de50b5d1a8f9b354d777198150ac7f59d637184f782336b67"
+        },
+        {
+          "nome": "NegT201807.ZIP",
+          "sha256": "f7896f25fa96c5ad8407979b5ab801f293e3b9a92fdd0a1f0b36231d4ed68e98"
+        },
+        {
+          "nome": "NegT201808.ZIP",
+          "sha256": "ad6367cd81027e6e0eabdd1498ab2f9fdcb8086086338b8d07553d7af01fe2e6"
+        },
+        {
+          "nome": "NegT201809.ZIP",
+          "sha256": "b478dcea17ae5c46b41e699d058ce67f9ca08e34be339881d443b850b7ac1e6b"
+        },
+        {
+          "nome": "NegT201810.ZIP",
+          "sha256": "0f3dcf4e937f7bc31c08e8a3bd8a80f2e86be0a8a332ddcea16379837c79ab65"
+        },
+        {
+          "nome": "NegT201811.ZIP",
+          "sha256": "ec6ddfc101872a5fb0f5d64be78c26e93e0ce7a92ae4ec84aa2fa8e867f8b498"
+        },
+        {
+          "nome": "NegT201812.ZIP",
+          "sha256": "39be9581d7b8de8768b00cbec1eb3411be69288ad1cc147f582b2af16ae44a66"
+        },
+        {
+          "nome": "NegT201901.ZIP",
+          "sha256": "a664f20fee00869e28c102279f0cd426d70e6191203c6b32da8963ca65830bf7"
+        },
+        {
+          "nome": "NegT201902.ZIP",
+          "sha256": "e315d318704f55558b758944d4c3608e78467e94db07422a6be0677d294537a2"
+        },
+        {
+          "nome": "NegT201903.ZIP",
+          "sha256": "52d295abf7604690e1d67cd902cfb90c6605c0d08d51d5d8c8e129da38f7e668"
+        },
+        {
+          "nome": "NegT201904.ZIP",
+          "sha256": "8abdfd1cc278594ecc061ee9cabd0abed94f1a27e224027682489d5d744082e8"
+        },
+        {
+          "nome": "NegT201905.ZIP",
+          "sha256": "a524bdb0aba808b12da635c45f81215367e79a9ea31020d923b554017818315b"
+        },
+        {
+          "nome": "NegT201906.ZIP",
+          "sha256": "fc8bf9e90f743b814436c7167cf04bc94488c16d3a60f46024c7c6ca36550dcf"
+        },
+        {
+          "nome": "NegT201907.ZIP",
+          "sha256": "ad95a9f760eed5dd0e3e5ccd1aa8459b6e33904f3aaeb99c7b921fff8d9674ec"
+        },
+        {
+          "nome": "NegT201908.ZIP",
+          "sha256": "d6415e81834510fe7fd38402ec36615b48a03288f8c3a4880f66581dbc459347"
+        },
+        {
+          "nome": "NegT201909.ZIP",
+          "sha256": "6583c3e60fb8fabdbc13d5af23fd6f6c0fc07eddab8a1ffeb6f4b2e5763a730f"
+        },
+        {
+          "nome": "NegT201910.ZIP",
+          "sha256": "216deb9b4992c006012b8e34b8cc51ddbfb04a79995a95f34cd438af1f781db7"
+        },
+        {
+          "nome": "NegT201911.ZIP",
+          "sha256": "7e6d93d83bd5a69cd955811466a5f0b6f734c56173bc04e4d99a9f22db273ee2"
+        },
+        {
+          "nome": "NegT201912.ZIP",
+          "sha256": "5ddfd8f5a4e69f2cc886b3133bc7651d9cae5a813d0bc27587b39a36a3a90642"
+        },
+        {
+          "nome": "NegT202001.ZIP",
+          "sha256": "786904743b282bbbaa4ec2f99f6a83d223754d84e7406cf1514e640170103614"
+        },
+        {
+          "nome": "NegT202002.ZIP",
+          "sha256": "85b967d3cfe028dbf30dd7c6eaaee00289994126b9adf6a4e5b111634c5e9ae5"
+        },
+        {
+          "nome": "NegT202003.ZIP",
+          "sha256": "193a367f5d2b22854867eec04dabdb0abd69f81850cd5c25e1e2240bcb288572"
+        },
+        {
+          "nome": "NegT202004.ZIP",
+          "sha256": "4bf2f2f0b7f38927ecf119d80ce26b62a27e09e22b46ae1dae1f413a7777d9fb"
+        },
+        {
+          "nome": "NegT202005.ZIP",
+          "sha256": "7766a3b6acbcb15b1e3e734bd9bd5fd7feb60b8427594ee5f0ed4aabbc388913"
+        },
+        {
+          "nome": "NegT202006.ZIP",
+          "sha256": "85b54f271b34942846d067207e4111dff839e5368d18422a38160c58d969e001"
+        },
+        {
+          "nome": "NegT202007.ZIP",
+          "sha256": "9372c28d4b307c4ad4f50999df4021392e897450bd96bd3245012bfb0e1868a5"
+        },
+        {
+          "nome": "NegT202008.ZIP",
+          "sha256": "10407942b9172fb0ced3239e8d0d21d120fbfe3c1d7c1b93260f4cd4da9aee32"
+        },
+        {
+          "nome": "NegT202009.ZIP",
+          "sha256": "bae7c0a9519fbc700fdb81463ac448217d3843a2bb38a473307ee52d4b95fe47"
+        },
+        {
+          "nome": "NegT202010.ZIP",
+          "sha256": "4d517aebbe04cd66a88a4bd15e09a3558c0149f6d1c21aa04d4a84060f6c57cb"
+        },
+        {
+          "nome": "NegT202011.ZIP",
+          "sha256": "ec04a92162140b4af8d642d845f5bb00ee520922243ad13c5510c0d3b2e04ca7"
+        },
+        {
+          "nome": "NegT202012.ZIP",
+          "sha256": "29a6bb1fcfa0bba7b417e102d3e7c3993cc12dcbfb422c0ebb7373d9c498589d"
+        },
+        {
+          "nome": "NegT202101.ZIP",
+          "sha256": "70077cb7d29d3daf6fc3493a5f963c904502b8f891c5a3206c908c193b1f3dbe"
+        },
+        {
+          "nome": "NegT202102.ZIP",
+          "sha256": "d9bc487d86bc62af28e6ecb1e21a187e7b2057a060f171e859fd0f0e9be3c90e"
+        },
+        {
+          "nome": "NegT202103.ZIP",
+          "sha256": "cfefbc2f7b928a44d5e661d2983ad79e10fc7aef0eeb78cc68539ef63cc55358"
+        },
+        {
+          "nome": "NegT202104.ZIP",
+          "sha256": "66a9f75a1fceeeac21e6b7b8a76214005f119b2087fcb1a1c72ac56f5c928f9f"
+        },
+        {
+          "nome": "NegT202105.ZIP",
+          "sha256": "b3156ab83ad606ddb83958533cd3c0734ab641e42506821d55d6b7db6d693cda"
+        },
+        {
+          "nome": "NegT202106.ZIP",
+          "sha256": "13a37ab12d2bd033c4ce13a012b63999a8bf05a9ac4813855acb6689966601fb"
+        },
+        {
+          "nome": "NegT202107.ZIP",
+          "sha256": "6cf4a60b2d4a53835c6b235a89f0e51c4c3eb5066508caeda4c8c11805338891"
+        },
+        {
+          "nome": "NegT202108.ZIP",
+          "sha256": "db91558292551e2945a4d101c199ea0e4fe54d0e27018fa0164eb36778b5bff3"
+        },
+        {
+          "nome": "NegT202109.ZIP",
+          "sha256": "38ee506b1c488886e876267122e6827b914883f5b6d64834c22f81b0e49bc2f2"
+        },
+        {
+          "nome": "NegT202110.ZIP",
+          "sha256": "6621340637e571d0f486b88ad5011a58d1593caafd94da008eccbfbd9e17047f"
+        },
+        {
+          "nome": "NegT202111.ZIP",
+          "sha256": "f8530713601d0cc7cb3182fcf882357763e1abad277efb4d0a58504ff64777c5"
+        },
+        {
+          "nome": "NegT202112.ZIP",
+          "sha256": "83a479668f82bafd850dce05cddb6d63ee739e270729c10bb13f8858224e0742"
+        },
+        {
+          "nome": "NegT202201.ZIP",
+          "sha256": "0015431940edfb000991f55cdafc002a4839c61224ac9ee2f2f4114d0101a103"
+        },
+        {
+          "nome": "NegT202202.ZIP",
+          "sha256": "b1975530cb2fbfc3d760b96600bae14eeeea2c6a802810b9d22fb6b793d6ba36"
+        },
+        {
+          "nome": "NegT202203.ZIP",
+          "sha256": "6f1d0b8dd73a84ce53284d6dd0ebcea9d43012a20901ca5d78b335e252341ea2"
+        },
+        {
+          "nome": "NegT202204.ZIP",
+          "sha256": "b5ca095c3c3362cdd02ab1c8a6bb916cfbfe0ef4cdc81089ea818ebea5ffbd9a"
+        },
+        {
+          "nome": "NegT202205.ZIP",
+          "sha256": "916acb33c1c7d1467796c519a430cc4d380906c1a02d25ac801589314648f387"
+        },
+        {
+          "nome": "NegT202206.ZIP",
+          "sha256": "1210a1c1aafeeec0efda529fb1d614ecdab7d0d2620bd4ca3e6696519767db2f"
+        },
+        {
+          "nome": "NegT202207.ZIP",
+          "sha256": "4fe1d525996825d886a66f962f6030e9c853f207f843fe62897d29a901bf1ead"
+        },
+        {
+          "nome": "NegT202208.ZIP",
+          "sha256": "de3f1513dd1fce8ae092903ec09ee6e30709378a715a020bfe3c0a543752ebad"
+        },
+        {
+          "nome": "NegT202209.ZIP",
+          "sha256": "4da960f574bc928d02b0bcb35422fc80db9716b36c9532ed27dfec5667e8c37c"
+        },
+        {
+          "nome": "NegT202210.ZIP",
+          "sha256": "8e9609982fcbb37ec83c8b300445d964a6422509ed92c0544d75c7a7433ade28"
+        },
+        {
+          "nome": "NegT202211.ZIP",
+          "sha256": "6ddab2b8328bdbba4a4e6a931ff8bc8e6d5e3539983a467fd97c04f03e6d1745"
+        },
+        {
+          "nome": "NegT202212.ZIP",
+          "sha256": "6880264eef5fcb2796f47d5cadcdc50a1aef7aaf2d9269986ace4a3392ff792c"
+        },
+        {
+          "nome": "NegT202301.ZIP",
+          "sha256": "0dfe4dfeb941c7a9593eb0829e62cd8b558447405ba0007c338335a7134024d2"
+        },
+        {
+          "nome": "NegT202302.ZIP",
+          "sha256": "86ff08ca7ca7db14a4a0fe275c32cba50e73c63f41ff52959f0a2dfc68fc0ae0"
+        },
+        {
+          "nome": "NegT202303.ZIP",
+          "sha256": "297092e54ae188199f0fc9f8fc4c0803b160ceaa7bb5bdd1d4da088b225d636e"
+        },
+        {
+          "nome": "NegT202304.ZIP",
+          "sha256": "4861feb70c83955b7309d4ed4bc664fb2086675b630d6e5e9c2079fd6a99dba4"
+        },
+        {
+          "nome": "NegT202305.ZIP",
+          "sha256": "07465284d9f967381352dc0104c11b93831416d13532f4e88c9ed73ecc5a0f8f"
+        },
+        {
+          "nome": "NegT202306.ZIP",
+          "sha256": "265b01ff93f757bfd40db14ff53689d1e266c330b1b56b71064a450e77dcc329"
+        },
+        {
+          "nome": "NegT202307.ZIP",
+          "sha256": "ee7a10faacb82de2a8dbd4c1ef605d886b2cafde203159b085e39f6064b42b5e"
+        },
+        {
+          "nome": "NegT202308.ZIP",
+          "sha256": "0ad32d170583a494cf0407875918b00e07f76b821f598db6608f9ff2a71db16a"
+        },
+        {
+          "nome": "NegT202309.ZIP",
+          "sha256": "6dffc1cce313d3956a3c0a112251b550e1d98ce563bd734c9c307c838211e8b9"
+        },
+        {
+          "nome": "NegT202310.ZIP",
+          "sha256": "38e97f8e42f486689d8392bc8fdd6983c8f36c4199d1fd175c278d3fb4a8d043"
+        },
+        {
+          "nome": "NegT202311.ZIP",
+          "sha256": "3378970dbd74abf64200a002a765783033e84d04100b55e6ec49489ede35154d"
+        },
+        {
+          "nome": "NegT202312.ZIP",
+          "sha256": "c5c266f0aff890c970396e59952603dab26b8154da219709d9b9a26807992f83"
+        },
+        {
+          "nome": "NegT202401.ZIP",
+          "sha256": "8db7c0780180d6a873ec8a1ef669f14f6a8089e16a3a8dd354cee01b535c741a"
+        },
+        {
+          "nome": "NegT202402.ZIP",
+          "sha256": "7a211fab6dd5ef2a41c248d033b34716ca5e2f989166307777a442ba895f58bd"
+        },
+        {
+          "nome": "NegT202403.ZIP",
+          "sha256": "0c707ec6e4ef20a39a50f6bd0102e048c041ea70ed1dc6c36298a5dcb7a47368"
+        },
+        {
+          "nome": "NegT202404.ZIP",
+          "sha256": "be8262e926c70efd95a87ea2efba49c8b036cf89c4bae3d8f8338f9c71688920"
+        },
+        {
+          "nome": "NegT202405.ZIP",
+          "sha256": "21366804dac3a004dfacce406233eff1793e8e595303505581f2c9d1f7c7e72d"
+        },
+        {
+          "nome": "NegT202406.ZIP",
+          "sha256": "1ad2a29de1e2285fe38ea295316c8b02fa0abb8522e58c42fdef3ce021276cc2"
+        },
+        {
+          "nome": "NegT202407.ZIP",
+          "sha256": "7025fd715133849e14ec7f105b84e1b44ff25383636e47a20adf496c9f76d30d"
+        },
+        {
+          "nome": "NegT202408.ZIP",
+          "sha256": "27245a25d9593fcb842832872eeaab6e48d3f2db6eeeda785303257db8cdf89e"
+        },
+        {
+          "nome": "NegT202409.ZIP",
+          "sha256": "bd9a0ae81f7888e31deb82e281a0b74cbf5cc6374bf3ec83c52c39323c4b09c4"
+        },
+        {
+          "nome": "NegT202410.ZIP",
+          "sha256": "a0e7e1d9513f740e2dbf8cd537e23f9c70ed093a44e0f34d21b047d1ae7a6408"
+        },
+        {
+          "nome": "NegT202411.ZIP",
+          "sha256": "ea1c987dba7f767c282d8e2c61fa093271b0a870b64627e876d10a19a4c9bacc"
+        },
+        {
+          "nome": "NegT202412.ZIP",
+          "sha256": "bd3fc7e3805f983c1bacc67fe6b1e7c261af9c7f36176039d4c4659b4a31bec6"
+        },
+        {
+          "nome": "NegT202501.ZIP",
+          "sha256": "e1443b7013b8d7f565c3e596ace3d20e3cbe96b8ef49315e9493c6b8c69e7b60"
+        },
+        {
+          "nome": "NegT202502.ZIP",
+          "sha256": "1aab3f330fed0afe42fd3a390f0cfdde303f8cedd20859e61d4b9b7f5efe2b62"
+        },
+        {
+          "nome": "NegT202503.ZIP",
+          "sha256": "dfee9a76812eaf2cc8d9a594dbd865f48cd91bf43773265c22ce174645ffd072"
+        },
+        {
+          "nome": "NegT202504.ZIP",
+          "sha256": "0b29893a3ca4e3580a1d4269362913e4cf1b6748a2def303cfa7f68fae931dc6"
+        },
+        {
+          "nome": "NegT202505.ZIP",
+          "sha256": "a5ecbbf6dcf07df8b7b7c39b0286a65c8666aaa896d3f98d68e8eda93a5181bb"
+        },
+        {
+          "nome": "NegT202506.ZIP",
+          "sha256": "745189640093103668dc8d1790f3cba9e9418e71f68a4938ba582b11af15dc3a"
+        },
+        {
+          "nome": "NegT202507.ZIP",
+          "sha256": "ee17cff89b0fb52302602ef7bd07e456daade7f70e7adc4607702a492ac353b6"
+        },
+        {
+          "nome": "NegT202508.ZIP",
+          "sha256": "7cf1598c6f0460427427d969bb7ee68d6df5d17903110c016303ec56c0bb8010"
+        },
+        {
+          "nome": "NegT202509.ZIP",
+          "sha256": "755272a9fc5883c3938187587a98153069204d987ca439e112cb48fa40631076"
+        },
+        {
+          "nome": "NegT202510.ZIP",
+          "sha256": "5243bb38e99112a1475bc64dcf18d2b169d432c2dc4f2bcb14af19cae2728784"
+        },
+        {
+          "nome": "NegT202511.ZIP",
+          "sha256": "fa985dc1b4a0ecb565b5928430fa380fafdfceb4cb9e477ede5cbe45cb9f6e66"
+        },
+        {
+          "nome": "NegT202512.ZIP",
+          "sha256": "52f119a61a06042c477a6efb00426ff101105518f79768ccae66cc76531afa2c"
+        },
+        {
+          "nome": "bcb12.json",
+          "sha256": "a813dee328fb52b29be7658c88c3f97663949ac0cabdf564168100cfb4e40130"
+        },
+        {
+          "nome": "bcb432.json",
+          "sha256": "e86d10166e2d77645813cb0df9d7254c9d90267f4a9bdebc2ca355077839013a"
+        }
+      ],
+      "normalizados": [
+        {
+          "nome": "juros.csv",
+          "sha256": "c92fb6dffd986cca9af1c75ee5df43f12d9eb499a56bdedb9119811cbf8cd015"
+        },
+        {
+          "nome": "manifesto.json",
+          "sha256": "61e672b00cf5c1608ec3d58c7d37f36a5c409dea361c7f7e2b3e022113ec678a"
+        },
+        {
+          "nome": "titulos.csv.gz",
+          "sha256": "2226e5cb457680a7e04a531c03c6622c10015e00e7d1ade85f894f91805ca474"
+        }
+      ],
+      "calendario_sha256": "1dd65a2fa500c87bfd1a1ecb1538afef51c857eb7acc32f99af519ac7dea335e",
+      "escopo_calendario": "sessões simuladas sem aquecimento, JSON canônico",
+      "primeiro": "2019-01-02",
+      "ultimo": "2025-12-31",
+      "disponibilidade": "aproximada ao fim da sessão seguinte",
+      "insumos_no_pacote": true
+    },
+    "politica": {
+      "moeda": "BRL",
+      "caixa_inicial": "SEM_POSICOES",
+      "capital_cent": 10000000,
+      "q_por_unidade": 100,
+      "referencia": "CDI",
+      "execucao": "dimensionamento retrospectivo",
+      "preco": "PU médio",
+      "limite": "posição após rebalancear e alerta entre datas",
+      "encerramento": "liquidar"
+    },
+    "pesquisa": {
+      "familia": null,
+      "pai": null,
+      "corte_reservado": null
+    },
+    "contagens": {
+      "sessoes": 1760,
+      "decisoes": 85,
+      "ordens_tentadas": null,
+      "negocios": 35,
+      "pendentes": null
+    },
+    "revisao": {
+      "integridade": "PASSOU",
+      "reexecucao": "NAO_EXECUTADO",
+      "livro_python_declarado": "PASSOU",
+      "origem_cliente": "NAO_EXECUTADO",
+      "estatistica": "NAO_EXECUTADO",
+      "aceite_humano": "NAO_EXECUTADO",
+      "envio_ordens": false,
+      "promocao": false
+    },
+    "id": "1faddeea555fd8ffb6d418b3c6bcc792ae057ae69cfde91274b8caa0e7b6aa8a"
+  },
+  {
+    "contrato": "estudo/0.1",
+    "nativo": {
+      "motor": "QuantB3",
+      "versao": "0.2.0",
+      "distribuicao": "a20007ee6550f0b9222b7d5b581bc6232272c6cc294985d7f3a72560ea981f9c",
+      "id": null,
+      "recibo": {
+        "nome": "evidence/piloto-real.json",
+        "sha256": "c58b1d1b94bbea3f37071ab172d7029b0e9fd3417572de8f5a47ab1096d13966"
+      },
+      "parecer": null,
+      "formal": "checked",
+      "escopo": "versões e alvos matched, liquidação matched. Posições, marcações e créditos de eventos dependem do Python.",
+      "artefato_lean": "b4ca070aa20c8734679e32690c2a1269121a99da465d7ae25eab70f087e253e3",
+      "motivos": [
+        "2 ordem(ns) do último fechamento sem pregão seguinte na amostra.",
+        "009512 DFP 2023-12-31 v1 doc 134555 recebido 2024-03-08: versão omitida por falta de lucro do período, patrimônio líquido.",
+        "Teste de integração com preços brutos. Sem arquivo de proventos ou ajuste de retorno total.",
+        "Dados locais. Valide universo, calendários, proventos e desdobramentos."
+      ]
+    },
+    "regra": {
+      "nome": "PilotoBR",
+      "linguagem": "qb",
+      "texto_sha256": "ee84c50ee0916e43d05af342b385b39b35a5e7e921da8ea7f8f626561fd6ea4c",
+      "ir_sha256": "f56b1e73865052d8f9ee34cd9c761089b3c21bb68a90b15597bd558be4f07af4",
+      "parametros": {
+        "name": "PilotoBR",
+        "universe": "B3",
+        "rebalance": "daily",
+        "where": {
+          "op": "and",
+          "left": {
+            "op": "gt",
+            "left": {
+              "op": "profit"
+            },
+            "right": {
+              "op": "const",
+              "unit": "brl",
+              "value": "0"
+            }
+          },
+          "right": {
+            "op": "gt",
+            "left": {
+              "op": "roe"
+            },
+            "right": {
+              "op": "const",
+              "unit": "ratio",
+              "value": "0"
+            }
+          }
+        },
+        "rank": {
+          "op": "volatility",
+          "n": 3
+        },
+        "direction": "asc",
+        "top": 2,
+        "weight": "equal",
+        "cap_bps": 4500,
+        "execution": "next_open",
+        "fee_bps": 2,
+        "slippage_bps": 5,
+        "lot": 100,
+        "cash_cents": 10000000
+      },
+      "sinal": "dsl",
+      "fita_sha256": null,
+      "proposta": "EXEMPLO"
+    },
+    "dados": {
+      "perfil": "acoes",
+      "origem": "HISTORICO_DOCUMENTADO",
+      "brutos": [
+        {
+          "nome": "COTAHIST_M052024.ZIP",
+          "sha256": "f4d29ea46f0b30629539e6b99a35273eb4eddbe7549129e2e3f6e63346e18594"
+        },
+        {
+          "nome": "dfp_cia_aberta_2023.zip",
+          "sha256": "1764c73cf973f5a5dd9c0849005cc3477c8ebc992936c0f6b7360c245553a58f"
+        },
+        {
+          "nome": "itr_cia_aberta_2024.zip",
+          "sha256": "e575b8a840ded109ae8e7505d659904103de046b711b14f1ce5ae7abce229336"
+        },
+        {
+          "nome": "piloto.csv",
+          "sha256": "aacf91ed7eea5dd16067e85c7823b6747d16b64995af2aebd0d64f9e64222e28"
+        }
+      ],
+      "normalizados": [
+        {
+          "nome": "actions_sha256",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "nome": "bars_sha256",
+          "sha256": "f228eaf376ca2afdc918f422e26b7300a0d95d8d5da013917bc9e44046404c06"
+        },
+        {
+          "nome": "calendar_sha256",
+          "sha256": "b840acda40f81b8488d5d2bbf078fe63cc66d9740f0cb5248ab260da6121014d"
+        },
+        {
+          "nome": "filings_sha256",
+          "sha256": "7a3894f897ecaf7f1dfd3f1097128972c0480c6a3cfcc130365e05ecca00235f"
+        }
+      ],
+      "calendario_sha256": "b840acda40f81b8488d5d2bbf078fe63cc66d9740f0cb5248ab260da6121014d",
+      "escopo_calendario": "nativo QuantB3, SHA por linhas agrupadas",
+      "primeiro": "2024-05-02",
+      "ultimo": "2024-05-31",
+      "disponibilidade": "corte 20h UTC-03, disponibilidade conforme fonte",
+      "insumos_no_pacote": false
+    },
+    "politica": {
+      "moeda": "BRL",
+      "caixa_inicial": "SEM_POSICOES",
+      "capital_cent": 10000000,
+      "q_por_unidade": 1,
+      "referencia": null,
+      "execucao": "plano no fechamento, tentativa na abertura seguinte",
+      "preco": "abertura com deslizamento",
+      "limite": "peso-alvo por código",
+      "encerramento": "marcar e manter pendências"
+    },
+    "pesquisa": {
+      "familia": null,
+      "pai": null,
+      "corte_reservado": null
+    },
+    "contagens": {
+      "sessoes": 21,
+      "decisoes": 21,
+      "ordens_tentadas": 26,
+      "negocios": 26,
+      "pendentes": 2
+    },
+    "revisao": {
+      "integridade": "PASSOU",
+      "reexecucao": "NAO_EXECUTADO",
+      "livro_python_declarado": "PASSOU",
+      "origem_cliente": "NAO_EXECUTADO",
+      "estatistica": "NAO_EXECUTADO",
+      "aceite_humano": "NAO_EXECUTADO",
+      "envio_ordens": false,
+      "promocao": false
+    },
+    "id": "3ad5bfcdd8a265ef92c27dab8c36aa96e6f98ce49cf3318fcd487453cced09da"
+  },
+  {
+    "contrato": "estudo/0.1",
+    "nativo": {
+      "motor": "QuantB3",
+      "versao": "0.2.0",
+      "distribuicao": "a20007ee6550f0b9222b7d5b581bc6232272c6cc294985d7f3a72560ea981f9c",
+      "id": null,
+      "recibo": {
+        "nome": "evidence/momentum.json",
+        "sha256": "6bce6a9a98a3ed59d2681a7a89d0588e31ac26f4a609e60099ce6e2e3b022b3d"
+      },
+      "parecer": null,
+      "formal": "checked",
+      "escopo": "versões e alvos matched, liquidação matched. Posições, marcações e créditos de eventos dependem do Python.",
+      "artefato_lean": "3afa5abffe6a4334bc89adce213e7e6f578962b643241adaab6bb752c26860a9",
+      "motivos": [
+        "A referência equiponderada teve posições com preços antigos."
+      ]
+    },
+    "regra": {
+      "nome": "MomentumBR",
+      "linguagem": "qb",
+      "texto_sha256": "39401f2eb00503dc84931e7d1a6212c2cfba9caa0d4970a1120b1bd4e6a71665",
+      "ir_sha256": "6f49562be77a78e5232def07f204581eca3f0ee2b898b8a1416989aa5c65917e",
+      "parametros": {
+        "name": "MomentumBR",
+        "universe": "B3",
+        "rebalance": "monthly",
+        "where": {
+          "op": "and",
+          "left": {
+            "op": "ge",
+            "left": {
+              "op": "liquidity",
+              "n": 5
+            },
+            "right": {
+              "op": "const",
+              "unit": "brl",
+              "value": "1000000"
+            }
+          },
+          "right": {
+            "op": "gt",
+            "left": {
+              "op": "momentum",
+              "n": 20
+            },
+            "right": {
+              "op": "const",
+              "unit": "ratio",
+              "value": "0"
+            }
+          }
+        },
+        "rank": {
+          "op": "momentum",
+          "n": 20
+        },
+        "direction": "desc",
+        "top": 3,
+        "weight": "equal",
+        "cap_bps": 3500,
+        "execution": "next_open",
+        "fee_bps": 2,
+        "slippage_bps": 5,
+        "lot": 100,
+        "cash_cents": 10000000
+      },
+      "sinal": "dsl",
+      "fita_sha256": null,
+      "proposta": "EXEMPLO"
+    },
+    "dados": {
+      "perfil": "acoes",
+      "origem": "SINTETICO",
+      "brutos": [
+        {
+          "nome": "prices.csv",
+          "sha256": "baa8c8d8c5d9557a35aeda472500df084c844e33c9152ecfd18fef29061c0c2e"
+        },
+        {
+          "nome": "fundamentals.csv",
+          "sha256": "c418982b70c2a4eacbf7b6982871c91f315ec58ee3f7c4129c5ea520e9c07b99"
+        }
+      ],
+      "normalizados": [
+        {
+          "nome": "actions_sha256",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "nome": "bars_sha256",
+          "sha256": "ba8c37491a2a83e8b0abc52dd58066b0857d6999467025db628fc65cb4590807"
+        },
+        {
+          "nome": "calendar_sha256",
+          "sha256": "a5dc14cdd96656ca08eddafeb125f54bb6ff9cca1d988b775fbe4a7aaa426cce"
+        },
+        {
+          "nome": "filings_sha256",
+          "sha256": "d9e51222cbdc6f20bf0424890f98344aabd923dd11ffd8176959ecdda68eed6c"
+        }
+      ],
+      "calendario_sha256": "a5dc14cdd96656ca08eddafeb125f54bb6ff9cca1d988b775fbe4a7aaa426cce",
+      "escopo_calendario": "nativo QuantB3, SHA por linhas agrupadas",
+      "primeiro": "2024-01-02",
+      "ultimo": "2025-03-24",
+      "disponibilidade": "corte 20h UTC-03, disponibilidade conforme fonte",
+      "insumos_no_pacote": true
+    },
+    "politica": {
+      "moeda": "BRL",
+      "caixa_inicial": "SEM_POSICOES",
+      "capital_cent": 10000000,
+      "q_por_unidade": 1,
+      "referencia": "equiponderada",
+      "execucao": "plano no fechamento, tentativa na abertura seguinte",
+      "preco": "abertura com deslizamento",
+      "limite": "peso-alvo por código",
+      "encerramento": "marcar e manter pendências"
+    },
+    "pesquisa": {
+      "familia": null,
+      "pai": null,
+      "corte_reservado": null
+    },
+    "contagens": {
+      "sessoes": 320,
+      "decisoes": 15,
+      "ordens_tentadas": 41,
+      "negocios": 41,
+      "pendentes": 0
+    },
+    "revisao": {
+      "integridade": "PASSOU",
+      "reexecucao": "NAO_EXECUTADO",
+      "livro_python_declarado": "PASSOU",
+      "origem_cliente": "NAO_EXECUTADO",
+      "estatistica": "NAO_EXECUTADO",
+      "aceite_humano": "NAO_EXECUTADO",
+      "envio_ordens": false,
+      "promocao": false
+    },
+    "id": "c0c9af40768ec93c32b67209a060095e9f2c9dba952df0cd3bd8221b4d61de7d"
+  },
+  {
+    "contrato": "estudo/0.1",
+    "nativo": {
+      "motor": "QuantB3",
+      "versao": "0.2.0",
+      "distribuicao": "a20007ee6550f0b9222b7d5b581bc6232272c6cc294985d7f3a72560ea981f9c",
+      "id": null,
+      "recibo": {
+        "nome": "evidence/qualidade.json",
+        "sha256": "da0c9154a3195c00194742d7ff37f1c8b5a1c358bf8dfcedf03b607ddf0508ea"
+      },
+      "parecer": null,
+      "formal": "checked",
+      "escopo": "versões e alvos matched, liquidação matched. Posições, marcações e créditos de eventos dependem do Python.",
+      "artefato_lean": "b3424a9b6d5b116d733714164f682494cfe1e7a6586045a809515c2cf51344a5",
+      "motivos": [
+        "A referência equiponderada teve posições com preços antigos.",
+        "4 ordem(ns) do último fechamento sem pregão seguinte na amostra."
+      ]
+    },
+    "regra": {
+      "nome": "QualidadeBR",
+      "linguagem": "qb",
+      "texto_sha256": "8bc4370c06a79b2d35416509275e81ef5e7f7dd15893889f977b03727e1f04a2",
+      "ir_sha256": "0376f195a698ff78209158b885b8dc0632910de9c4e775159da1f1aed734a369",
+      "parametros": {
+        "name": "QualidadeBR",
+        "universe": "B3",
+        "rebalance": "weekly",
+        "where": {
+          "op": "and",
+          "left": {
+            "op": "and",
+            "left": {
+              "op": "gt",
+              "left": {
+                "op": "profit"
+              },
+              "right": {
+                "op": "const",
+                "unit": "brl",
+                "value": "0"
+              }
+            },
+            "right": {
+              "op": "ge",
+              "left": {
+                "op": "roe"
+              },
+              "right": {
+                "op": "const",
+                "unit": "ratio",
+                "value": "0.08"
+              }
+            }
+          },
+          "right": {
+            "op": "ge",
+            "left": {
+              "op": "close"
+            },
+            "right": {
+              "op": "sma",
+              "n": 10
+            }
+          }
+        },
+        "rank": {
+          "op": "lag",
+          "n": 1,
+          "arg": {
+            "op": "roe"
+          }
+        },
+        "direction": "desc",
+        "top": 4,
+        "weight": "equal",
+        "cap_bps": 3000,
+        "execution": "next_open",
+        "fee_bps": 3,
+        "slippage_bps": 8,
+        "lot": 100,
+        "cash_cents": 10000000
+      },
+      "sinal": "dsl",
+      "fita_sha256": null,
+      "proposta": "EXEMPLO"
+    },
+    "dados": {
+      "perfil": "acoes",
+      "origem": "SINTETICO",
+      "brutos": [
+        {
+          "nome": "prices.csv",
+          "sha256": "baa8c8d8c5d9557a35aeda472500df084c844e33c9152ecfd18fef29061c0c2e"
+        },
+        {
+          "nome": "fundamentals.csv",
+          "sha256": "c418982b70c2a4eacbf7b6982871c91f315ec58ee3f7c4129c5ea520e9c07b99"
+        }
+      ],
+      "normalizados": [
+        {
+          "nome": "actions_sha256",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "nome": "bars_sha256",
+          "sha256": "ba8c37491a2a83e8b0abc52dd58066b0857d6999467025db628fc65cb4590807"
+        },
+        {
+          "nome": "calendar_sha256",
+          "sha256": "a5dc14cdd96656ca08eddafeb125f54bb6ff9cca1d988b775fbe4a7aaa426cce"
+        },
+        {
+          "nome": "filings_sha256",
+          "sha256": "d9e51222cbdc6f20bf0424890f98344aabd923dd11ffd8176959ecdda68eed6c"
+        }
+      ],
+      "calendario_sha256": "a5dc14cdd96656ca08eddafeb125f54bb6ff9cca1d988b775fbe4a7aaa426cce",
+      "escopo_calendario": "nativo QuantB3, SHA por linhas agrupadas",
+      "primeiro": "2024-01-02",
+      "ultimo": "2025-03-24",
+      "disponibilidade": "corte 20h UTC-03, disponibilidade conforme fonte",
+      "insumos_no_pacote": true
+    },
+    "politica": {
+      "moeda": "BRL",
+      "caixa_inicial": "SEM_POSICOES",
+      "capital_cent": 10000000,
+      "q_por_unidade": 1,
+      "referencia": "equiponderada",
+      "execucao": "plano no fechamento, tentativa na abertura seguinte",
+      "preco": "abertura com deslizamento",
+      "limite": "peso-alvo por código",
+      "encerramento": "marcar e manter pendências"
+    },
+    "pesquisa": {
+      "familia": null,
+      "pai": null,
+      "corte_reservado": null
+    },
+    "contagens": {
+      "sessoes": 320,
+      "decisoes": 65,
+      "ordens_tentadas": 133,
+      "negocios": 132,
+      "pendentes": 4
+    },
+    "revisao": {
+      "integridade": "PASSOU",
+      "reexecucao": "NAO_EXECUTADO",
+      "livro_python_declarado": "PASSOU",
+      "origem_cliente": "NAO_EXECUTADO",
+      "estatistica": "NAO_EXECUTADO",
+      "aceite_humano": "NAO_EXECUTADO",
+      "envio_ordens": false,
+      "promocao": false
+    },
+    "id": "9df3e8da3f1043d88938ba661ee57c601a73abc1061ccbb0ef6021ccc627a7c8"
+  },
+  {
+    "contrato": "estudo/0.1",
+    "nativo": {
+      "motor": "QuantB3",
+      "versao": "0.2.0",
+      "distribuicao": "a20007ee6550f0b9222b7d5b581bc6232272c6cc294985d7f3a72560ea981f9c",
+      "id": null,
+      "recibo": {
+        "nome": "evidence/reversao.json",
+        "sha256": "492fa62ee0fef6745d56db15a178d857292e424ef6328d20c691f7d1c616d3d0"
+      },
+      "parecer": null,
+      "formal": "checked",
+      "escopo": "versões e alvos matched, liquidação matched. Posições, marcações e créditos de eventos dependem do Python.",
+      "artefato_lean": "5eae1a3ee2f192596240b426b496973abff5cb8fca569cbdea8fcd8c41b8ee42",
+      "motivos": [
+        "A referência equiponderada teve posições com preços antigos.",
+        "2 ordem(ns) do último fechamento sem pregão seguinte na amostra."
+      ]
+    },
+    "regra": {
+      "nome": "ReversaoBR",
+      "linguagem": "qb",
+      "texto_sha256": "6bc33a669f6a83bb6f24bfb97cb995cadd8489078b80ccbd1e67c8f0793c4ecc",
+      "ir_sha256": "de2da17284fa01c09135ff0b7fef5d4ef0eea66a24e3212f1fb8b0f020efcd1d",
+      "parametros": {
+        "name": "ReversaoBR",
+        "universe": "B3",
+        "rebalance": "weekly",
+        "where": {
+          "op": "and",
+          "left": {
+            "op": "not",
+            "arg": {
+              "op": "ge",
+              "left": {
+                "op": "momentum",
+                "n": 10
+              },
+              "right": {
+                "op": "const",
+                "unit": "ratio",
+                "value": "0"
+              }
+            }
+          },
+          "right": {
+            "op": "gt",
+            "left": {
+              "op": "close"
+            },
+            "right": {
+              "op": "const",
+              "unit": "brl",
+              "value": "5"
+            }
+          }
+        },
+        "rank": {
+          "op": "momentum",
+          "n": 10
+        },
+        "direction": "asc",
+        "top": 2,
+        "weight": "equal",
+        "cap_bps": 4500,
+        "execution": "next_open",
+        "fee_bps": 2,
+        "slippage_bps": 6,
+        "lot": 100,
+        "cash_cents": 10000000
+      },
+      "sinal": "dsl",
+      "fita_sha256": null,
+      "proposta": "EXEMPLO"
+    },
+    "dados": {
+      "perfil": "acoes",
+      "origem": "SINTETICO",
+      "brutos": [
+        {
+          "nome": "prices.csv",
+          "sha256": "baa8c8d8c5d9557a35aeda472500df084c844e33c9152ecfd18fef29061c0c2e"
+        },
+        {
+          "nome": "fundamentals.csv",
+          "sha256": "c418982b70c2a4eacbf7b6982871c91f315ec58ee3f7c4129c5ea520e9c07b99"
+        }
+      ],
+      "normalizados": [
+        {
+          "nome": "actions_sha256",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "nome": "bars_sha256",
+          "sha256": "ba8c37491a2a83e8b0abc52dd58066b0857d6999467025db628fc65cb4590807"
+        },
+        {
+          "nome": "calendar_sha256",
+          "sha256": "a5dc14cdd96656ca08eddafeb125f54bb6ff9cca1d988b775fbe4a7aaa426cce"
+        },
+        {
+          "nome": "filings_sha256",
+          "sha256": "d9e51222cbdc6f20bf0424890f98344aabd923dd11ffd8176959ecdda68eed6c"
+        }
+      ],
+      "calendario_sha256": "a5dc14cdd96656ca08eddafeb125f54bb6ff9cca1d988b775fbe4a7aaa426cce",
+      "escopo_calendario": "nativo QuantB3, SHA por linhas agrupadas",
+      "primeiro": "2024-01-02",
+      "ultimo": "2025-03-24",
+      "disponibilidade": "corte 20h UTC-03, disponibilidade conforme fonte",
+      "insumos_no_pacote": true
+    },
+    "politica": {
+      "moeda": "BRL",
+      "caixa_inicial": "SEM_POSICOES",
+      "capital_cent": 10000000,
+      "q_por_unidade": 1,
+      "referencia": "equiponderada",
+      "execucao": "plano no fechamento, tentativa na abertura seguinte",
+      "preco": "abertura com deslizamento",
+      "limite": "peso-alvo por código",
+      "encerramento": "marcar e manter pendências"
+    },
+    "pesquisa": {
+      "familia": null,
+      "pai": null,
+      "corte_reservado": null
+    },
+    "contagens": {
+      "sessoes": 320,
+      "decisoes": 65,
+      "ordens_tentadas": 137,
+      "negocios": 137,
+      "pendentes": 2
+    },
+    "revisao": {
+      "integridade": "PASSOU",
+      "reexecucao": "NAO_EXECUTADO",
+      "livro_python_declarado": "PASSOU",
+      "origem_cliente": "NAO_EXECUTADO",
+      "estatistica": "NAO_EXECUTADO",
+      "aceite_humano": "NAO_EXECUTADO",
+      "envio_ordens": false,
+      "promocao": false
+    },
+    "id": "cb1ee7cb84426eea183bbb38665fd49f548a92fb41be4ca95d4d9793086f3c14"
+  },
+  {
+    "contrato": "estudo/0.1",
+    "nativo": {
+      "motor": "QuantB3",
+      "versao": "0.2.0",
+      "distribuicao": "a20007ee6550f0b9222b7d5b581bc6232272c6cc294985d7f3a72560ea981f9c",
+      "id": null,
+      "recibo": {
+        "nome": "evidence/volatilidade.json",
+        "sha256": "dd1a3d2d5058c636a5ea1c4e0225c9d65db7437926f5e5d96ae28ebacdfcb198"
+      },
+      "parecer": null,
+      "formal": "checked",
+      "escopo": "versões e alvos matched, liquidação matched. Posições, marcações e créditos de eventos dependem do Python.",
+      "artefato_lean": "be37952ab5dee42199d5fdee3db59ad79a8bb4e62cade9542382599c706e37a8",
+      "motivos": [
+        "A referência equiponderada teve posições com preços antigos.",
+        "3 ordem(ns) do último fechamento sem pregão seguinte na amostra."
+      ]
+    },
+    "regra": {
+      "nome": "VolatilidadeBR",
+      "linguagem": "qb",
+      "texto_sha256": "14c9c596d65db06c35a196efb714da3129fcc6a5064341036c05e8f0f483b877",
+      "ir_sha256": "859e741ebee723a82dd7cb9a3c4e4bc7fb5ea42b9af99c092ce65f77691b1d05",
+      "parametros": {
+        "name": "VolatilidadeBR",
+        "universe": "B3",
+        "rebalance": "weekly",
+        "where": {
+          "op": "and",
+          "left": {
+            "op": "gt",
+            "left": {
+              "op": "profit"
+            },
+            "right": {
+              "op": "const",
+              "unit": "brl",
+              "value": "0"
+            }
+          },
+          "right": {
+            "op": "lt",
+            "left": {
+              "op": "volatility",
+              "n": 10
+            },
+            "right": {
+              "op": "const",
+              "unit": "ratio",
+              "value": "0.05"
+            }
+          }
+        },
+        "rank": {
+          "op": "volatility",
+          "n": 20
+        },
+        "direction": "asc",
+        "top": 3,
+        "weight": "equal",
+        "cap_bps": 4000,
+        "execution": "next_open",
+        "fee_bps": 2,
+        "slippage_bps": 5,
+        "lot": 100,
+        "cash_cents": 10000000
+      },
+      "sinal": "dsl",
+      "fita_sha256": null,
+      "proposta": "EXEMPLO"
+    },
+    "dados": {
+      "perfil": "acoes",
+      "origem": "SINTETICO",
+      "brutos": [
+        {
+          "nome": "prices.csv",
+          "sha256": "baa8c8d8c5d9557a35aeda472500df084c844e33c9152ecfd18fef29061c0c2e"
+        },
+        {
+          "nome": "fundamentals.csv",
+          "sha256": "c418982b70c2a4eacbf7b6982871c91f315ec58ee3f7c4129c5ea520e9c07b99"
+        }
+      ],
+      "normalizados": [
+        {
+          "nome": "actions_sha256",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "nome": "bars_sha256",
+          "sha256": "ba8c37491a2a83e8b0abc52dd58066b0857d6999467025db628fc65cb4590807"
+        },
+        {
+          "nome": "calendar_sha256",
+          "sha256": "a5dc14cdd96656ca08eddafeb125f54bb6ff9cca1d988b775fbe4a7aaa426cce"
+        },
+        {
+          "nome": "filings_sha256",
+          "sha256": "d9e51222cbdc6f20bf0424890f98344aabd923dd11ffd8176959ecdda68eed6c"
+        }
+      ],
+      "calendario_sha256": "a5dc14cdd96656ca08eddafeb125f54bb6ff9cca1d988b775fbe4a7aaa426cce",
+      "escopo_calendario": "nativo QuantB3, SHA por linhas agrupadas",
+      "primeiro": "2024-01-02",
+      "ultimo": "2025-03-24",
+      "disponibilidade": "corte 20h UTC-03, disponibilidade conforme fonte",
+      "insumos_no_pacote": true
+    },
+    "politica": {
+      "moeda": "BRL",
+      "caixa_inicial": "SEM_POSICOES",
+      "capital_cent": 10000000,
+      "q_por_unidade": 1,
+      "referencia": "equiponderada",
+      "execucao": "plano no fechamento, tentativa na abertura seguinte",
+      "preco": "abertura com deslizamento",
+      "limite": "peso-alvo por código",
+      "encerramento": "marcar e manter pendências"
+    },
+    "pesquisa": {
+      "familia": null,
+      "pai": null,
+      "corte_reservado": null
+    },
+    "contagens": {
+      "sessoes": 320,
+      "decisoes": 65,
+      "ordens_tentadas": 110,
+      "negocios": 110,
+      "pendentes": 3
+    },
+    "revisao": {
+      "integridade": "PASSOU",
+      "reexecucao": "NAO_EXECUTADO",
+      "livro_python_declarado": "PASSOU",
+      "origem_cliente": "NAO_EXECUTADO",
+      "estatistica": "NAO_EXECUTADO",
+      "aceite_humano": "NAO_EXECUTADO",
+      "envio_ordens": false,
+      "promocao": false
+    },
+    "id": "927c7c05367ac26a423d373160d33c805f822bb3720f86876727193e21b47d7d"
+  }
+]

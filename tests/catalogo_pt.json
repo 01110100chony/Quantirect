@@ -1,0 +1,174 @@
+[
+  {
+    "indice": 0,
+    "pedido": "Teste Ciclo em LTNs contra o CDI e compare os calendários.",
+    "esperado": "ltn",
+    "campos": {
+      "name": "Ciclo",
+      "cap": 70,
+      "weight": 60,
+      "step": 21,
+      "fee": 2
+    },
+    "motivo": "Dois calendários exigem confirmações independentes"
+  },
+  {
+    "indice": 1,
+    "pedido": "Aplique 40% em LTNs quando a taxa for de pelo menos 12%, com limite de 50%, a cada 21 pregões, atraso de 2 e custo de 4 pb.",
+    "esperado": "ltn",
+    "campos": {
+      "when": "taxa >= 1200pb",
+      "weight": 40,
+      "cap": 50,
+      "step": 21,
+      "lag": 2,
+      "fee": 4
+    },
+    "motivo": "Converter percentuais e manter limiar inclusivo"
+  },
+  {
+    "indice": 2,
+    "pedido": "Escolha 3 ações por maior momentum de 20 pregões, com liquidez de 5 pregões maior ou igual a 1000000 e momentum de 20 pregões acima de 0%, rebalanceamento mensal e limite de 35% por ação.",
+    "esperado": "acoes",
+    "campos": {
+      "where": "(liquidity(5) >= 1000000 and momentum(20) > 0%)",
+      "rank": "momentum(20)",
+      "direction": "desc",
+      "top": 3,
+      "rebalance": "monthly",
+      "cap": "35"
+    },
+    "motivo": "Preservar comparadores diferentes"
+  },
+  {
+    "indice": 3,
+    "pedido": "Confira a ordem de 40% com abertura a R$ 12.",
+    "esperado": "ESCLARECER",
+    "campos": {},
+    "motivo": "Preço pontual e alvo são insuficientes para iniciar um estudo"
+  },
+  {
+    "indice": 4,
+    "pedido": "Teste as 3 ações de menor volatilidade em 20 pregões, com lucro positivo, todo mês.",
+    "esperado": "ESCLARECER",
+    "campos": {},
+    "motivo": "Perguntar teto e caixa. Sem regra utilizável até resposta"
+  },
+  {
+    "indice": 5,
+    "pedido": "Teste Ciclo em LTN com alvo de 60% e limite de 70%.",
+    "esperado": "ltn",
+    "campos": {
+      "name": "Ciclo",
+      "cap": 70,
+      "weight": 60
+    },
+    "motivo": "Parâmetros da regra nominal"
+  },
+  {
+    "indice": 6,
+    "pedido": "Simule LTN com taxa de pelo menos 12%, aloque 40% a cada 21 pregões.",
+    "esperado": "ltn",
+    "campos": {
+      "weight": 40,
+      "step": 21,
+      "when": "taxa >= 1200pb"
+    },
+    "motivo": "Limiar inclusivo"
+  },
+  {
+    "indice": 7,
+    "pedido": "Teste Contrária em LTN com custo de 3 pb.",
+    "esperado": "ltn",
+    "campos": {
+      "name": "Contraria",
+      "fee": 3
+    },
+    "motivo": "Tarifa explícita"
+  },
+  {
+    "indice": 8,
+    "pedido": "Teste Ciclo no Tesouro Direto.",
+    "esperado": "tesouro",
+    "campos": {
+      "name": "Ciclo"
+    },
+    "motivo": "Tesouro utiliza Selic"
+  },
+  {
+    "indice": 9,
+    "pedido": "Teste Momentum em ações com janela de 20 pregões.",
+    "esperado": "acoes",
+    "campos": {
+      "name": "MomentumBR",
+      "rank": "momentum(20)"
+    },
+    "motivo": "Estratégia nomeada tem padrão de teto mostrado na revisão"
+  },
+  {
+    "indice": 10,
+    "pedido": "Teste Qualidade em ações com ROE mínimo de 8%.",
+    "esperado": "acoes",
+    "campos": {
+      "name": "QualidadeBR",
+      "where": "((profit > 0 and roe >= 8%) and close >= sma(10))"
+    },
+    "motivo": "Filtro de ROE inclusivo"
+  },
+  {
+    "indice": 11,
+    "pedido": "Teste Reversão em ações com rebalanceamento semanal.",
+    "esperado": "acoes",
+    "campos": {
+      "name": "ReversaoBR",
+      "rebalance": "weekly"
+    },
+    "motivo": "Periodicidade explícita"
+  },
+  {
+    "indice": 12,
+    "pedido": "Teste Volatilidade em ações, top 3 e limite de 40%.",
+    "esperado": "acoes",
+    "campos": {
+      "name": "VolatilidadeBR",
+      "top": 3,
+      "cap": "40"
+    },
+    "motivo": "Não confundir teto e alvo"
+  },
+  {
+    "indice": 13,
+    "pedido": "Escolha 3 ações por maior momentum de 20 pregões, com liquidez de 5 pregões acima de 1000000, rebalanceamento mensal e limite de 35% por ação.",
+    "esperado": "acoes",
+    "campos": {
+      "rank": "momentum(20)",
+      "where": "liquidity(5) > 1000000",
+      "direction": "desc",
+      "top": 3,
+      "rebalance": "monthly",
+      "cap": "35"
+    },
+    "motivo": "Comparador estrito da liquidez"
+  },
+  {
+    "indice": 14,
+    "pedido": "Teste LTN se a taxa estiver abaixo da média de 42 pregões e cair 20 pb em 21 pregões. Aloque 35% com custo de 4 pb.",
+    "esperado": "ltn",
+    "campos": {
+      "when": "taxa < media(42) e queda(21) >= 20pb",
+      "weight": 35,
+      "fee": 4
+    },
+    "motivo": "Duas condições ligadas por conjunção"
+  },
+  {
+    "indice": 15,
+    "pedido": "Explore o caso ITR da CVM com lucro trimestral acima de 400 milhões.",
+    "esperado": "documento",
+    "campos": {
+      "name": "DocumentoCVM",
+      "where": "profit > 400000000"
+    },
+    "motivo": "Perfil misto e valor do documento"
+  }
+]

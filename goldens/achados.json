@@ -1,0 +1,531 @@
+{
+  "python": "3.12.16",
+  "artefatos": {
+    "a": [
+      "CrivoQuant-0.3.0.zip",
+      "55ef4506f9366c11d148b3f512194f3b20bf576e56b4dcc3a266336b15a26650"
+    ],
+    "b": [
+      "Crivo_Quant_BR_0.3.0.zip",
+      "bc320609e40edca4635b3de3671f523f6c4f0648c99c4bc2a286f8ffeb19fd88"
+    ]
+  },
+  "arvores": {
+    "QuantB3": {
+      "total": 90,
+      "identicos": 90,
+      "diferentes": []
+    },
+    "Crivo": {
+      "total": 198,
+      "identicos": 169,
+      "diferentes": [
+        "SHA256SUMS",
+        "crivo/agentes.py",
+        "crivo/auditoria.py",
+        "crivo/dados.py",
+        "crivo/formal.py",
+        "crivo/mercado.py",
+        "crivo/motor.py",
+        "crivo/sdk.py",
+        "demo/Crivo_Lab.html",
+        "evidence/ciclo/hashes.json",
+        "evidence/ciclo/parecer.json",
+        "evidence/contraria/hashes.json",
+        "evidence/contraria/parecer.json",
+        "evidence/ia/2/hashes.json",
+        "evidence/ia/2/parecer.json",
+        "evidence/ia/3/hashes.json",
+        "evidence/ia/3/parecer.json",
+        "evidence/premio/hashes.json",
+        "evidence/premio/parecer.json",
+        "evidence/python/comparado/hashes.json",
+        "evidence/python/comparado/parecer.json",
+        "evidence/python/externo/hashes.json",
+        "evidence/python/externo/parecer.json",
+        "evidence/secundario/ciclo/hashes.json",
+        "evidence/secundario/ciclo/parecer.json",
+        "evidence/secundario/contraria/hashes.json",
+        "evidence/secundario/contraria/parecer.json",
+        "evidence/secundario/premio/hashes.json",
+        "evidence/secundario/premio/parecer.json"
+      ]
+    }
+  },
+  "textos": [
+    "Teste as 3 ações de menor volatilidade em 20 pregões, com lucro positivo, todo mês.",
+    "Teste as 3 ações de menor volatilidade em 20 pregões, com lucro positivo, com limite de 35% por ação, todo mês.",
+    "Teste as 3 ações de menor volatilidade em 20 pregões, com lucro positivo, com limite de 40% por ação, todo mês.",
+    "Teste as 3 ações de maior volatilidade em 20 pregões, com lucro positivo, todo mês.",
+    "Explore o caso ITR da CVM com lucro trimestral acima de 400 milhões.",
+    "Explore o caso ITR da CVM com lucro trimestral acima de 400 milhões",
+    "Aplique 40% em LTNs quando a taxa for de pelo menos 12%, com limite de 50%, a cada 21 pregões, atraso de 2 e custo de 0 pb."
+  ],
+  "lean_apenas_caso_governanca": true,
+  "a": {
+    "universos": [
+      {
+        "ativos": [
+          "SIMA3",
+          "SIMB3",
+          "SIMC3",
+          "SIMD3",
+          "SIME3",
+          "SIMF3",
+          "SIMG3",
+          "SIMH3"
+        ],
+        "proposta": "e8af49aa3056a99e7d22feb11d5978ec761559c098cd10eab1bea3bb518206f7",
+        "estudo": "49a42883a8a91d33b56044abb5a7d44072efb0b4023ee7638735c957a64f7ba3",
+        "classe": "SINTETICO",
+        "final_cent": 9222031
+      },
+      {
+        "ativos": [
+          "SIMA3",
+          "SIMB3"
+        ],
+        "proposta": "e8af49aa3056a99e7d22feb11d5978ec761559c098cd10eab1bea3bb518206f7",
+        "estudo": "c0b2a64756d93d44e4725d736104ee59831e0d96e832f495464fbeac8dbab58a",
+        "classe": "LOCAL_DESCONHECIDO",
+        "final_cent": 9232718
+      }
+    ],
+    "sinais": {
+      "original": {
+        "estado": "COINCIDE",
+        "quantidade": 30
+      },
+      "mudanca_nota": {
+        "estado": "DIVERGENCIA",
+        "dia": "2024-02-01",
+        "ativo": "SIMA3",
+        "esperado": {
+          "dia": "2024-02-01",
+          "ativo": "SIMA3",
+          "peso_pb": 3333,
+          "nota_exata": "19/447",
+          "plano": 2300,
+          "corte": "2024-02-01T20:00:00-03:00"
+        },
+        "recebido": {
+          "dia": "2024-02-01",
+          "ativo": "SIMA3",
+          "peso_pb": 3333,
+          "nota_exata": "999",
+          "plano": 2300,
+          "corte": "2024-02-01T20:00:00-03:00"
+        }
+      }
+    },
+    "estatistica_funcao": {
+      "n": 252,
+      "final_cent": 5664999,
+      "media_diaria_pb": 25.000052209208413,
+      "intervalo_diario_pb": [
+        -29.166596461845906,
+        79.16671507203746
+      ]
+    },
+    "reserva": {
+      "regra": "03140ea6270e31721f63b8293ebb4cf810f4a242f550d8519c9391bb22a57573",
+      "corte": "2024-10-24",
+      "fim_explorado_antes": "2025-03-24",
+      "familias": [
+        {
+          "familia": "grupo1",
+          "uso": "PESQUISA_RETROSPECTIVA",
+          "pares": 107,
+          "digest": "570c640c2fdab89a48beeac0356ed6d5f89d03652344682083af73ce35ab9401",
+          "nova_consulta_mesma_familia": "Reserva já consumida"
+        },
+        {
+          "familia": "grupo2",
+          "uso": "PESQUISA_RETROSPECTIVA",
+          "pares": 107,
+          "digest": "570c640c2fdab89a48beeac0356ed6d5f89d03652344682083af73ce35ab9401",
+          "nova_consulta_mesma_familia": "Reserva já consumida"
+        }
+      ]
+    },
+    "pedidos": [
+      {
+        "estado": "COMPILADA",
+        "codigo": "strategy IdeiaBR {\n    universe B3;\n    rebalance monthly;\n    where profit > 0;\n    rank volatility(20) asc;\n    top 3;\n    weight equal;\n    cap 40%;\n    execution next_open;\n    fee 2 bps;\n    slippage 5 bps;\n    lot 100;\n    cash 100000;\n}\n",
+        "perfil": "acoes"
+      },
+      {
+        "estado": "COMPILADA",
+        "codigo": "strategy IdeiaBR {\n    universe B3;\n    rebalance monthly;\n    where profit > 0;\n    rank volatility(20) asc;\n    top 3;\n    weight equal;\n    cap 35%;\n    execution next_open;\n    fee 2 bps;\n    slippage 5 bps;\n    lot 100;\n    cash 100000;\n}\n",
+        "perfil": "acoes"
+      },
+      {
+        "estado": "COMPILADA",
+        "codigo": "strategy IdeiaBR {\n    universe B3;\n    rebalance monthly;\n    where profit > 0;\n    rank volatility(20) asc;\n    top 3;\n    weight equal;\n    cap 40%;\n    execution next_open;\n    fee 2 bps;\n    slippage 5 bps;\n    lot 100;\n    cash 100000;\n}\n",
+        "perfil": "acoes"
+      },
+      {
+        "estado": "COMPILADA",
+        "codigo": "strategy IdeiaBR {\n    universe B3;\n    rebalance monthly;\n    where profit > 0;\n    rank volatility(20) desc;\n    top 3;\n    weight equal;\n    cap 40%;\n    execution next_open;\n    fee 2 bps;\n    slippage 5 bps;\n    lot 100;\n    cash 100000;\n}\n",
+        "perfil": "acoes"
+      },
+      {
+        "estado": "RECUSADA",
+        "motivo": "Não reconheci uma regra completa. Experimente “Teste as 3 ações de menor volatilidade em 20 pregões, com lucro positivo, todo mês.” ou selecione um exemplo. Para outra lógica, use o editor da DSL."
+      },
+      {
+        "estado": "RECUSADA",
+        "motivo": "Não reconheci uma regra completa. Experimente “Teste as 3 ações de menor volatilidade em 20 pregões, com lucro positivo, todo mês.” ou selecione um exemplo. Para outra lógica, use o editor da DSL."
+      },
+      {
+        "estado": "COMPILADA",
+        "codigo": "estrategia JurosBR\nativo PREFIXADO_LONGO\nquando taxa >= 1200pb\nalocar 40%\nlimite 50%\na_cada 21\natraso 2\ncusto 0pb",
+        "perfil": "ltn"
+      }
+    ]
+  },
+  "b": {
+    "calendarios": [
+      {
+        "proposta": "6184d878ae294a914601c7bc35e9315cc84fd5d861e0ada07b174d873ae4a264",
+        "estudo": "ac90a62ac345980515b0da9321f4a4a905982af1c6273e5d5e4c41d5f558594c",
+        "perfil": "ltn",
+        "classe": "HISTORICO_DOCUMENTADO",
+        "dados": "72924118ba13ac10fc22de4a6411f81d850bcec333659d2e9ad8b60c4a8c5ab1",
+        "final_cent": 19172109,
+        "cdi": {
+          "referencia": "CDI",
+          "fechamentos": 1760,
+          "taxas": 1759,
+          "final_cent": 18300081,
+          "campo_legado_selic_cent": 18300081,
+          "diferencas": 0,
+          "primeira": null
+        }
+      },
+      {
+        "proposta": "6184d878ae294a914601c7bc35e9315cc84fd5d861e0ada07b174d873ae4a264",
+        "estudo": "fb9168b8ba6f24e181d285643420fc30cce953ad0f98710053fd01fb6d6ba713",
+        "perfil": "ltn_filtrada",
+        "classe": "HISTORICO_DOCUMENTADO",
+        "dados": "4ae566b18352d06b1c620d3f167fc33d579e37c1659055431357356fb9b393b1",
+        "final_cent": 18097092,
+        "cdi": {
+          "referencia": "CDI",
+          "fechamentos": 1746,
+          "taxas": 1759,
+          "final_cent": 18300081,
+          "campo_legado_selic_cent": 18300081,
+          "diferencas": 0,
+          "primeira": null
+        }
+      }
+    ],
+    "escopo": {
+      "mutacoes": [
+        {
+          "caso": 10,
+          "camada": "entradas",
+          "campo": "documentos",
+          "dia": "2025-08-06",
+          "antes": "d122782be0498d4e900423fd0acd1b3237a8c653eaaef5711acd29aeff7d0602",
+          "depois": "0000000000000000000000000000000000000000000000000000000000000000",
+          "mesma_projecao": true,
+          "mudancas_memoria_b": 1,
+          "integridade_b_com_id_original": "Identidade do estudo inválida"
+        },
+        {
+          "caso": 10,
+          "camada": "decisoes",
+          "campo": "corte",
+          "dia": "2025-08-04",
+          "antes": "2025-08-04T20:00:00-03:00",
+          "depois": "2025-08-04T19:00:00-03:00",
+          "mesma_projecao": true,
+          "mudancas_memoria_b": 1,
+          "integridade_b_com_id_original": "Identidade do estudo inválida"
+        },
+        {
+          "caso": 10,
+          "camada": "negocios",
+          "campo": "fluxo_cent",
+          "dia": "2025-08-05",
+          "antes": -5000000,
+          "depois": -4999999,
+          "mesma_projecao": true,
+          "mudancas_memoria_b": 1,
+          "integridade_b_com_id_original": "Identidade do estudo inválida"
+        },
+        {
+          "caso": 10,
+          "camada": "negocios",
+          "campo": "deslizamento_cent",
+          "dia": "2025-08-05",
+          "antes": 0,
+          "depois": 1,
+          "mesma_projecao": true,
+          "mudancas_memoria_b": 1,
+          "integridade_b_com_id_original": "Identidade do estudo inválida"
+        },
+        {
+          "caso": 10,
+          "camada": "saldos",
+          "campo": "defasados",
+          "dia": "2025-08-05",
+          "antes": [],
+          "depois": [
+            "TEST3"
+          ],
+          "mesma_projecao": true,
+          "mudancas_memoria_b": 1,
+          "integridade_b_com_id_original": "Identidade do estudo inválida"
+        },
+        {
+          "caso": 10,
+          "camada": "saldos",
+          "campo": "nav_cent",
+          "dia": "2025-08-05",
+          "antes": 10000000,
+          "depois": 10000001,
+          "mesma_projecao": false,
+          "mudancas_memoria_b": 1,
+          "integridade_b_com_id_original": "Identidade do estudo inválida"
+        },
+        {
+          "caso": 0,
+          "camada": "entradas",
+          "campo": "taxa_pb",
+          "dia": "2018-12-28",
+          "antes": 839,
+          "depois": 840,
+          "mesma_projecao": true,
+          "mudancas_memoria_b": 1,
+          "integridade_b_com_id_original": "Identidade do estudo inválida"
+        },
+        {
+          "caso": 0,
+          "camada": "negocios",
+          "campo": "spread_cent",
+          "dia": "2019-01-02",
+          "antes": 0,
+          "depois": 1,
+          "mesma_projecao": true,
+          "mudancas_memoria_b": 1,
+          "integridade_b_com_id_original": "Identidade do estudo inválida"
+        },
+        {
+          "caso": 0,
+          "camada": "saldos",
+          "campo": "referencia_cent",
+          "dia": "2019-01-02",
+          "antes": 10000000,
+          "depois": 10000001,
+          "mesma_projecao": false,
+          "mudancas_memoria_b": 1,
+          "integridade_b_com_id_original": "Identidade do estudo inválida",
+          "recalculo": {
+            "referencia": "CDI",
+            "fechamentos": 1760,
+            "taxas": 1759,
+            "final_cent": 18300081,
+            "campo_legado_selic_cent": 18300081,
+            "diferencas": 1,
+            "primeira": [
+              "2019-01-02",
+              10000000,
+              10000001
+            ]
+          }
+        }
+      ],
+      "remocao": {
+        "dia": "2019-01-02",
+        "ponte": {
+          "entradas": 1760,
+          "decisoes": 0,
+          "tentativas": 0,
+          "negocios": 0,
+          "eventos": 0,
+          "saldos": 1760,
+          "metricas": 0
+        },
+        "memoria_b": {
+          "entradas": 0,
+          "decisoes": 0,
+          "tentativas": 0,
+          "negocios": 0,
+          "eventos": 0,
+          "saldos": 1,
+          "metricas": 0
+        }
+      }
+    },
+    "universos": [
+      {
+        "ativos": [
+          "SIMA3",
+          "SIMB3",
+          "SIMC3",
+          "SIMD3",
+          "SIME3",
+          "SIMF3",
+          "SIMG3",
+          "SIMH3"
+        ],
+        "brutos": [
+          {
+            "nome": "prices.csv",
+            "sha256": "baa8c8d8c5d9557a35aeda472500df084c844e33c9152ecfd18fef29061c0c2e"
+          },
+          {
+            "nome": "fundamentals.csv",
+            "sha256": "c418982b70c2a4eacbf7b6982871c91f315ec58ee3f7c4129c5ea520e9c07b99"
+          }
+        ],
+        "classe": "SINTETICO"
+      },
+      {
+        "ativos": [
+          "SIMA3",
+          "SIMB3"
+        ],
+        "brutos": [
+          {
+            "nome": "prices.csv",
+            "sha256": "baa8c8d8c5d9557a35aeda472500df084c844e33c9152ecfd18fef29061c0c2e"
+          },
+          {
+            "nome": "fundamentals.csv",
+            "sha256": "c418982b70c2a4eacbf7b6982871c91f315ec58ee3f7c4129c5ea520e9c07b99"
+          }
+        ],
+        "classe": "MISTO"
+      }
+    ],
+    "sinais": {
+      "dia": "2024-02-01",
+      "ativo": "SIMA3",
+      "nota": {
+        "exact": "19/447",
+        "value": 0.042505592841163314
+      },
+      "ensaios": {
+        "original": {
+          "cortes": 15,
+          "estado": "COINCIDE",
+          "divergencias": 0,
+          "primeira": null,
+          "fita_sha256": "ca0ed462224209627b4f64619f51d337579111f4678c4379c1d8d42f7a081451"
+        },
+        "nota_999": {
+          "cortes": 15,
+          "estado": "COINCIDE",
+          "divergencias": 0,
+          "primeira": null,
+          "fita_sha256": "ea71699f195616cc2e427eaac6147c700e5cd857baaf8f49c283ce30bd995add"
+        },
+        "um_pb_a_menos": {
+          "cortes": 15,
+          "estado": "DIVERGENTE",
+          "divergencias": 1,
+          "primeira": {
+            "dia": "2024-02-01",
+            "modelo": {
+              "SIMC3": 3333,
+              "SIMA3": 3333,
+              "SIMD3": 3333
+            },
+            "python": {
+              "SIMC3": 3333,
+              "SIMA3": 3332,
+              "SIMD3": 3333
+            }
+          },
+          "fita_sha256": "d18b0b5c3f9cdb7cdeedf2c12687fa2099c3f6d9306a932b9af9232e07b2b9ce"
+        }
+      }
+    },
+    "estatistica_funcao": {
+      "estado": "DESCRITIVO",
+      "n": 252,
+      "bloco": 21,
+      "replicas": 1000,
+      "semente": 1729,
+      "relativo_anual": -0.43350010000000005,
+      "p025": -0.6845233542121625,
+      "p975": 0.2364487272673969,
+      "motivo": "Razão anualizada entre carteira e referência. Reamostragem circular em blocos de 21 pregões. Sem correção por seleção da regra."
+    },
+    "reserva": {
+      "regra": "9b31cccac076e2bf122293ba66973b8dbefc4d88e7a0eff33f6ffe295a2f6e2a",
+      "corte": "2024-10-24",
+      "fim_explorado_antes": "2025-03-24",
+      "familias": [
+        {
+          "familia": "grupo1",
+          "estado": "evaluated",
+          "pares": 107,
+          "digest": "202693cccc1889375c6f17cd00cabdbfeaf73585e4c3b4fb2fa2d74f3f7a24a8",
+          "consultas": 1,
+          "nova_consulta_mesma_familia": "Janela já consultada para essa hipótese. Consulte o diário."
+        },
+        {
+          "familia": "grupo2",
+          "estado": "evaluated",
+          "pares": 107,
+          "digest": "202693cccc1889375c6f17cd00cabdbfeaf73585e4c3b4fb2fa2d74f3f7a24a8",
+          "consultas": 1,
+          "nova_consulta_mesma_familia": "Janela já consultada para essa hipótese. Consulte o diário."
+        }
+      ]
+    },
+    "governanca": {
+      "natureza": "ficcao local para teste",
+      "classe": "LOCAL_DESCONHECIDO",
+      "lean": "PASSOU",
+      "conclusao": "RETER",
+      "sem_atestado": "Aceite requer procedência histórica conferida",
+      "com_atestado": "ACEITOU",
+      "aceite": true,
+      "promocao": false,
+      "envio_ordens": false
+    },
+    "pedidos": [
+      {
+        "estado": "COMPILADA",
+        "codigo": "strategy IdeiaBR {\n  universe B3;\n  rebalance monthly;\n  where profit > 0;\n  rank volatility(20) asc;\n  top 3;\n  weight equal;\n  cap 35%;\n  execution next_open;\n  fee 2 bps;\n  slippage 5 bps;\n  lot 100;\n  cash 100000;\n}\n",
+        "perfil": "acoes"
+      },
+      {
+        "estado": "COMPILADA",
+        "codigo": "strategy IdeiaBR {\n  universe B3;\n  rebalance monthly;\n  where profit > 0;\n  rank volatility(20) asc;\n  top 3;\n  weight equal;\n  cap 35%;\n  execution next_open;\n  fee 2 bps;\n  slippage 5 bps;\n  lot 100;\n  cash 100000;\n}\n",
+        "perfil": "acoes"
+      },
+      {
+        "estado": "COMPILADA",
+        "codigo": "strategy IdeiaBR {\n  universe B3;\n  rebalance monthly;\n  where profit > 0;\n  rank volatility(20) asc;\n  top 3;\n  weight equal;\n  cap 40%;\n  execution next_open;\n  fee 2 bps;\n  slippage 5 bps;\n  lot 100;\n  cash 100000;\n}\n",
+        "perfil": "acoes"
+      },
+      {
+        "estado": "COMPILADA",
+        "codigo": "strategy IdeiaBR {\n  universe B3;\n  rebalance monthly;\n  where profit > 0;\n  rank volatility(20) desc;\n  top 3;\n  weight equal;\n  cap 35%;\n  execution next_open;\n  fee 2 bps;\n  slippage 5 bps;\n  lot 100;\n  cash 100000;\n}\n",
+        "perfil": "acoes"
+      },
+      {
+        "estado": "COMPILADA",
+        "codigo": "strategy DocumentoCVM {\n  universe B3;\n  rebalance daily;\n  where profit > 400000000;\n  rank profit desc;\n  top 1;\n  weight equal;\n  cap 50%;\n  execution next_open;\n  fee 0 bps;\n  slippage 0 bps;\n  lot 100;\n  cash 100000;\n}\n",
+        "perfil": "documento"
+      },
+      {
+        "estado": "ESCLARECER",
+        "codigo": null,
+        "perfil": null
+      },
+      {
+        "estado": "COMPILADA",
+        "codigo": "estrategia Premio\nativo PREFIXADO_LONGO\nquando taxa >= 1200pb\nalocar 40%\nlimite 50%\na_cada 21\natraso 2\ncusto 0pb\n",
+        "perfil": "ltn"
+      }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+strategy MomentumBR {
+  universe B3;
+  rebalance monthly;
+  where liquidity(5) >= 1000000
+    and momentum(20) > 0%;
+  rank momentum(20) desc;
+  top 3;
+  weight equal;
+  cap 35%;
+  execution next_open;
+  fee 2 bps;
+  slippage 5 bps;
+  lot 100;
+  cash 100000;
+}

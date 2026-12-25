@@ -1,0 +1,8 @@
+estrategia Premio
+ativo PREFIXADO_LONGO
+quando taxa >= 1200pb
+alocar 40%
+limite 50%
+a_cada 21
+atraso 2
+custo 4pb

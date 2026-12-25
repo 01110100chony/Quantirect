@@ -1,0 +1,517 @@
+{
+  "versao": "0.2.0",
+  "base": "290dd6bd399263a6f08d56535e8c2ebad32a3e498eb6b845c5bd2cf0f38a83c9",
+  "dados_atipicos": [],
+  "mercado": "tesouro",
+  "benchmark": "Selic",
+  "origem_sinal": {
+    "modo": "dsl"
+  },
+  "adversario": {
+    "calendario": {
+      "fases": [
+        {
+          "fase": 0,
+          "acumulado_pp": 3.06995,
+          "teste_aa": 0.00112739,
+          "ordens": 35,
+          "deriva": 0
+        },
+        {
+          "fase": 1,
+          "acumulado_pp": 3.60362,
+          "teste_aa": 0.00181174,
+          "ordens": 33,
+          "deriva": 0
+        },
+        {
+          "fase": 2,
+          "acumulado_pp": 1.3391,
+          "teste_aa": 0.00237765,
+          "ordens": 33,
+          "deriva": 0
+        },
+        {
+          "fase": 3,
+          "acumulado_pp": 2.64514,
+          "teste_aa": 0.00333689,
+          "ordens": 35,
+          "deriva": 0
+        },
+        {
+          "fase": 4,
+          "acumulado_pp": 6.29828,
+          "teste_aa": 0.00404392,
+          "ordens": 33,
+          "deriva": 0
+        },
+        {
+          "fase": 5,
+          "acumulado_pp": 3.40322,
+          "teste_aa": 0.00234838,
+          "ordens": 34,
+          "deriva": 0
+        },
+        {
+          "fase": 6,
+          "acumulado_pp": 0.21016,
+          "teste_aa": -0.00072093,
+          "ordens": 33,
+          "deriva": 0
+        },
+        {
+          "fase": 7,
+          "acumulado_pp": 2.66269,
+          "teste_aa": -0.00253807,
+          "ordens": 34,
+          "deriva": 0
+        },
+        {
+          "fase": 8,
+          "acumulado_pp": -0.77122,
+          "teste_aa": -0.00201184,
+          "ordens": 35,
+          "deriva": 0
+        },
+        {
+          "fase": 9,
+          "acumulado_pp": -5.34353,
+          "teste_aa": -0.00261553,
+          "ordens": 33,
+          "deriva": 0
+        },
+        {
+          "fase": 10,
+          "acumulado_pp": -2.54074,
+          "teste_aa": -0.00413578,
+          "ordens": 33,
+          "deriva": 0
+        },
+        {
+          "fase": 11,
+          "acumulado_pp": 0.78907,
+          "teste_aa": 0.0017155,
+          "ordens": 37,
+          "deriva": 0
+        },
+        {
+          "fase": 12,
+          "acumulado_pp": -0.08828,
+          "teste_aa": -0.00520814,
+          "ordens": 33,
+          "deriva": 0
+        },
+        {
+          "fase": 13,
+          "acumulado_pp": 10.95195,
+          "teste_aa": 0.00524519,
+          "ordens": 34,
+          "deriva": 0
+        },
+        {
+          "fase": 14,
+          "acumulado_pp": 7.31983,
+          "teste_aa": 0.00369244,
+          "ordens": 33,
+          "deriva": 0
+        },
+        {
+          "fase": 15,
+          "acumulado_pp": 8.17275,
+          "teste_aa": -0.00022705,
+          "ordens": 34,
+          "deriva": 0
+        },
+        {
+          "fase": 16,
+          "acumulado_pp": 8.58466,
+          "teste_aa": -0.00050881,
+          "ordens": 35,
+          "deriva": 0
+        },
+        {
+          "fase": 17,
+          "acumulado_pp": 8.33945,
+          "teste_aa": -0.00223287,
+          "ordens": 36,
+          "deriva": 0
+        },
+        {
+          "fase": 18,
+          "acumulado_pp": 8.81828,
+          "teste_aa": -0.00099876,
+          "ordens": 37,
+          "deriva": 0
+        },
+        {
+          "fase": 19,
+          "acumulado_pp": 2.30864,
+          "teste_aa": -0.00138081,
+          "ordens": 35,
+          "deriva": 0
+        },
+        {
+          "fase": 20,
+          "acumulado_pp": 2.76296,
+          "teste_aa": -0.00250728,
+          "ordens": 35,
+          "deriva": 0
+        }
+      ],
+      "pior": {
+        "fase": 9,
+        "acumulado_pp": -5.34353,
+        "teste_aa": -0.00261553,
+        "ordens": 33,
+        "deriva": 0
+      },
+      "melhor": {
+        "fase": 13,
+        "acumulado_pp": 10.95195,
+        "teste_aa": 0.00524519,
+        "ordens": 34,
+        "deriva": 0
+      },
+      "mediana_teste_aa": -0.00050881,
+      "positivas": 9
+    },
+    "choque_combinado": {
+      "fase": 9,
+      "custo_pb": 19,
+      "acumulado_pp": -6.44309,
+      "teste_aa": -0.00407622,
+      "ordens": 33,
+      "deriva": 0
+    },
+    "placebo": {
+      "semente": 91027,
+      "amostras": 32,
+      "excessos_pp": [
+        -1.03589,
+        -21.1868,
+        -12.41046,
+        -13.88605,
+        0.82264,
+        -13.79252,
+        -8.31923,
+        -1.84669,
+        -14.08818,
+        -17.8529,
+        -16.99703,
+        -14.48864,
+        -14.96303,
+        -20.2259,
+        -0.51484,
+        -6.07007,
+        -8.44877,
+        -13.57764,
+        -0.74909,
+        -14.25629,
+        -6.92793,
+        -7.1233,
+        -15.94234,
+        -5.13637,
+        -18.15848,
+        3.76872,
+        -25.73418,
+        -8.12593,
+        -7.7585,
+        -3.86854,
+        -16.0653,
+        -19.8632
+      ],
+      "melhores_ou_iguais": 1
+    },
+    "parametros": {
+      "original": {
+        "acumulado_pp": 3.06995,
+        "teste_aa": 0.00112739,
+        "ordens": 35,
+        "deriva": 0
+      },
+      "passo_16": {
+        "acumulado_pp": 4.28957,
+        "teste_aa": -0.0018144,
+        "ordens": 45,
+        "deriva": 0
+      },
+      "passo_26": {
+        "acumulado_pp": 1.98731,
+        "teste_aa": -0.00483102,
+        "ordens": 25,
+        "deriva": 0
+      },
+      "atraso_4": {
+        "acumulado_pp": 3.06995,
+        "teste_aa": 0.00112739,
+        "ordens": 35,
+        "deriva": 0
+      },
+      "regra1_pb_1175": {
+        "acumulado_pp": -3.16875,
+        "teste_aa": -0.00189525,
+        "ordens": 37,
+        "deriva": 0
+      },
+      "regra1_pb_1225": {
+        "acumulado_pp": 0.35101,
+        "teste_aa": -0.00442473,
+        "ordens": 29,
+        "deriva": 0
+      }
+    },
+    "walk_forward": [
+      {
+        "ano": "2023",
+        "escolha": "passo_16",
+        "treino_ate": "2022-12-29",
+        "teste_inicio": "2023-01-02",
+        "teste_fim": "2023-12-28",
+        "acumulado_pp": 2.17746,
+        "teste_aa": 0.01959368,
+        "ordens": 7,
+        "deriva": 0
+      },
+      {
+        "ano": "2024",
+        "escolha": "passo_16",
+        "treino_ate": "2023-12-28",
+        "teste_inicio": "2024-01-02",
+        "teste_fim": "2024-12-30",
+        "acumulado_pp": -4.92316,
+        "teste_aa": -0.04461588,
+        "ordens": 9,
+        "deriva": 0
+      },
+      {
+        "ano": "2025",
+        "escolha": "passo_16",
+        "treino_ate": "2024-12-30",
+        "teste_inicio": "2025-01-02",
+        "teste_fim": "2025-12-30",
+        "acumulado_pp": 3.93199,
+        "teste_aa": 0.03471144,
+        "ordens": 18,
+        "deriva": 0
+      }
+    ],
+    "dsr": {
+      "dsr": 0.5092336,
+      "n": 1745,
+      "tentativas": 6,
+      "sr_diario": 0.005885119,
+      "limiar_diario": 0.005330038,
+      "assimetria": -0.46806,
+      "curtose": 19.496241
+    },
+    "cscv": {
+      "pbo": 0.4857143,
+      "particoes": 70,
+      "total": 70,
+      "configuracoes": 6
+    },
+    "regimes": {
+      "serie": "Taxa prefixada longa",
+      "grupos": {
+        "alta": {
+          "dias": 648,
+          "relativo": -0.02221984
+        },
+        "queda": {
+          "dias": 524,
+          "relativo": 0.02667252
+        },
+        "estavel": {
+          "dias": 573,
+          "relativo": 0.01287515
+        }
+      }
+    },
+    "liquidez": null,
+    "alertas": [
+      "Alguma fase perdeu para a referência ou empatou",
+      "Mediana das fases sem vantagem no teste",
+      "Pior fase com custo adicional sem vantagem",
+      "Sharpe deflacionado ausente ou abaixo de 0,95"
+    ]
+  },
+  "motor": "bcc78de11c2ea793eaa3f94030421190eb7b81e8229b7aabadbb09a29bc86382",
+  "programa": "4a6978903b313e0fd8d1a29b9996029ebc40171af776deff0d749c74799c5f3a",
+  "plano": {
+    "nome": "Premio",
+    "regras": [
+      {
+        "tipo": "piso",
+        "janela": 1,
+        "pb": 1200
+      }
+    ],
+    "qualquer": false,
+    "peso": 4000,
+    "limite": 5000,
+    "passo": 21,
+    "atraso": 2,
+    "custo": 4
+  },
+  "resumo": {
+    "final_cent": 18596993,
+    "selic_cent": 18289998,
+    "retorno": 0.8596993,
+    "retorno_selic": 0.8289998,
+    "diferenca_pp": 3.06995,
+    "drawdown": -0.043490611,
+    "sharpe_excesso": 0.09345,
+    "ordens": 35,
+    "tarifa_cent": 28712,
+    "spread_cent": 256051,
+    "dias_deriva": 0,
+    "decisoes": 85
+  },
+  "anos": [
+    {
+      "ano": "2019",
+      "retorno": 0.0592365,
+      "selic": 0.0592365,
+      "teste": false
+    },
+    {
+      "ano": "2020",
+      "retorno": 0.02777604,
+      "selic": 0.02777604,
+      "teste": false
+    },
+    {
+      "ano": "2021",
+      "retorno": 0.04366661,
+      "selic": 0.04366661,
+      "teste": false
+    },
+    {
+      "ano": "2022",
+      "retorno": 0.13858886,
+      "selic": 0.12354973,
+      "teste": false
+    },
+    {
+      "ano": "2023",
+      "retorno": 0.15114767,
+      "selic": 0.13055348,
+      "teste": true
+    },
+    {
+      "ano": "2024",
+      "retorno": 0.05353145,
+      "selic": 0.10872065,
+      "teste": true
+    },
+    {
+      "ano": "2025",
+      "retorno": 0.18534298,
+      "selic": 0.14302279,
+      "teste": true
+    }
+  ],
+  "estatistica": {
+    "inicio": "2023-01-01",
+    "n": 749,
+    "bloco": 21,
+    "replicas": 1000,
+    "semente": 1729,
+    "relativo_anual": 0.00112739,
+    "p025": -0.03547781,
+    "p975": 0.03843322
+  },
+  "auditor": {
+    "saldos": 1745,
+    "ordens": 35,
+    "agenda": 85,
+    "divergencias": 0
+  },
+  "formal": {
+    "estado": "verificado",
+    "lean": "4.19.0",
+    "teoremas": 15,
+    "escopo": "sinal_dsl_e_execucao",
+    "sessoes": 1745,
+    "ordens": 35,
+    "saldo_cent": 18596993,
+    "replay": 85,
+    "axiomas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "codigo": "3933acf762a825c78389332b662bd2986e38f55faa5225de1c3fc506764af835",
+    "testemunho": "1cb9814ba51585cb075f6bda7d9042c528ca00e645dc31b4b253867cfedc603c"
+  },
+  "critica_local": null,
+  "estresse": [
+    {
+      "cenario": "tarifa_alta",
+      "retorno": 0.85046,
+      "diferenca_pp": 2.14602,
+      "drawdown": -0.043489514,
+      "parametros": {
+        "custo": 14
+      }
+    },
+    {
+      "cenario": "mais_atraso",
+      "retorno": 0.8596993,
+      "diferenca_pp": 3.06995,
+      "drawdown": -0.043490611,
+      "parametros": {
+        "atraso": 4
+      }
+    },
+    {
+      "cenario": "meio_peso",
+      "retorno": 0.8454284,
+      "diferenca_pp": 1.64286,
+      "drawdown": -0.018089921,
+      "parametros": {
+        "peso": 2000
+      }
+    },
+    {
+      "cenario": "sem_tarifa",
+      "retorno": 0.8634068,
+      "diferenca_pp": 3.4407,
+      "drawdown": -0.043489272,
+      "parametros": {
+        "custo": 0
+      }
+    }
+  ],
+  "revisao_documental": [
+    {
+      "corte": "07:00:00",
+      "ajustado": null,
+      "sinal": null,
+      "sobrescrito": true
+    },
+    {
+      "corte": "09:00:00",
+      "ajustado": -53400000,
+      "sinal": false,
+      "sobrescrito": true
+    },
+    {
+      "corte": "22:00:00",
+      "ajustado": 675000000,
+      "sinal": true,
+      "sobrescrito": true
+    }
+  ],
+  "alertas": [
+    "Alguma fase perdeu para a referência ou empatou",
+    "Mediana das fases sem vantagem no teste",
+    "Pior fase com custo adicional sem vantagem",
+    "Sharpe deflacionado ausente ou abaixo de 0,95",
+    "Vantagem sobre a referência sem suporte no limite inferior do intervalo"
+  ],
+  "parecer": "RETER",
+  "permissao": "SOMENTE_SIMULACAO",
+  "trilha": "2527af0039adb7518893303faa695c9210748df8b7e439f0aabe440dedc7ad4c",
+  "id": "c5f9cf1d94730a7bb8c502ec8f792bd6d0270ba229fa42ca3642dbe6b964a13b"
+}

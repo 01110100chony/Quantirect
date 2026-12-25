@@ -1,0 +1,48 @@
+0.2.0
+estrategia Premio
+ativo PREFIXADO_LONGO
+quando taxa >= 1200pb
+alocar 40%
+limite 50%
+a_cada 21
+atraso 2
+custo 4pb
+
+
+RETER sinal_dsl_e_execucao
+1760 saldos e 35 ordens
+Out[2]: 
+          dia  vencimento     q     pu    fluxo  tarifa  spread     caixa
+0  2021-11-04  2025-01-01  6475  69331 -4490979    1796       0   6732850
+1  2021-12-06  2025-01-01 -6475  72374  4684341    1875       0  11458677
+2  2022-05-06  2025-01-01  6524  73180 -4776174    1910       0   7161150
+
+1778 sinais iguais à DSL
+       dia  taxa_pb vencimento  conhecido  sinal
+2018-12-03      870 2022-01-01 2018-12-04  False
+2018-12-04      865 2022-01-01 2018-12-05  False
+2018-12-05      869 2022-01-01 2018-12-06  False
+
+3 de 21 fases positivas no teste
+DSR 0.5096787 PBO 0.0952381
+Alguma fase perdeu para a referência ou empatou
+Mediana das fases sem vantagem no teste
+Pior fase com custo adicional sem vantagem
+Sharpe deflacionado ausente ou abaixo de 0,95
+Vantagem sobre a referência sem suporte no limite inferior do intervalo
+Ao menos um cenário ficou na referência ou abaixo dela
+Out[4]: 
+    fase  acumulado_pp  teste_aa  ordens  deriva
+2      2       2.19322 -0.007691      36       0
+8      8       2.23604 -0.001318      33       0
+12    12       7.01729  0.003839      38       0
+
+Out[5]: 
+    ano  treino_ate   escolha  acumulado_pp
+0  2023  2022-12-30  passo_16       1.36903
+1  2024  2023-12-29  passo_16      -4.44604
+2  2025  2024-12-31  passo_16       3.67467
+
+Sinal Python divergente em 2019-01-30, DSL=False, Python=True
+
+OK 6 células executadas no IPython

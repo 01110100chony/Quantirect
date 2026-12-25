@@ -1,0 +1,1212 @@
+{
+  "casos": {
+    "ciclo": {
+      "a": {
+        "lean": "PASSOU",
+        "classe": "HISTORICO_DOCUMENTADO",
+        "linhas_entrada": 1760,
+        "estatistica": "DESCRITIVO",
+        "regra": "15627be6ed861e380d019527bbfe70a308710a1a8b82e78797a035ca8b9dbfdf",
+        "id": "fdfd60ca86b0ea20f899cc322e4e318aba64bc18343dde3e3ad4499538956c2f",
+        "chaves_referencia": [
+          "cdi_cent",
+          "retorno_cdi"
+        ],
+        "nav_final": 19172109,
+        "metricas": 12,
+        "hash_projecao": "be1f4dc641bfa6212e7ffe73b05eaf311c668c4a122d1e1c9fc638d4b82bec1f"
+      },
+      "b": {
+        "lean": "PASSOU",
+        "classe": "HISTORICO_DOCUMENTADO",
+        "linhas_entrada": 2010,
+        "estatistica": "DESCRITIVO",
+        "regra": "15627be6ed861e380d019527bbfe70a308710a1a8b82e78797a035ca8b9dbfdf",
+        "id": "7aabc01973acbb4b0fbde12de0e35285b7eef446e03fee88cff9620be3592bb9",
+        "consulta": "Em 29/11/2019, o patrimônio fechou em R$ 108.067,95. Caixa de R$ 108.067,95, posição de R$ 0,00 e R$ 0,00 a receber. Alvo de 0,00% com taxa observada em 27/11/2019. Venda de 2023-07-01 com fluxo de R$ 64.369,29 e caixa de R$ 108.067,95.",
+        "chaves_referencia": [
+          "retorno_selic",
+          "selic_cent"
+        ],
+        "nav_final": 19172109,
+        "metricas": 12,
+        "hash_projecao": "be1f4dc641bfa6212e7ffe73b05eaf311c668c4a122d1e1c9fc638d4b82bec1f"
+      },
+      "camadas": {
+        "entradas": {
+          "a": 1760,
+          "b": 1760,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "decisoes": {
+          "a": 85,
+          "b": 85,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "tentativas": {
+          "a": 0,
+          "b": 0,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "negocios": {
+          "a": 53,
+          "b": 53,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "eventos": {
+          "a": 0,
+          "b": 0,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "saldos": {
+          "a": 1760,
+          "b": 1760,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "metricas": {
+          "a": 1,
+          "b": 1,
+          "divergentes": 0,
+          "primeira": null
+        }
+      },
+      "coincide": true
+    },
+    "premio": {
+      "a": {
+        "lean": "PASSOU",
+        "classe": "HISTORICO_DOCUMENTADO",
+        "linhas_entrada": 1760,
+        "estatistica": "DESCRITIVO",
+        "regra": "b9db25e73435dc86f935339ed4d31fb054f76c80a3aad06a49d348ab81f52841",
+        "id": "55451be2afb01c1796c9429f0fd7731c2302890bad7d103a405d435de0b6c115",
+        "nav_final": 18569883,
+        "metricas": 12,
+        "hash_projecao": "8ae4a5c0d5d408d4a04e1f2212a8ae380e6e45ee7d8db531c2d63e487d23262e"
+      },
+      "b": {
+        "lean": "PASSOU",
+        "classe": "HISTORICO_DOCUMENTADO",
+        "linhas_entrada": 2010,
+        "estatistica": "DESCRITIVO",
+        "regra": "b9db25e73435dc86f935339ed4d31fb054f76c80a3aad06a49d348ab81f52841",
+        "id": "b15f26644550a7452ca3aa4f02005cb3ff56f5b3f8dfc3ad96e0fe43646cbd1f",
+        "nav_final": 18569883,
+        "metricas": 12,
+        "hash_projecao": "8ae4a5c0d5d408d4a04e1f2212a8ae380e6e45ee7d8db531c2d63e487d23262e"
+      },
+      "camadas": {
+        "entradas": {
+          "a": 1760,
+          "b": 1760,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "decisoes": {
+          "a": 85,
+          "b": 85,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "tentativas": {
+          "a": 0,
+          "b": 0,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "negocios": {
+          "a": 35,
+          "b": 35,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "eventos": {
+          "a": 0,
+          "b": 0,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "saldos": {
+          "a": 1760,
+          "b": 1760,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "metricas": {
+          "a": 1,
+          "b": 1,
+          "divergentes": 0,
+          "primeira": null
+        }
+      },
+      "coincide": true
+    },
+    "contraria": {
+      "a": {
+        "lean": "PASSOU",
+        "classe": "HISTORICO_DOCUMENTADO",
+        "linhas_entrada": 1760,
+        "estatistica": "DESCRITIVO",
+        "regra": "73b4007cc31a7ec84aa13ea0b87e126c62b25d3e2b9b5353640a1db804eeba32",
+        "id": "1ce43cf9a68a1ab534887eb06fcdcb22bb2f2569bdc45e327b15eb3119e16965",
+        "nav_final": 17628672,
+        "metricas": 12,
+        "hash_projecao": "92b5482428258c4cd3a4e0a681d1427d67aac72259e2995e6fc235451c2538f4"
+      },
+      "b": {
+        "lean": "PASSOU",
+        "classe": "HISTORICO_DOCUMENTADO",
+        "linhas_entrada": 2010,
+        "estatistica": "DESCRITIVO",
+        "regra": "73b4007cc31a7ec84aa13ea0b87e126c62b25d3e2b9b5353640a1db804eeba32",
+        "id": "0ca0aeb9d0167f847ef2bcacb5496c11753f54d9512c8dd2cb565ca7034f6a12",
+        "nav_final": 17628672,
+        "metricas": 12,
+        "hash_projecao": "92b5482428258c4cd3a4e0a681d1427d67aac72259e2995e6fc235451c2538f4"
+      },
+      "camadas": {
+        "entradas": {
+          "a": 1760,
+          "b": 1760,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "decisoes": {
+          "a": 177,
+          "b": 177,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "tentativas": {
+          "a": 0,
+          "b": 0,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "negocios": {
+          "a": 105,
+          "b": 105,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "eventos": {
+          "a": 0,
+          "b": 0,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "saldos": {
+          "a": 1760,
+          "b": 1760,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "metricas": {
+          "a": 1,
+          "b": 1,
+          "divergentes": 0,
+          "primeira": null
+        }
+      },
+      "coincide": true
+    },
+    "tesouro": {
+      "a": {
+        "lean": "PASSOU",
+        "classe": "HISTORICO_DOCUMENTADO",
+        "linhas_entrada": 1745,
+        "estatistica": "DESCRITIVO",
+        "regra": "15627be6ed861e380d019527bbfe70a308710a1a8b82e78797a035ca8b9dbfdf",
+        "id": "b116d95d1a904e56641ae401f39fbcfde83f4ed9ff478157f7a4c6b964ff1f54",
+        "nav_final": 16948990,
+        "metricas": 12,
+        "hash_projecao": "84e985e3b5907acf3e86fe78c5c3e6c1bbe8a292c3f780330506738d5010c462"
+      },
+      "b": {
+        "lean": "PASSOU",
+        "classe": "HISTORICO_DOCUMENTADO",
+        "linhas_entrada": 1991,
+        "estatistica": "DESCRITIVO",
+        "regra": "15627be6ed861e380d019527bbfe70a308710a1a8b82e78797a035ca8b9dbfdf",
+        "id": "c3955024c63649ed8fda7ddc594af24e28729229464e1badee37ca1ddeb0a9d1",
+        "nav_final": 16948990,
+        "metricas": 12,
+        "hash_projecao": "84e985e3b5907acf3e86fe78c5c3e6c1bbe8a292c3f780330506738d5010c462"
+      },
+      "camadas": {
+        "entradas": {
+          "a": 1745,
+          "b": 1745,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "decisoes": {
+          "a": 85,
+          "b": 85,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "tentativas": {
+          "a": 0,
+          "b": 0,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "negocios": {
+          "a": 53,
+          "b": 53,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "eventos": {
+          "a": 0,
+          "b": 0,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "saldos": {
+          "a": 1745,
+          "b": 1745,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "metricas": {
+          "a": 1,
+          "b": 1,
+          "divergentes": 0,
+          "primeira": null
+        }
+      },
+      "coincide": true
+    },
+    "momentum": {
+      "a": {
+        "lean": "PASSOU",
+        "classe": "SINTETICO",
+        "linhas_entrada": 320,
+        "estatistica": "DESCRITIVO",
+        "regra": "7a13bb927073ec9605753acfb61a0b459a7dad8243c3ea29e8b9b601e04ebac9",
+        "id": "c69e18b602a14732f66fe55c980cef959a6ec710a83d37a16ab45699dd37dd35",
+        "nav_final": 10815914,
+        "metricas": 15,
+        "hash_projecao": "ee7a73e8a21cac613b7aa2d33dd59c30e7af5446184291fe6ae74660eeb0ea1b"
+      },
+      "b": {
+        "lean": "PASSOU",
+        "classe": "SINTETICO",
+        "linhas_entrada": 320,
+        "estatistica": "INCONCLUSIVO",
+        "regra": "7a13bb927073ec9605753acfb61a0b459a7dad8243c3ea29e8b9b601e04ebac9",
+        "id": "516e4c7daef24c7e71c3c76a58f038eb9a42c5f39c8426abe537c008255eab2b",
+        "nav_final": 10815914,
+        "metricas": 15,
+        "hash_projecao": "ee7a73e8a21cac613b7aa2d33dd59c30e7af5446184291fe6ae74660eeb0ea1b"
+      },
+      "camadas": {
+        "entradas": {
+          "a": 320,
+          "b": 320,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "decisoes": {
+          "a": 15,
+          "b": 15,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "tentativas": {
+          "a": 41,
+          "b": 41,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "negocios": {
+          "a": 41,
+          "b": 41,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "eventos": {
+          "a": 5,
+          "b": 5,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "saldos": {
+          "a": 320,
+          "b": 320,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "metricas": {
+          "a": 1,
+          "b": 1,
+          "divergentes": 0,
+          "primeira": null
+        }
+      },
+      "coincide": true
+    },
+    "qualidade": {
+      "a": {
+        "lean": "PASSOU",
+        "classe": "SINTETICO",
+        "linhas_entrada": 320,
+        "estatistica": "DESCRITIVO",
+        "regra": "00514e7b3f5ccf717e61d58ac7c1810284a44cfedf24ec5a4a91e4e2b7ef3530",
+        "id": "2751258e0f12ac2363325aa186ade3a2aff4c2b6282cb1d8839e19b3b7e20a5d",
+        "nav_final": 9649397,
+        "metricas": 15,
+        "hash_projecao": "3b5e4155812af01f16561eea7dd70f9180fee44a71f7dfc5981cf18144f70e7c"
+      },
+      "b": {
+        "lean": "PASSOU",
+        "classe": "SINTETICO",
+        "linhas_entrada": 320,
+        "estatistica": "INCONCLUSIVO",
+        "regra": "00514e7b3f5ccf717e61d58ac7c1810284a44cfedf24ec5a4a91e4e2b7ef3530",
+        "id": "910518e25b2d80d6893a01c2b5e0cd382fb7528d597f0fe9ff4163eb0a9a7513",
+        "nav_final": 9649397,
+        "metricas": 15,
+        "hash_projecao": "3b5e4155812af01f16561eea7dd70f9180fee44a71f7dfc5981cf18144f70e7c"
+      },
+      "camadas": {
+        "entradas": {
+          "a": 320,
+          "b": 320,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "decisoes": {
+          "a": 65,
+          "b": 65,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "tentativas": {
+          "a": 137,
+          "b": 137,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "negocios": {
+          "a": 132,
+          "b": 132,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "eventos": {
+          "a": 8,
+          "b": 8,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "saldos": {
+          "a": 320,
+          "b": 320,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "metricas": {
+          "a": 1,
+          "b": 1,
+          "divergentes": 0,
+          "primeira": null
+        }
+      },
+      "coincide": true
+    },
+    "reversao": {
+      "a": {
+        "lean": "PASSOU",
+        "classe": "SINTETICO",
+        "linhas_entrada": 320,
+        "estatistica": "DESCRITIVO",
+        "regra": "98cd4b6360adbd733a9c3a41e9db6d7507f986c66d4f2ba1295343fdfc1f78ef",
+        "id": "522992a83eb9e9ada80201d5573729d76ffba35c558ead63837265e0b920aa68",
+        "nav_final": 9837157,
+        "metricas": 15,
+        "hash_projecao": "d620ead0970db06cf97b44c1d1b03117737972864c58432dedc47c65f1c2f010"
+      },
+      "b": {
+        "lean": "PASSOU",
+        "classe": "SINTETICO",
+        "linhas_entrada": 320,
+        "estatistica": "INCONCLUSIVO",
+        "regra": "98cd4b6360adbd733a9c3a41e9db6d7507f986c66d4f2ba1295343fdfc1f78ef",
+        "id": "e8c0cf356f1cffb47cbb46d0b2d2ed932188d1f970998898234f82ccb1f07e92",
+        "nav_final": 9837157,
+        "metricas": 15,
+        "hash_projecao": "d620ead0970db06cf97b44c1d1b03117737972864c58432dedc47c65f1c2f010"
+      },
+      "camadas": {
+        "entradas": {
+          "a": 320,
+          "b": 320,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "decisoes": {
+          "a": 65,
+          "b": 65,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "tentativas": {
+          "a": 139,
+          "b": 139,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "negocios": {
+          "a": 137,
+          "b": 137,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "eventos": {
+          "a": 2,
+          "b": 2,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "saldos": {
+          "a": 320,
+          "b": 320,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "metricas": {
+          "a": 1,
+          "b": 1,
+          "divergentes": 0,
+          "primeira": null
+        }
+      },
+      "coincide": true
+    },
+    "volatilidade": {
+      "a": {
+        "lean": "PASSOU",
+        "classe": "SINTETICO",
+        "linhas_entrada": 320,
+        "estatistica": "DESCRITIVO",
+        "regra": "4ac46d7d529eba10a3947f21e9d3bdf4348e43a2d3f5e29bab9e356c4432e4ba",
+        "id": "e240f652791ad8710deadd2093d67161dd5573456bd59143da7f3ce65d5577d8",
+        "nav_final": 9661978,
+        "metricas": 15,
+        "hash_projecao": "6a0bd084eda35b07fbe533958981e4175863949ed3978c72e035aa75798807ed"
+      },
+      "b": {
+        "lean": "PASSOU",
+        "classe": "SINTETICO",
+        "linhas_entrada": 320,
+        "estatistica": "INCONCLUSIVO",
+        "regra": "4ac46d7d529eba10a3947f21e9d3bdf4348e43a2d3f5e29bab9e356c4432e4ba",
+        "id": "d4897c1fba85ea6bd3e3a72a4cfbfe7d919ba587f5d00133d30057e2506a4167",
+        "nav_final": 9661978,
+        "metricas": 15,
+        "hash_projecao": "6a0bd084eda35b07fbe533958981e4175863949ed3978c72e035aa75798807ed"
+      },
+      "camadas": {
+        "entradas": {
+          "a": 320,
+          "b": 320,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "decisoes": {
+          "a": 65,
+          "b": 65,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "tentativas": {
+          "a": 113,
+          "b": 113,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "negocios": {
+          "a": 110,
+          "b": 110,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "eventos": {
+          "a": 8,
+          "b": 8,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "saldos": {
+          "a": 320,
+          "b": 320,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "metricas": {
+          "a": 1,
+          "b": 1,
+          "divergentes": 0,
+          "primeira": null
+        }
+      },
+      "coincide": true
+    },
+    "filtro_liquidez": {
+      "a": {
+        "lean": "PASSOU",
+        "classe": "SINTETICO",
+        "linhas_entrada": 320,
+        "estatistica": "DESCRITIVO",
+        "regra": "c71461112da2042c7c5bf2a37b8b6bfc7d55fe58c9e70d1140f2f93cacd7a681",
+        "id": "2282b14026b1f8ef9adfbe8df7f8c5dbce91519f6546d885d93b852f9c703cf3",
+        "nav_final": 10140415,
+        "metricas": 15,
+        "hash_projecao": "61a90a5099d10a0672bc6401e595fa41ecff339087ea0c5cd1fd1abf681ea256"
+      },
+      "b": {
+        "lean": "PASSOU",
+        "classe": "SINTETICO",
+        "linhas_entrada": 320,
+        "estatistica": "INCONCLUSIVO",
+        "regra": "c71461112da2042c7c5bf2a37b8b6bfc7d55fe58c9e70d1140f2f93cacd7a681",
+        "id": "f044703b5a0f040e9de910554d256eacc087bd7eb65d383729624d9065936c11",
+        "nav_final": 10140415,
+        "metricas": 15,
+        "hash_projecao": "61a90a5099d10a0672bc6401e595fa41ecff339087ea0c5cd1fd1abf681ea256"
+      },
+      "camadas": {
+        "entradas": {
+          "a": 320,
+          "b": 320,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "decisoes": {
+          "a": 15,
+          "b": 15,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "tentativas": {
+          "a": 52,
+          "b": 52,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "negocios": {
+          "a": 51,
+          "b": 51,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "eventos": {
+          "a": 8,
+          "b": 8,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "saldos": {
+          "a": 320,
+          "b": 320,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "metricas": {
+          "a": 1,
+          "b": 1,
+          "divergentes": 0,
+          "primeira": null
+        }
+      },
+      "coincide": true
+    },
+    "ltn_personalizada": {
+      "a": {
+        "lean": "PASSOU",
+        "classe": "HISTORICO_DOCUMENTADO",
+        "linhas_entrada": 1760,
+        "estatistica": "DESCRITIVO",
+        "regra": "4e14d6ac8cb3827de17f0cf952ced73af11ebccc46c390f34cdf3ab7530c0b2a",
+        "id": "40c9aa554f663c9ca11b1dacf4e0e2172d7f2c9b576c41ed2653b1178db95191",
+        "nav_final": 19031317,
+        "metricas": 12,
+        "hash_projecao": "135ec6690aa471bc74258908e03136a0b45f6d32a7bac4582ea9cec5fb9728f0"
+      },
+      "b": {
+        "lean": "PASSOU",
+        "classe": "HISTORICO_DOCUMENTADO",
+        "linhas_entrada": 2010,
+        "estatistica": "DESCRITIVO",
+        "regra": "4e14d6ac8cb3827de17f0cf952ced73af11ebccc46c390f34cdf3ab7530c0b2a",
+        "id": "0ea017d21228608b354fe1b4c178152949f8f4036bd44fd75923420329a5dfed",
+        "nav_final": 19031317,
+        "metricas": 12,
+        "hash_projecao": "135ec6690aa471bc74258908e03136a0b45f6d32a7bac4582ea9cec5fb9728f0"
+      },
+      "camadas": {
+        "entradas": {
+          "a": 1760,
+          "b": 1760,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "decisoes": {
+          "a": 85,
+          "b": 85,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "tentativas": {
+          "a": 0,
+          "b": 0,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "negocios": {
+          "a": 42,
+          "b": 42,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "eventos": {
+          "a": 0,
+          "b": 0,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "saldos": {
+          "a": 1760,
+          "b": 1760,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "metricas": {
+          "a": 1,
+          "b": 1,
+          "divergentes": 0,
+          "primeira": null
+        }
+      },
+      "coincide": true
+    },
+    "itr": {
+      "a": {
+        "lean": "PASSOU",
+        "classe": "LOCAL_DESCONHECIDO",
+        "linhas_entrada": 6,
+        "estatistica": "INCONCLUSIVO",
+        "regra": "bc458b039f3f0db4d5368367d5cdbcab8423d590700c748f6efa5218b0c6a3a4",
+        "id": "5ad7da1e71166ccebd0b73eea0143cc64843889e10968a95a21163dc235ddd23",
+        "nav_final": 10050000,
+        "metricas": 15,
+        "hash_projecao": "ce7af324d7b103229938b809179b692b0f64cc7b0a619ebfedd31a57ec739b2c"
+      },
+      "b": {
+        "lean": "PASSOU",
+        "classe": "MISTO",
+        "linhas_entrada": 8,
+        "estatistica": "INCONCLUSIVO",
+        "regra": "bc458b039f3f0db4d5368367d5cdbcab8423d590700c748f6efa5218b0c6a3a4",
+        "id": "47c15699c4f9173cacf26d6e1d865cf3429db3de94118ca258757d8d9675a442",
+        "nav_final": 10050000,
+        "metricas": 15,
+        "hash_projecao": "ce7af324d7b103229938b809179b692b0f64cc7b0a619ebfedd31a57ec739b2c"
+      },
+      "camadas": {
+        "entradas": {
+          "a": 6,
+          "b": 6,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "decisoes": {
+          "a": 6,
+          "b": 6,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "tentativas": {
+          "a": 2,
+          "b": 2,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "negocios": {
+          "a": 2,
+          "b": 2,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "eventos": {
+          "a": 2,
+          "b": 2,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "saldos": {
+          "a": 6,
+          "b": 6,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "metricas": {
+          "a": 1,
+          "b": 1,
+          "divergentes": 0,
+          "primeira": null
+        }
+      },
+      "coincide": true
+    },
+    "filtrada": {
+      "a": {
+        "lean": "RECONTAGEM_PYTHON",
+        "classe": "CENARIO",
+        "linhas_entrada": 1746,
+        "estatistica": "FORA_DO_ESCOPO",
+        "regra": "15627be6ed861e380d019527bbfe70a308710a1a8b82e78797a035ca8b9dbfdf",
+        "nav_final": 18097092,
+        "metricas": 12,
+        "hash_projecao": "37881cb88778ebd85ef5bc900d035978e908a8b6e863965d58207a4fa32caeb2"
+      },
+      "b": {
+        "lean": "PASSOU",
+        "classe": "HISTORICO_DOCUMENTADO",
+        "linhas_entrada": 1996,
+        "estatistica": "DESCRITIVO",
+        "regra": "15627be6ed861e380d019527bbfe70a308710a1a8b82e78797a035ca8b9dbfdf",
+        "id": "37d257d5bc86a213fd5f3dfb3a694909f8cd9064848f12f9ba9e112545016762",
+        "nav_final": 18097092,
+        "metricas": 12,
+        "hash_projecao": "37881cb88778ebd85ef5bc900d035978e908a8b6e863965d58207a4fa32caeb2"
+      },
+      "camadas": {
+        "entradas": {
+          "a": 1746,
+          "b": 1746,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "decisoes": {
+          "a": 85,
+          "b": 85,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "tentativas": {
+          "a": 0,
+          "b": 0,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "negocios": {
+          "a": 53,
+          "b": 53,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "eventos": {
+          "a": 0,
+          "b": 0,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "saldos": {
+          "a": 1746,
+          "b": 1746,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "metricas": {
+          "a": 1,
+          "b": 1,
+          "divergentes": 0,
+          "primeira": null
+        }
+      },
+      "coincide": true
+    },
+    "piloto": {
+      "a": {
+        "lean": "PASSOU",
+        "classe": "HISTORICO_DOCUMENTADO",
+        "linhas_entrada": 21,
+        "estatistica": "INCONCLUSIVO",
+        "regra": "b37dfe0883d9ba3d1d771b29a17be8423dfc6dbce615dbf47fd506cbd2e17e51",
+        "id": "8fe6cfe893ae4c1ac9d2d8a4a71eb3770996c2f365b25c48e841fa465d5d5857",
+        "nav_final": 9754443,
+        "metricas": 15,
+        "hash_projecao": "36b382995bfc7450fda4f3055725df224641999fe3dfd4e3b2d112fcbf0b3cdc"
+      },
+      "b": {
+        "lean": "PASSOU",
+        "classe": "HISTORICO_DOCUMENTADO",
+        "linhas_entrada": 34,
+        "estatistica": "INCONCLUSIVO",
+        "regra": "b37dfe0883d9ba3d1d771b29a17be8423dfc6dbce615dbf47fd506cbd2e17e51",
+        "id": "e2d8dc155dbb483e2a4a761850f14f377498f9a847ae5ab6799422b7abfc47c1",
+        "nav_final": 9754443,
+        "metricas": 15,
+        "hash_projecao": "36b382995bfc7450fda4f3055725df224641999fe3dfd4e3b2d112fcbf0b3cdc"
+      },
+      "camadas": {
+        "entradas": {
+          "a": 21,
+          "b": 21,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "decisoes": {
+          "a": 21,
+          "b": 21,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "tentativas": {
+          "a": 28,
+          "b": 28,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "negocios": {
+          "a": 26,
+          "b": 26,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "eventos": {
+          "a": 0,
+          "b": 0,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "saldos": {
+          "a": 21,
+          "b": 21,
+          "divergentes": 0,
+          "primeira": null
+        },
+        "metricas": {
+          "a": 1,
+          "b": 1,
+          "divergentes": 0,
+          "primeira": null
+        }
+      },
+      "coincide": true
+    }
+  },
+  "janela_curta": [
+    {
+      "sessoes": 7,
+      "parecer": "RETER",
+      "estatistica": "INCONCLUSIVO"
+    },
+    "Calendário sem cobertura ou aquecimento"
+  ],
+  "negativos": {
+    "centavo": {
+      "a": 320,
+      "b": 320,
+      "divergentes": 1,
+      "primeira": {
+        "indice": 319,
+        "dia": "2025-03-24",
+        "campos": [
+          "nav_cent"
+        ]
+      }
+    },
+    "volatilidade": {
+      "a": 1,
+      "b": 1,
+      "divergentes": 1,
+      "primeira": {
+        "indice": 0,
+        "dia": null,
+        "campos": [
+          "volatility_annualized"
+        ]
+      }
+    },
+    "evento": {
+      "a": 5,
+      "b": 6,
+      "divergentes": 1,
+      "primeira": {
+        "indice": 5,
+        "dia": "2025-03-24",
+        "campos": [
+          "linha"
+        ]
+      }
+    }
+  },
+  "pedidos": [
+    {
+      "pedido": "Teste Ciclo em LTNs contra o CDI e compare os calendários.",
+      "a": {
+        "estado": "COMPILADA",
+        "codigo": "estrategia Ciclo\nativo PREFIXADO_LONGO\nquando taxa < media(42) e queda(21) >= 10pb\nalocar 60%\nlimite 70%\na_cada 21\natraso 2\ncusto 2pb\n",
+        "perfil": "ltn"
+      },
+      "b": {
+        "estado": "ESCLARECER",
+        "codigo": null,
+        "perfil": null
+      }
+    },
+    {
+      "pedido": "Aplique 40% em LTNs quando a taxa for de pelo menos 12%, com limite de 50%, a cada 21 pregões, atraso de 2 e custo de 4 pb.",
+      "a": {
+        "estado": "COMPILADA",
+        "codigo": "estrategia JurosBR\nativo PREFIXADO_LONGO\nquando taxa >= 1200pb\nalocar 40%\nlimite 50%\na_cada 21\natraso 2\ncusto 4pb",
+        "perfil": "ltn"
+      },
+      "b": {
+        "estado": "COMPILADA",
+        "codigo": "estrategia Premio\nativo PREFIXADO_LONGO\nquando taxa >= 1200pb\nalocar 40%\nlimite 50%\na_cada 21\natraso 2\ncusto 4pb\n",
+        "perfil": "ltn"
+      }
+    },
+    {
+      "pedido": "Escolha 3 ações por maior momentum de 20 pregões, com liquidez de 5 pregões maior ou igual a 1000000 e momentum de 20 pregões acima de 0%, rebalanceamento mensal e limite de 35% por ação.",
+      "a": {
+        "estado": "COMPILADA",
+        "codigo": "strategy IdeiaBR {\n    universe B3;\n    rebalance monthly;\n    where liquidity(5) >= 1000000 and momentum(20) > 0%;\n    rank momentum(20) desc;\n    top 3;\n    weight equal;\n    cap 35%;\n    execution next_open;\n    fee 2 bps;\n    slippage 5 bps;\n    lot 100;\n    cash 100000;\n}\n",
+        "perfil": "acoes"
+      },
+      "b": {
+        "estado": "COMPILADA",
+        "codigo": "strategy IdeiaBR {\n    universe B3;\n    rebalance monthly;\n    where liquidity(5) >= 1000000 and momentum(20) > 0%;\n    rank momentum(20) desc;\n    top 3;\n    weight equal;\n    cap 35%;\n    execution next_open;\n    fee 2 bps;\n    slippage 5 bps;\n    lot 100;\n    cash 100000;\n}\n",
+        "perfil": "acoes"
+      }
+    },
+    {
+      "pedido": "Confira a ordem de 40% com abertura a R$ 12.",
+      "a": {
+        "estado": "COMPILADA",
+        "codigo": "strategy Abertura {\n  universe B3;\n  rebalance monthly;\n  where true;\n  rank close asc;\n  top 1;\n  weight equal;\n  cap 40%;\n  execution next_open;\n  fee 0 bps;\n  slippage 0 bps;\n  lot 100;\n  cash 100000;\n}\n",
+        "perfil": "abertura"
+      },
+      "b": {
+        "estado": "ESCLARECER",
+        "codigo": null,
+        "perfil": null
+      }
+    },
+    {
+      "pedido": "Teste as 3 ações de menor volatilidade em 20 pregões, com lucro positivo, todo mês.",
+      "a": {
+        "estado": "COMPILADA",
+        "codigo": "strategy IdeiaBR {\n    universe B3;\n    rebalance monthly;\n    where profit > 0;\n    rank volatility(20) asc;\n    top 3;\n    weight equal;\n    cap 40%;\n    execution next_open;\n    fee 2 bps;\n    slippage 5 bps;\n    lot 100;\n    cash 100000;\n}\n",
+        "perfil": "acoes"
+      },
+      "b": {
+        "estado": "COMPILADA",
+        "codigo": "strategy IdeiaBR {\n  universe B3;\n  rebalance monthly;\n  where profit > 0;\n  rank volatility(20) asc;\n  top 3;\n  weight equal;\n  cap 35%;\n  execution next_open;\n  fee 2 bps;\n  slippage 5 bps;\n  lot 100;\n  cash 100000;\n}\n",
+        "perfil": "acoes"
+      }
+    },
+    {
+      "pedido": "Teste Ciclo em LTN com alvo de 60% e limite de 70%.",
+      "a": {
+        "estado": "RECUSADA",
+        "motivo": "Preciso de peso, taxa, limite e frequência. Exemplo — Aplique 40% em LTNs quando a taxa for de pelo menos 12%, com limite de 50%, a cada 21 pregões, atraso de 2 e custo de 4 pb."
+      },
+      "b": {
+        "estado": "COMPILADA",
+        "codigo": "estrategia Ciclo\nativo PREFIXADO_LONGO\nquando taxa < media(42) e queda(21) >= 10pb\nalocar 60%\nlimite 70%\na_cada 21\natraso 2\ncusto 2pb\n",
+        "perfil": "ltn"
+      }
+    },
+    {
+      "pedido": "Simule LTN com taxa de pelo menos 12%, aloque 40% a cada 21 pregões.",
+      "a": {
+        "estado": "RECUSADA",
+        "motivo": "Preciso de peso, taxa, limite e frequência. Exemplo — Aplique 40% em LTNs quando a taxa for de pelo menos 12%, com limite de 50%, a cada 21 pregões, atraso de 2 e custo de 4 pb."
+      },
+      "b": {
+        "estado": "COMPILADA",
+        "codigo": "estrategia Premio\nativo PREFIXADO_LONGO\nquando taxa >= 1200pb\nalocar 40%\nlimite 50%\na_cada 21\natraso 2\ncusto 4pb\n",
+        "perfil": "ltn"
+      }
+    },
+    {
+      "pedido": "Teste Contrária em LTN com custo de 3 pb.",
+      "a": {
+        "estado": "RECUSADA",
+        "motivo": "Preciso de peso, taxa, limite e frequência. Exemplo — Aplique 40% em LTNs quando a taxa for de pelo menos 12%, com limite de 50%, a cada 21 pregões, atraso de 2 e custo de 4 pb."
+      },
+      "b": {
+        "estado": "COMPILADA",
+        "codigo": "estrategia Contraria\nativo PREFIXADO_LONGO\nquando alta(42) >= 65pb ou taxa > media(126)\nalocar 35%\nlimite 45%\na_cada 10\natraso 3\ncusto 3pb\n",
+        "perfil": "ltn"
+      }
+    },
+    {
+      "pedido": "Teste Ciclo no Tesouro Direto.",
+      "a": {
+        "estado": "COMPILADA",
+        "codigo": "estrategia Ciclo\nativo PREFIXADO_LONGO\nquando taxa < media(42) e queda(21) >= 10pb\nalocar 60%\nlimite 70%\na_cada 21\natraso 2\ncusto 2pb\n",
+        "perfil": "tesouro"
+      },
+      "b": {
+        "estado": "COMPILADA",
+        "codigo": "estrategia Ciclo\nativo PREFIXADO_LONGO\nquando taxa < media(42) e queda(21) >= 10pb\nalocar 60%\nlimite 70%\na_cada 21\natraso 2\ncusto 2pb\n",
+        "perfil": "tesouro"
+      }
+    },
+    {
+      "pedido": "Teste Momentum em ações com janela de 20 pregões.",
+      "a": {
+        "estado": "RECUSADA",
+        "motivo": "Não reconheci uma regra completa. Experimente “Teste as 3 ações de menor volatilidade em 20 pregões, com lucro positivo, todo mês.” ou selecione um exemplo. Para outra lógica, use o editor da DSL."
+      },
+      "b": {
+        "estado": "COMPILADA",
+        "codigo": "strategy MomentumBR {\n  universe B3;\n  rebalance monthly;\n  where (liquidity(5) >= 1000000 and momentum(20) > 0%);\n  rank momentum(20) desc;\n  top 3;\n  weight equal;\n  cap 35%;\n  execution next_open;\n  fee 2 bps;\n  slippage 5 bps;\n  lot 100;\n  cash 100000;\n}\n",
+        "perfil": "acoes"
+      }
+    },
+    {
+      "pedido": "Teste Qualidade em ações com ROE mínimo de 8%.",
+      "a": {
+        "estado": "RECUSADA",
+        "motivo": "Não reconheci uma regra completa. Experimente “Teste as 3 ações de menor volatilidade em 20 pregões, com lucro positivo, todo mês.” ou selecione um exemplo. Para outra lógica, use o editor da DSL."
+      },
+      "b": {
+        "estado": "COMPILADA",
+        "codigo": "strategy QualidadeBR {\n  universe B3;\n  rebalance weekly;\n  where ((profit > 0 and roe >= 8%) and close >= sma(10));\n  rank lag(roe, 1) desc;\n  top 4;\n  weight equal;\n  cap 30%;\n  execution next_open;\n  fee 3 bps;\n  slippage 8 bps;\n  lot 100;\n  cash 100000;\n}\n",
+        "perfil": "acoes"
+      }
+    },
+    {
+      "pedido": "Teste Reversão em ações com rebalanceamento semanal.",
+      "a": {
+        "estado": "RECUSADA",
+        "motivo": "Não reconheci uma regra completa. Experimente “Teste as 3 ações de menor volatilidade em 20 pregões, com lucro positivo, todo mês.” ou selecione um exemplo. Para outra lógica, use o editor da DSL."
+      },
+      "b": {
+        "estado": "COMPILADA",
+        "codigo": "strategy ReversaoBR {\n  universe B3;\n  rebalance weekly;\n  where (not (momentum(10) >= 0%) and close > 5);\n  rank momentum(10) asc;\n  top 2;\n  weight equal;\n  cap 45%;\n  execution next_open;\n  fee 2 bps;\n  slippage 6 bps;\n  lot 100;\n  cash 100000;\n}\n",
+        "perfil": "acoes"
+      }
+    },
+    {
+      "pedido": "Teste Volatilidade em ações, top 3 e limite de 40%.",
+      "a": {
+        "estado": "RECUSADA",
+        "motivo": "Não reconheci uma regra completa. Experimente “Teste as 3 ações de menor volatilidade em 20 pregões, com lucro positivo, todo mês.” ou selecione um exemplo. Para outra lógica, use o editor da DSL."
+      },
+      "b": {
+        "estado": "COMPILADA",
+        "codigo": "strategy VolatilidadeBR {\n  universe B3;\n  rebalance weekly;\n  where (profit > 0 and volatility(10) < 5%);\n  rank volatility(20) asc;\n  top 3;\n  weight equal;\n  cap 40%;\n  execution next_open;\n  fee 2 bps;\n  slippage 5 bps;\n  lot 100;\n  cash 100000;\n}\n",
+        "perfil": "acoes"
+      }
+    },
+    {
+      "pedido": "Escolha 3 ações por maior momentum de 20 pregões, com liquidez de 5 pregões acima de 1000000, rebalanceamento mensal e limite de 35% por ação.",
+      "a": {
+        "estado": "COMPILADA",
+        "codigo": "strategy IdeiaBR {\n    universe B3;\n    rebalance monthly;\n    where liquidity(5) > 1000000;\n    rank momentum(20) desc;\n    top 3;\n    weight equal;\n    cap 35%;\n    execution next_open;\n    fee 2 bps;\n    slippage 5 bps;\n    lot 100;\n    cash 100000;\n}\n",
+        "perfil": "acoes"
+      },
+      "b": {
+        "estado": "COMPILADA",
+        "codigo": "strategy IdeiaBR {\n    universe B3;\n    rebalance monthly;\n    where liquidity(5) > 1000000;\n    rank momentum(20) desc;\n    top 3;\n    weight equal;\n    cap 35%;\n    execution next_open;\n    fee 2 bps;\n    slippage 5 bps;\n    lot 100;\n    cash 100000;\n}\n",
+        "perfil": "acoes"
+      }
+    },
+    {
+      "pedido": "Teste LTN se a taxa estiver abaixo da média de 42 pregões e cair 20 pb em 21 pregões. Aloque 35% com custo de 4 pb.",
+      "a": {
+        "estado": "RECUSADA",
+        "motivo": "Preciso de peso, taxa, limite e frequência. Exemplo — Aplique 40% em LTNs quando a taxa for de pelo menos 12%, com limite de 50%, a cada 21 pregões, atraso de 2 e custo de 4 pb."
+      },
+      "b": {
+        "estado": "COMPILADA",
+        "codigo": "estrategia Hipotese\nativo PREFIXADO_LONGO\nquando taxa < media(42) e queda(21) >= 20pb\nalocar 35%\nlimite 50%\na_cada 21\natraso 2\ncusto 4pb\n",
+        "perfil": "ltn"
+      }
+    },
+    {
+      "pedido": "Explore o caso ITR da CVM com lucro trimestral acima de 400 milhões.",
+      "a": {
+        "estado": "RECUSADA",
+        "motivo": "Não reconheci uma regra completa. Experimente “Teste as 3 ações de menor volatilidade em 20 pregões, com lucro positivo, todo mês.” ou selecione um exemplo. Para outra lógica, use o editor da DSL."
+      },
+      "b": {
+        "estado": "COMPILADA",
+        "codigo": "strategy DocumentoCVM {\n  universe B3;\n  rebalance daily;\n  where profit > 400000000;\n  rank profit desc;\n  top 1;\n  weight equal;\n  cap 50%;\n  execution next_open;\n  fee 0 bps;\n  slippage 0 bps;\n  lot 100;\n  cash 100000;\n}\n",
+        "perfil": "documento"
+      }
+    }
+  ],
+  "arquivos": {
+    "a": [
+      "CrivoQuant-0.3.0.zip",
+      "55ef4506f9366c11d148b3f512194f3b20bf576e56b4dcc3a266336b15a26650"
+    ],
+    "b": [
+      "Crivo_Quant_BR_0.3.0.zip",
+      "bc320609e40edca4635b3de3671f523f6c4f0648c99c4bc2a286f8ffeb19fd88"
+    ]
+  },
+  "diferencas": {
+    "QuantB3": {
+      "total": 90,
+      "identicos": 90,
+      "diferentes": []
+    },
+    "Crivo": {
+      "total": 198,
+      "identicos": 169,
+      "diferentes": [
+        "SHA256SUMS",
+        "crivo/agentes.py",
+        "crivo/auditoria.py",
+        "crivo/dados.py",
+        "crivo/formal.py",
+        "crivo/mercado.py",
+        "crivo/motor.py",
+        "crivo/sdk.py",
+        "demo/Crivo_Lab.html",
+        "evidence/ciclo/hashes.json",
+        "evidence/ciclo/parecer.json",
+        "evidence/contraria/hashes.json",
+        "evidence/contraria/parecer.json",
+        "evidence/ia/2/hashes.json",
+        "evidence/ia/2/parecer.json",
+        "evidence/ia/3/hashes.json",
+        "evidence/ia/3/parecer.json",
+        "evidence/premio/hashes.json",
+        "evidence/premio/parecer.json",
+        "evidence/python/comparado/hashes.json",
+        "evidence/python/comparado/parecer.json",
+        "evidence/python/externo/hashes.json",
+        "evidence/python/externo/parecer.json",
+        "evidence/secundario/ciclo/hashes.json",
+        "evidence/secundario/ciclo/parecer.json",
+        "evidence/secundario/contraria/hashes.json",
+        "evidence/secundario/contraria/parecer.json",
+        "evidence/secundario/premio/hashes.json",
+        "evidence/secundario/premio/parecer.json"
+      ]
+    }
+  },
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "lean_solicitado": true,
+  "piloto": "REEXECUTADO",
+  "contrato": "comparacao/0.1"
+}

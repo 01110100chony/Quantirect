@@ -1,0 +1,15 @@
+strategy QualidadeBR {
+  universe B3;
+  rebalance weekly;
+  where (profit > 0 and roe >= 8%)
+    and close >= sma(10);
+  rank lag(roe, 1) desc;
+  top 4;
+  weight equal;
+  cap 30%;
+  execution next_open;
+  fee 3 bps;
+  slippage 8 bps;
+  lot 100;
+  cash 100000;
+}

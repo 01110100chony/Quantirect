@@ -1,0 +1,13 @@
+{
+  "limite": 100,
+  "eventos": [
+    ["reservar", 70],
+    ["executar", 30],
+    ["reservar", 50],
+    ["cancelar", 20],
+    ["vender", 35],
+    ["vender", 10],
+    ["reservar", 60],
+    ["executar", 80]
+  ]
+}

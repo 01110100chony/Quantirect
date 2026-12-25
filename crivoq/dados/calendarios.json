@@ -1,0 +1,255 @@
+{
+  "removidas": [
+    "2019-11-20",
+    "2019-12-24",
+    "2019-12-31",
+    "2020-12-24",
+    "2020-12-31",
+    "2021-01-25",
+    "2021-07-09",
+    "2021-12-24",
+    "2021-12-31",
+    "2022-12-30",
+    "2023-12-29",
+    "2024-12-24",
+    "2024-12-31",
+    "2025-12-24"
+  ],
+  "experimentos": {
+    "ciclo": {
+      "grades": {
+        "base": {
+          "excesso_cent": 872028,
+          "excesso_pp": 8.72028,
+          "negocios": 53,
+          "fim_cent": 19172109,
+          "cdi_cent": 18300081
+        },
+        "agenda": {
+          "excesso_cent": -202989,
+          "excesso_pp": -2.02989,
+          "negocios": 53,
+          "fim_cent": 18097092,
+          "cdi_cent": 18300081
+        },
+        "sinal": {
+          "excesso_cent": 879875,
+          "excesso_pp": 8.79875,
+          "negocios": 51,
+          "fim_cent": 19179956,
+          "cdi_cent": 18300081
+        },
+        "ambos": {
+          "excesso_cent": -202989,
+          "excesso_pp": -2.02989,
+          "negocios": 53,
+          "fim_cent": 18097092,
+          "cdi_cent": 18300081
+        }
+      },
+      "ordens_agenda_iguais_a_ambos": true,
+      "estados_agenda_iguais_a_ambos": true,
+      "diferenca_cent": -1075017,
+      "efeito_agenda_sozinha_cent": -1075017,
+      "efeito_sinal_sozinho_cent": 7847,
+      "interacao_cent": -7847,
+      "sessoes_comuns": 1746,
+      "primeira_entrada": "2019-11-20",
+      "primeira_agenda": {
+        "dia": "2019-11-29",
+        "original": true,
+        "filtrado": null
+      },
+      "primeira_ordem": {
+        "dia": "2019-11-29",
+        "original": [
+          {
+            "dia": "2019-11-29",
+            "vencimento": "2023-07-01",
+            "q": -7975,
+            "pu": 80730,
+            "fluxo": 6436929,
+            "tarifa": 1288,
+            "spread": 0,
+            "caixa": 10806795
+          }
+        ],
+        "filtrado": null
+      },
+      "primeiro_nav_comum": {
+        "dia": "2019-11-29",
+        "original": 10806795,
+        "filtrado": 10808083
+      },
+      "primeira_decisao_ordinal_diferente": [
+        "2019-11-29",
+        "2019-12-02"
+      ],
+      "mudancas_de_alvo_mesma_agenda": 1,
+      "hash_calendario_base": "1dd65a2fa500c87bfd1a1ecb1538afef51c857eb7acc32f99af519ac7dea335e",
+      "hash_calendario_filtrado": "04e24618954aabd6025a20531b311463b961849dec878e9929dd39c289ff30e3"
+    },
+    "premio": {
+      "grades": {
+        "base": {
+          "excesso_cent": 269802,
+          "excesso_pp": 2.69802,
+          "negocios": 35,
+          "fim_cent": 18569883,
+          "cdi_cent": 18300081
+        },
+        "agenda": {
+          "excesso_cent": 327564,
+          "excesso_pp": 3.27564,
+          "negocios": 33,
+          "fim_cent": 18627645,
+          "cdi_cent": 18300081
+        },
+        "sinal": {
+          "excesso_cent": 269802,
+          "excesso_pp": 2.69802,
+          "negocios": 35,
+          "fim_cent": 18569883,
+          "cdi_cent": 18300081
+        },
+        "ambos": {
+          "excesso_cent": 327564,
+          "excesso_pp": 3.27564,
+          "negocios": 33,
+          "fim_cent": 18627645,
+          "cdi_cent": 18300081
+        }
+      },
+      "ordens_agenda_iguais_a_ambos": true,
+      "estados_agenda_iguais_a_ambos": true,
+      "diferenca_cent": 57762,
+      "efeito_agenda_sozinha_cent": 57762,
+      "efeito_sinal_sozinho_cent": 0,
+      "interacao_cent": 0,
+      "sessoes_comuns": 1746,
+      "primeira_entrada": "2019-11-20",
+      "primeira_agenda": {
+        "dia": "2019-11-29",
+        "original": true,
+        "filtrado": null
+      },
+      "primeira_ordem": {
+        "dia": "2021-11-04",
+        "original": [
+          {
+            "dia": "2021-11-04",
+            "vencimento": "2025-01-01",
+            "q": 6475,
+            "pu": 69331,
+            "fluxo": -4490979,
+            "tarifa": 1796,
+            "spread": 0,
+            "caixa": 6732850
+          }
+        ],
+        "filtrado": null
+      },
+      "primeiro_nav_comum": {
+        "dia": "2021-11-04",
+        "original": 11222032,
+        "filtrado": 11223829
+      },
+      "primeira_decisao_ordinal_diferente": [
+        "2019-11-29",
+        "2019-12-02"
+      ],
+      "mudancas_de_alvo_mesma_agenda": 0,
+      "hash_calendario_base": "1dd65a2fa500c87bfd1a1ecb1538afef51c857eb7acc32f99af519ac7dea335e",
+      "hash_calendario_filtrado": "04e24618954aabd6025a20531b311463b961849dec878e9929dd39c289ff30e3"
+    },
+    "contraria": {
+      "grades": {
+        "base": {
+          "excesso_cent": -671409,
+          "excesso_pp": -6.71409,
+          "negocios": 105,
+          "fim_cent": 17628672,
+          "cdi_cent": 18300081
+        },
+        "agenda": {
+          "excesso_cent": -761922,
+          "excesso_pp": -7.61922,
+          "negocios": 98,
+          "fim_cent": 17538159,
+          "cdi_cent": 18300081
+        },
+        "sinal": {
+          "excesso_cent": -671409,
+          "excesso_pp": -6.71409,
+          "negocios": 105,
+          "fim_cent": 17628672,
+          "cdi_cent": 18300081
+        },
+        "ambos": {
+          "excesso_cent": -554611,
+          "excesso_pp": -5.54611,
+          "negocios": 101,
+          "fim_cent": 17745470,
+          "cdi_cent": 18300081
+        }
+      },
+      "ordens_agenda_iguais_a_ambos": false,
+      "estados_agenda_iguais_a_ambos": false,
+      "diferenca_cent": 116798,
+      "efeito_agenda_sozinha_cent": -90513,
+      "efeito_sinal_sozinho_cent": 0,
+      "interacao_cent": 207311,
+      "sessoes_comuns": 1746,
+      "primeira_entrada": "2019-11-20",
+      "primeira_agenda": {
+        "dia": "2019-11-28",
+        "original": true,
+        "filtrado": null
+      },
+      "primeira_ordem": {
+        "dia": "2019-12-27",
+        "original": [
+          {
+            "dia": "2019-12-27",
+            "vencimento": "2023-07-01",
+            "q": 4554,
+            "pu": 81256,
+            "fluxo": -3701510,
+            "tarifa": 1111,
+            "spread": 0,
+            "caixa": 6872877
+          }
+        ],
+        "filtrado": null
+      },
+      "primeiro_nav_comum": {
+        "dia": "2019-12-27",
+        "original": 10573275,
+        "filtrado": 10574387
+      },
+      "primeira_decisao_ordinal_diferente": [
+        "2019-11-28",
+        "2019-11-29"
+      ],
+      "mudancas_de_alvo_mesma_agenda": 0,
+      "hash_calendario_base": "1dd65a2fa500c87bfd1a1ecb1538afef51c857eb7acc32f99af519ac7dea335e",
+      "hash_calendario_filtrado": "04e24618954aabd6025a20531b311463b961849dec878e9929dd39c289ff30e3"
+    }
+  },
+  "ciclo_omissao_unica": {
+    "2019-11-20": 11.35502,
+    "2019-12-24": 11.40859,
+    "2019-12-31": 11.40859,
+    "2020-12-24": 11.18513,
+    "2020-12-31": 11.18513,
+    "2021-01-25": 11.23151,
+    "2021-07-09": 11.01556,
+    "2021-12-24": 10.91214,
+    "2021-12-31": 10.91214,
+    "2022-12-30": 10.13733,
+    "2023-12-29": 11.75319,
+    "2024-12-24": 10.68152,
+    "2024-12-31": 10.68152,
+    "2025-12-24": 8.72028
+  }
+}

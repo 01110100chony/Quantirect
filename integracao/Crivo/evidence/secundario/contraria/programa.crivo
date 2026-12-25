@@ -1,0 +1,8 @@
+estrategia Contraria
+ativo PREFIXADO_LONGO
+quando alta(42) >= 65pb ou taxa > media(126)
+alocar 35%
+limite 45%
+a_cada 10
+atraso 3
+custo 3pb

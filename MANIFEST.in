@@ -1,0 +1,8 @@
+include lean-toolchain
+recursive-include integracao *
+recursive-include crivoq/assets *
+recursive-include crivoq/formal *
+recursive-include crivoq/dados *
+global-exclude *.py[cod]
+global-exclude */.lake/*
+prune integracao/QuantB3/formal/.lake

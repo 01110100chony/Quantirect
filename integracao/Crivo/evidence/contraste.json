@@ -1,0 +1,114 @@
+{
+  "base": "d049566edcdc0804173c8659c97a25e5e0d933c52174392c34cb3750f8371ea6",
+  "metodo": "Datas e caixa do Tesouro nos dois lados. Preços, taxas, vencimentos e spread continuam diferentes.",
+  "resultados": {
+    "premio": {
+      "td_pp": 3.06995,
+      "ltn_pareada_pp": 3.18288,
+      "agendas": 85,
+      "alvos_divergentes": 4,
+      "primeiro": {
+        "dia": "2022-04-19",
+        "alvo_td": 0,
+        "alvo_ltn": 4000,
+        "taxa_td": 1196,
+        "taxa_ltn": 1221
+      },
+      "auditor": {
+        "saldos": 1745,
+        "ordens": 33,
+        "agenda": 85,
+        "divergencias": 0
+      },
+      "formal": {
+        "estado": "verificado",
+        "lean": "4.19.0",
+        "teoremas": 15,
+        "escopo": "sinal_dsl_e_execucao",
+        "sessoes": 1745,
+        "ordens": 33,
+        "saldo_cent": 18608286,
+        "replay": 85,
+        "axiomas": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "codigo": "3933acf762a825c78389332b662bd2986e38f55faa5225de1c3fc506764af835",
+        "testemunho": "f229a38cbbe208d21f055c91a3ef86d2e943d93662dec1e8d1b0f2f3432885ee"
+      }
+    },
+    "ciclo": {
+      "td_pp": -13.41008,
+      "ltn_pareada_pp": -2.02878,
+      "agendas": 85,
+      "alvos_divergentes": 5,
+      "primeiro": {
+        "dia": "2019-03-01",
+        "alvo_td": 0,
+        "alvo_ltn": 6000,
+        "taxa_td": 875,
+        "taxa_ltn": 803
+      },
+      "auditor": {
+        "saldos": 1745,
+        "ordens": 53,
+        "agenda": 85,
+        "divergencias": 0
+      },
+      "formal": {
+        "estado": "verificado",
+        "lean": "4.19.0",
+        "teoremas": 15,
+        "escopo": "sinal_dsl_e_execucao",
+        "sessoes": 1745,
+        "ordens": 53,
+        "saldo_cent": 18087120,
+        "replay": 85,
+        "axiomas": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "codigo": "6686026ed3eb61b2ebb7d67bf2438ebbbb5329104e8e00b2e1235d6eeb4627f6",
+        "testemunho": "41ed9c084c7b16af6491bab7e8f3dfc171a6e844a2f794c296076b9dd11fde13"
+      }
+    },
+    "contraria": {
+      "td_pp": -7.67736,
+      "ltn_pareada_pp": -5.54306,
+      "agendas": 176,
+      "alvos_divergentes": 12,
+      "primeiro": {
+        "dia": "2019-07-24",
+        "alvo_td": 0,
+        "alvo_ltn": 3500,
+        "taxa_td": 696,
+        "taxa_ltn": 864
+      },
+      "auditor": {
+        "saldos": 1745,
+        "ordens": 101,
+        "agenda": 176,
+        "divergencias": 0
+      },
+      "formal": {
+        "estado": "verificado",
+        "lean": "4.19.0",
+        "teoremas": 15,
+        "escopo": "sinal_dsl_e_execucao",
+        "sessoes": 1745,
+        "ordens": 101,
+        "saldo_cent": 17735692,
+        "replay": 176,
+        "axiomas": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "codigo": "00c1fcd6fe60e63b1b7ca2cc34087f68b08665648221249c5f300694d3bb9386",
+        "testemunho": "1fe830ebfe9ed28e0c87d23d4cc5074ae1f4af8646884a95f882cc836ca3a5ac"
+      }
+    }
+  }
+}

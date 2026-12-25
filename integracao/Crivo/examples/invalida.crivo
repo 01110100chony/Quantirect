@@ -1,0 +1,8 @@
+estrategia AcessoPrecoce
+ativo PREFIXADO_LONGO
+quando taxa <= 1200pb
+alocar 75%
+limite 80%
+a_cada 1
+atraso 0
+custo 2pb

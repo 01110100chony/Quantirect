@@ -1,0 +1,37 @@
+[
+  {
+    "entrada": "Teste uma queda de taxa em 21 observações, com 40% do patrimônio.",
+    "hash_prompt": "73a6bc8b73e60183c0b283e885508f72c77886fe8ab36dfa53b19e519cddbbf4",
+    "escolha": {
+      "condicao": "acima",
+      "janela": "21",
+      "peso": "40"
+    },
+    "estado": "bloqueado",
+    "conflitos": [
+      "condicao"
+    ]
+  },
+  {
+    "entrada": "A taxa deve estar acima da média de 21 observações. Alocar 40%.",
+    "hash_prompt": "07ad50bf37fdb739594134beb9cc5d94b4e5c63a3c359d04f8a3128e1b45ebcb",
+    "escolha": {
+      "condicao": "acima",
+      "janela": "21",
+      "peso": "40"
+    },
+    "programa": "estrategia PropostaLocal\nativo PREFIXADO_LONGO\nquando taxa > media(21)\nalocar 40%\nlimite 70%\na_cada 21\natraso 2\ncusto 2pb\n",
+    "estado": "rascunho para revisão humana"
+  },
+  {
+    "entrada": "Quando a taxa estiver abaixo da média de 42 dias, alocar 30%.",
+    "hash_prompt": "c19f0e72a407589b61f4a48b3f76cacae11ec78c918db20a2d7cbc80ca3552e6",
+    "escolha": {
+      "condicao": "abaixo",
+      "janela": "42",
+      "peso": "30"
+    },
+    "programa": "estrategia PropostaLocal\nativo PREFIXADO_LONGO\nquando taxa < media(42)\nalocar 30%\nlimite 70%\na_cada 21\natraso 2\ncusto 2pb\n",
+    "estado": "rascunho para revisão humana"
+  }
+]

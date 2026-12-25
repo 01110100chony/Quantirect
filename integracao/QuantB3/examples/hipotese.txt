@@ -1,0 +1,1 @@
+Quero testar as três ações com menor volatilidade de vinte pregões entre as de lucro positivo. Exclua volatilidade de dez pregões igual ou acima de 5%. Rebalanceie a cada semana.

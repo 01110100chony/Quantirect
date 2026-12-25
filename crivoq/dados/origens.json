@@ -1,0 +1,56 @@
+{
+  "data": "2026-12-24",
+  "ambiente": "Linux x86_64, Python 3.12.16, Lean 4.19.0",
+  "crivo_zip_sha256": "83fe3fe039bcfd508cd0e17f23ce9d96ee9d340ac3b2ba97a757480296d72814",
+  "fontes": {
+    "br-2025": {
+      "arquivos_originais": 4,
+      "mesmo_sha256": 3,
+      "mudancas": {
+        "tesouro.csv": {
+          "obtido": "0e328da3868ce24267cbd86ba0c716e0d2f89bd1760d664f86faa0a5013fc611",
+          "anterior": "1f631c7e72a2dd0e353a819a584b21eb6d221b6850280c43021c7b1cdf10e755"
+        }
+      },
+      "normalizados": {
+        "cvm.csv": {
+          "identico": true,
+          "sha256": "f7e15e4c5c61b29981e3e2b2d5109f9cd307166a53e1d5d0cadf4c8673448b57"
+        },
+        "prefixados.csv": {
+          "identico": true,
+          "sha256": "1ef3a18c67633ba020ead7abe85582368dc6ff16c670aeffc3f94c25c6715bc6"
+        },
+        "selic.csv": {
+          "identico": true,
+          "sha256": "a213c2f25b8a52e03c74fb459d5ddd237d4e6eccc4dd8f7e8009a1ff358cfc02"
+        }
+      }
+    },
+    "secundario": {
+      "arquivos_originais": 98,
+      "mesmo_sha256": 98,
+      "mudancas": {},
+      "normalizados": {
+        "juros.csv": {
+          "identico": true,
+          "sha256": "c92fb6dffd986cca9af1c75ee5df43f12d9eb499a56bdedb9119811cbf8cd015"
+        },
+        "titulos.csv.gz": {
+          "identico": true,
+          "sha256": "2226e5cb457680a7e04a531c03c6622c10015e00e7d1ade85f894f91805ca474"
+        }
+      }
+    },
+    "QuantB3": {
+      "origem": "Arquivos locais da execução anterior",
+      "entradas": {
+        "COTAHIST_M052024.ZIP": "f4d29ea46f0b30629539e6b99a35273eb4eddbe7549129e2e3f6e63346e18594",
+        "dfp_cia_aberta_2023.zip": "1764c73cf973f5a5dd9c0849005cc3477c8ebc992936c0f6b7360c245553a58f",
+        "itr_cia_aberta_2024.zip": "e575b8a840ded109ae8e7505d659904103de046b711b14f1ce5ae7abce229336"
+      },
+      "recibo_identico": true,
+      "recibo_sha256": "c58b1d1b94bbea3f37071ab172d7029b0e9fd3417572de8f5a47ab1096d13966"
+    }
+  }
+}

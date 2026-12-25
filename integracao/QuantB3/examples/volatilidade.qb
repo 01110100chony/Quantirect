@@ -1,0 +1,14 @@
+strategy VolatilidadeBR {
+  universe B3;
+  rebalance weekly;
+  where profit > 0 and volatility(10) < 5%;
+  rank volatility(20) asc;
+  top 3;
+  weight equal;
+  cap 40%;
+  execution next_open;
+  fee 2 bps;
+  slippage 5 bps;
+  lot 100;
+  cash 100000;
+}

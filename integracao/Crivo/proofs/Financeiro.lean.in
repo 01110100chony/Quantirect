@@ -1,0 +1,129 @@
+namespace Crivo
+
+/-- Em centavos. 'inflow' já desconta a tarifa de venda. -/
+structure Transfer where
+  outflow : Nat
+  inflow : Nat
+  fee : Nat
+  spread : Nat
+  deriving Inhabited
+
+def ceilDiv (a b : Nat) := (a+b-1) / b
+
+def trade (old next ask bid cost : Nat) : Transfer :=
+  let buy := old < next
+  let gross := if buy then ceilDiv ((next-old)*ask) 100 else (old-next)*bid/100
+  let fee := ceilDiv (gross*cost) 10000
+  if buy then ⟨gross+fee, 0, fee, ceilDiv ((next-old)*(ask-bid)) 100⟩
+  else ⟨0, gross-fee, fee, 0⟩
+
+def balance (cash : Nat) (x : Transfer) := cash + x.inflow - x.outflow
+
+theorem conservation (cash : Nat) (x : Transfer) (h : x.outflow ≤ cash+x.inflow) :
+    balance cash x + x.outflow = cash + x.inflow := by
+  unfold balance
+  omega
+
+def closeLedger : Nat → List Transfer → Option Nat
+  | c, [] => some c
+  | c, x::xs => if x.outflow ≤ c+x.inflow then closeLedger (balance c x) xs else none
+
+theorem ledgerConservation (xs : List Transfer) (c d : Nat)
+    (h : closeLedger c xs = some d) :
+    d + (xs.map Transfer.outflow).sum = c + (xs.map Transfer.inflow).sum := by
+  induction xs generalizing c with
+  | nil => simp [closeLedger] at h; simp [h]
+  | cons x xs ih =>
+    simp only [closeLedger] at h
+    split at h
+    · rename_i ok
+      have hb := conservation c x ok
+      have recEq := ih (balance c x) h
+      simp only [List.map_cons, List.sum_cons]
+      omega
+    · contradiction
+
+structure Budget where
+  cash : Nat
+  held : Nat
+  ask : Nat
+  bid : Nat
+  target : Nat
+  cap : Nat
+  fee : Nat
+
+def Budget.upper (b : Budget) : Nat :=
+  (b.cash + b.held*b.bid/100) * b.target / (100*b.ask)
+
+def Budget.fits (b : Budget) (n : Nat) : Bool :=
+  let x := trade b.held n b.ask b.bid b.fee
+  let pos := n*b.bid/100
+  decide (x.outflow ≤ b.cash+x.inflow ∧ pos*10000 ≤ b.cap*(pos+balance b.cash x))
+
+-- A especificação enumera só a cauda acima do lote declarado. Não reutiliza
+-- a busca binária do motor e não pressupõe monotonicidade dos arredondamentos.
+def exactLot (b : Budget) (q : Nat) : Bool :=
+  decide (q ≤ b.upper) && b.fits q &&
+  (List.range' (q+1) (b.upper-q)).all (fun n => !(b.fits n))
+
+theorem maximalLot (b : Budget) (q : Nat) (h : exactLot b q = true) :
+    q ≤ b.upper ∧ b.fits q = true ∧
+    ∀ n, n ≤ b.upper → b.fits n = true → n ≤ q := by
+  simp only [exactLot, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true] at h
+  refine ⟨h.1.1, h.1.2, ?_⟩
+  intro n h1 h2
+  apply Nat.le_of_not_lt
+  intro hn
+  have mem : n ∈ List.range' (q+1) (b.upper-q) := by
+    apply List.mem_range'.mpr
+    refine ⟨n-q-1, by omega, ?_⟩
+    simp only [Nat.one_mul]
+    omega
+  have bad := h.2 n mem
+  simp [h2] at bad
+
+theorem uniqueLot (b : Budget) (x y : Nat)
+    (hx : exactLot b x = true) (hy : exactLot b y = true) : x = y := by
+  obtain ⟨a,bx,c⟩ := maximalLot b x hx
+  obtain ⟨d,by',f⟩ := maximalLot b y hy
+  exact Nat.le_antisymm (f x a bx) (c y d by')
+
+def accrued (cash : Nat) (rates : Array Nat) :=
+  rates.foldl (fun c j => c + (c*j + 50000000) / 100000000) cash
+
+theorem noFuture (known : Nat → Nat) (lo hi t : Nat)
+    (ok : (List.range' lo (hi+1-lo)).all (fun j => decide (known j < t)) = true) :
+    ∀ j, lo ≤ j → j ≤ hi → known j < t := by
+  intro j a b
+  have mem : j ∈ List.range' lo (hi+1-lo) := by
+    apply List.mem_range'.mpr
+    refine ⟨j-lo, by omega, ?_⟩
+    simp only [Nat.one_mul]
+    omega
+  exact of_decide_eq_true (List.all_eq_true.mp ok j mem)
+
+end Crivo
+
+#print axioms Crivo.conservation
+#print axioms Crivo.ledgerConservation
+#print axioms Crivo.maximalLot
+#print axioms Crivo.uniqueLot
+#print axioms Crivo.noFuture
+
+namespace Crivo
+theorem financedLot (b : Budget) (q : Nat) (ok : exactLot b q = true) :
+    let x := trade b.held q b.ask b.bid b.fee
+    let pos := q*b.bid/100
+    balance b.cash x + x.outflow = b.cash + x.inflow ∧
+    pos*10000 ≤ b.cap*(pos+balance b.cash x) := by
+  have h := (maximalLot b q ok).2.1
+  simp only [Budget.fits, decide_eq_true_eq] at h
+  exact ⟨conservation _ _ h.1, h.2⟩
+
+theorem finalCash (xs : List Transfer) (d : Nat)
+    (h : closeLedger 10000000 xs = some d) :
+    d + (xs.map Transfer.outflow).sum = 10000000 + (xs.map Transfer.inflow).sum :=
+  ledgerConservation xs _ d h
+end Crivo
+#print axioms Crivo.financedLot
+#print axioms Crivo.finalCash

@@ -1,0 +1,168 @@
+{
+  "version": "0.2.0",
+  "data": {
+    "files": [
+      "prices.csv"
+    ],
+    "synthetic": true,
+    "first": "2024-01-02",
+    "last": "2025-03-24",
+    "sessions": 320,
+    "calendar": "observed",
+    "calendar_sha256": "a5dc14cdd96656ca08eddafeb125f54bb6ff9cca1d988b775fbe4a7aaa426cce",
+    "actions_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "actions": 0,
+    "ingest": {
+      "csv_rows": 2513,
+      "calendar_source": "observed",
+      "cash_market_bdi": {},
+      "selected_ignored_bdi": {},
+      "observed_sessions": 320,
+      "empty_sessions": 0,
+      "bars": 2513,
+      "actions": 0
+    },
+    "symbols": 8,
+    "bars": 2513,
+    "filings": 49,
+    "bars_sha256": "ba8c37491a2a83e8b0abc52dd58066b0857d6999467025db628fc65cb4590807",
+    "filings_sha256": "d9e51222cbdc6f20bf0424890f98344aabd923dd11ffd8176959ecdda68eed6c"
+  },
+  "strategy": {
+    "name": "ReversaoBR",
+    "universe": "B3",
+    "rebalance": "weekly",
+    "where": {
+      "op": "and",
+      "left": {
+        "op": "not",
+        "arg": {
+          "op": "ge",
+          "left": {
+            "op": "momentum",
+            "n": 10
+          },
+          "right": {
+            "op": "const",
+            "unit": "ratio",
+            "value": "0"
+          }
+        }
+      },
+      "right": {
+        "op": "gt",
+        "left": {
+          "op": "close"
+        },
+        "right": {
+          "op": "const",
+          "unit": "brl",
+          "value": "5"
+        }
+      }
+    },
+    "rank": {
+      "op": "momentum",
+      "n": 10
+    },
+    "direction": "asc",
+    "top": 2,
+    "weight": "equal",
+    "cap_bps": 4500,
+    "execution": "next_open",
+    "fee_bps": 2,
+    "slippage_bps": 6,
+    "lot": 100,
+    "cash_cents": 10000000
+  },
+  "ast_sha256": "de2da17284fa01c09135ff0b7fef5d4ef0eea66a24e3212f1fb8b0f020efcd1d",
+  "formal": {
+    "status": "checked",
+    "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+    "ast_sha256": "de2da17284fa01c09135ff0b7fef5d4ef0eea66a24e3212f1fb8b0f020efcd1d",
+    "instance_sha256": "5eae1a3ee2f192596240b426b496973abff5cb8fca569cbdea8fcd8c41b8ee42",
+    "model_sha256": "cc0a03ee06ad8a8ec91c45285a61139333637df07df4a7c63f75e63eb7262952",
+    "theorems": [
+      "filter_ok",
+      "ranking_ok",
+      "filings_ok",
+      "filings_rank_ok",
+      "filings_basket_ok",
+      "index_equivalence_ok",
+      "portfolio_ok",
+      "allocation_ok",
+      "weights_ok",
+      "size_ok",
+      "cash_ok"
+    ],
+    "axioms_report": "'Generated.filter_ok' depends on axioms: [propext, Quot.sound]\n'Generated.ranking_ok' depends on axioms: [propext, Quot.sound]\n'Generated.filings_ok' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Generated.filings_rank_ok' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Generated.filings_basket_ok' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Generated.index_equivalence_ok' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Generated.portfolio_ok' depends on axioms: [propext, Quot.sound]\n'Generated.allocation_ok' depends on axioms: [propext, Quot.sound]\n'Generated.weights_ok' depends on axioms: [propext]\n'Generated.size_ok' depends on axioms: [propext, Quot.sound]\n'Generated.cash_ok' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "scope": "Modelo Lean de sinais, filtros, índice de divulgações, alvos e orçamento de compra. A execução do Python é comparada em casos concretos.",
+    "replay": {
+      "status": "matched",
+      "rebalance_count": 65,
+      "nonempty": 61,
+      "clock_checks": 320,
+      "filings_count": 49,
+      "version_checks": 2560,
+      "version_matches": 2488,
+      "quote_checks": 509,
+      "reading_checks": 1018,
+      "signals": [
+        "momentum(10)",
+        "close"
+      ],
+      "versions_sha256": "4b571056f714cb58b114c9238b3ea9ce2017c2ead7010fa052aecd46edd6b5a8",
+      "quotes_sha256": "10410fdf409d79460ade899a3b48b8947efb1410a5d4984518da9aa98b5affc6",
+      "targets_sha256": "f9d08df94be267dcc09321ccf66d9aed738237f0a71d335c2ea75f132f1852d1",
+      "replay_sha256": "c08b91be17526c3411b69c0cc07c9f18e3be1d0cca019f289b263df5a64a8421",
+      "driver_sha256": "1287e58ed949ca4b8c5f6cb49bbe4d6eafd5b38cc37c5bd8f419de688bd5e047",
+      "scope": "Calendário de decisões, cortes, versões, leituras, filtros, notas e alvos recalculados em Lean sobre pregões, cotações e divulgações normalizados."
+    },
+    "settlement": {
+      "status": "matched",
+      "sessions": 320,
+      "plan_checks": 178,
+      "order_checks": 137,
+      "trades": 137,
+      "pending_python": 2,
+      "input_sha256": "27a37a65f04afc00c7f4c3c68253dccaea4d48cb2609110e226cfa370413f390",
+      "model_sha256": "9536a2400ad35824e9545414344aa036a1cece6ffaa479859ca68097109979aa",
+      "output_sha256": "d6fd8d8066d5eb9b9eda323c212fe752af115995dbc1e465314f9c86d8a00929",
+      "scope": "Planos, lotes, preços executados, custos e caixa em Lean. Posições, patrimônio e créditos de eventos em Python."
+    }
+  },
+  "metrics": {
+    "initial_equity_cents": 10000000,
+    "final_equity_cents": 9837157,
+    "total_return": -0.0162843,
+    "max_drawdown": -0.18101048223858718,
+    "volatility_annualized": 0.11637051476833399,
+    "turnover": 54.08114723062414,
+    "fees_cents": 103643,
+    "slippage_cents": 301900,
+    "dividends_cents": 96500,
+    "dividends_paid_cents": 96500,
+    "receivables_cents": 0,
+    "delist_proceeds_cents": 0,
+    "trade_count": 137,
+    "pending_order_count": 2,
+    "stale_days": 0
+  },
+  "warnings": [
+    "2 ordem(ns) do último fechamento sem pregão seguinte na amostra."
+  ],
+  "checks": {
+    "prefix_ok": true,
+    "cutoff": "2024-10-24",
+    "ledger_ok": true,
+    "stress_costs": {
+      "fee_bps": 5,
+      "slippage_bps": 12
+    },
+    "stress_return": -0.0725763,
+    "benchmark_return": -0.0613239,
+    "issues": [
+      "A referência equiponderada teve posições com preços antigos."
+    ]
+  }
+}

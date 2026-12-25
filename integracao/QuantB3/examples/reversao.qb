@@ -1,0 +1,15 @@
+strategy ReversaoBR {
+  universe B3;
+  rebalance weekly;
+  where not (momentum(10) >= 0%)
+    and close > 5;
+  rank momentum(10) asc;
+  top 2;
+  weight equal;
+  cap 45%;
+  execution next_open;
+  fee 2 bps;
+  slippage 6 bps;
+  lot 100;
+  cash 100000;
+}

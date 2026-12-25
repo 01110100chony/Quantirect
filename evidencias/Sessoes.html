@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Quantirect · Auditoria de sessões</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f1;color:#152f30;font:16px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{width:min(1100px,92%);margin:auto}header{background:#103836;color:white}
+header>div,nav,.flex{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+header>div{padding:19px 0}header b{font-size:26px;letter-spacing:-1.3px}header b span{color:#a4e9bb}
+header small{font-size:14px;color:#bbe9d6;padding-left:8px}nav{justify-content:flex-start;gap:2px}
+button,select{font:inherit;border:1px solid #bed1c8;color:inherit;background:#fff;cursor:pointer;padding:8px 14px;border-radius:6px}
+nav button{border:0;background:transparent;color:#cce8e0}nav button[aria-pressed=true]{background:#e1f5de;color:#133433}button:hover,select:hover{box-shadow:inset 0 0 0 2px #49a58d}
+button:focus-visible,select:focus-visible{outline:3px solid #cd9026}
+h1{font:normal clamp(31px,4vw,50px)/1.09 Georgia,serif;letter-spacing:-1px;margin:35px 0 14px}h2{font-size:19px;margin:0}
+p{max-width:84ch;margin:6px 0 18px}label,small,footer,.sub{font-size:14px;color:#496361}
+.sub{margin:0}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}
+.cards div,article{border:1px solid #d8e3dc;background:white;border-radius:11px;padding:19px 22px}
+.cards b{display:block;font-size:clamp(22px,3vw,32px);letter-spacing:-1px;font-weight:600}
+.grid{display:grid;grid-template-columns:1.12fr 1fr;gap:16px;align-items:start}
+article{min-width:0}article+article{margin-top:18px}.grid article+article{margin:0}
+#lista{display:grid;gap:2px;margin-top:12px}.linha{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 10px;width:100%;border:0;border-radius:5px;padding:10px 12px;text-align:left;background:#f8faf7}
+.linha[aria-pressed=true]{background:#e1f1e9;box-shadow:inset 4px 0 #19745a}
+.sim{color:#106244}.nao{color:#965819}.tag{font-size:13px;font-weight:600}
+.grupo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.nota{background:#ebf5ed;border-left:3px solid #1c8163;border-radius:0 7px 7px 0;padding:12px 15px;margin:14px 0}
+.alerta{background:#fff3df;border-color:#ce882a;color:#724211}
+.barra{background:#eff1ed;height:14px;overflow:hidden;border-radius:4px;margin:5px 0 12px}
+.barra i{display:block;height:100%;background:#1a7c68}.barra .acima{background:#c27d2a}
+table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border-bottom:1px solid #e0e7e0;padding:9px 3px;text-align:right}th{font-weight:500;color:#42615a;font-size:14px}
+td:first-child,th:first-child{text-align:left}
+code{overflow-wrap:anywhere;font-size:13px;color:#496661}footer{border-top:1px solid #cbd9d1;margin:30px 0 14px;padding:15px 0}
+select{font-size:15px}#detalhe{position:sticky;top:15px}#exemplo{margin-top:22px}
+[hidden]{display:none!important}
+@media(max-width:780px){.grid,.cards{grid-template-columns:1fr;gap:10px}.cards div{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;gap:10px;flex-wrap:wrap}
+article{padding:16px}.linha{padding:7px 9px;font-size:14px}.tag{font-size:12px}
+#detalhe{position:static}select{max-width:100%}nav button{padding:7px 12px}td,th{font-size:13px;padding:8px 2px}.grupo{grid-template-columns:1fr}
+#lista{max-height:235px;overflow-y:auto}h1{margin-top:25px}}
+</style>
+<header><div><div><b>Quantirect<span>.</span></b><small>0.4.0a2 · Evidências</small></div>
+<nav aria-label="Relatórios"><button id="aba1" aria-pressed="true">Sessões</button><button id="aba2" aria-pressed="false">Tempo do Lean</button></nav></div></header>
+<main>
+<section id="sessoes">
+<h1>Da reserva ao fechamento</h1>
+<p>O que acontece quando a abertura muda o custo de uma compra? Examine a primeira sessão com negócios de cada estudo de ações. O caixa é compartilhado no motor diário e reservado por papel no modelo de ordens.</p>
+<div class="cards">
+<div><small>Sessões de ações</small><b>11</b></div>
+<div><small>Dentro da reserva individual</small><b class="sim">4 de 11</b></div>
+<div><small>Compras com caixa conferido</small><b>24 de 24</b></div>
+</div>
+<div class="grid">
+<article><div class="flex"><h2>Estudos</h2>
+<select id="filtro" aria-label="Filtrar por cobertura"><option value="todos">Todos os estudos</option><option value="COINCIDE">Dentro da reserva</option><option value="FORA_DO_MODELO">Acima da reserva</option></select></div>
+<div id="lista"></div></article>
+<article id="detalhe" aria-live="polite"><div class="flex"><h2 id="nome"></h2><small id="dia"></small></div>
+<div id="situacao" class="nota"></div>
+<p>Quanto cada compra consumiu acima da verba individual</p>
+<div id="gastos"></div>
+<p class="sub">Zero significa que a verba cobriu o custo. As barras usam a mesma escala para todos os estudos.</p>
+<div class="nota">O ensaio separado de caixa comum conferiu os desembolsos e os saldos na ordem dos negócios. A cobertura por reserva continua independente.</div>
+<small>ID do estudo</small><br><code id="ident"></code>
+</article>
+</div>
+<article id="exemplo"><div class="flex"><h2>Uma compra de SIMB3</h2><small>Dois papéis a 35% · 04/03/2024</small></div>
+<p>Em dois35, o preço previsto no corte foi R$ 20,09. O motor comprou 1.700 ações simuladas a R$ 20,04. A marca final de R$ 20,26 elevou o patrimônio sem movimentar o caixa.</p>
+<label>Estado <select id="passo"><option value="0">Reserva no corte</option><option value="1">Compra na abertura</option><option value="2" selected>Marca de fechamento</option></select></label>
+<div class="cards" id="saldos" aria-live="polite"></div>
+<p class="sub">O preço previsto inclui deslizamento. Os horários apenas ordenam as fases do exemplo sintético.</p>
+</article>
+</section>
+<section id="tempos" hidden>
+<h1>O custo de conferir uma sessão</h1>
+<p>Cada lote reuniu três estudos. O modo integral elabora os modelos junto com as instâncias. O reuso compila os dois módulos estáticos uma vez por lote. Ambos verificam cada instância novamente.</p>
+<div class="cards" id="medidas"></div>
+<div class="grid">
+<article>
+<div class="flex"><h2>Lotes medidos</h2><select id="rodada" aria-label="Rodada do ensaio"><option value="1">Rodada 1</option><option value="2">Rodada 2</option></select></div>
+<p id="ordem" class="sub"></p>
+<table><thead><tr><th>Estudo</th><th>Integral</th><th>Reuso</th></tr></thead><tbody id="lote"></tbody></table>
+<div id="diferenca" class="nota"></div>
+<p class="sub">A primeira chamada de cada lote com reuso paga a compilação. A ordem se inverteu entre rodadas. Os relatórios coincidiram em todas as repetições no Windows.</p>
+</article>
+<article><div class="flex"><h2>Fluxo diário completo</h2>
+<select id="estudo" aria-label="Estudo instrumentado"><option value="ciclo">Ciclo</option><option value="momentum">Momentum</option></select></div>
+<p class="sub">Uma execução formal em processo novo por estudo, incluindo recibo e reabertura do ZIP.</p>
+<div id="fases" style="margin-top:18px"></div>
+<p class="sub">Os tempos próprios evitam somar duas vezes as etapas internas. Outras fases Lean incluem verificações nativas sem separação de compilação.</p></article>
+</div>
+<p class="nota alerta">Duas rodadas locais com outras verificações em curso. A diferença observada vale para estes lotes de sessões. O reuso experimental continua opcional e não altera o fluxo diário.</p>
+</section>
+<footer>25/12/2026 · Quantirect · Leitura local sem rede · Nenhuma ordem enviada. Os estudos são simulações de pesquisa.</footer>
+</main>
+<script>
+"use strict";
+const dados={"sessoes":{"momentum":{"instancia":1,"estudo":"27531ca11872ed78c88754ca8a42f8e190e7146dc48b7fb838620f993919bbc3","compras":3,"acima_da_verba_cent":[0,10502,0],"escopo_reserva":"FORA_DO_MODELO","dia":"2024-02-02","id":"d7ee67d30dd5e6b280b3a096734a7b45b6fd5570cf52d7f7c00a5dcd8c08a34d","estado":"FORA_DO_MODELO","motivo":"VERBA_INDIVIDUAL","instrumento":"SIMC3","excesso_cent":10502,"evento":2},"qualidade":{"instancia":2,"estudo":"709e6563f2e5eed914542db43fede2c1bcb22d0b8680db814c78c6507d0da1e1","compras":2,"acima_da_verba_cent":[0,15004],"escopo_reserva":"FORA_DO_MODELO","dia":"2024-01-23","id":"dad630a9d986c758dc331bbd8acb661b8f6d9e4094dfec2b84ff0378110064c0","estado":"FORA_DO_MODELO","motivo":"VERBA_INDIVIDUAL","instrumento":"SIMG3","excesso_cent":15004,"evento":2},"reversao":{"instancia":3,"estudo":"37f24fe10da4ae2d01b63814b49d1204fa2f9794791aa460fcfdc4afbcdd2677","compras":2,"acima_da_verba_cent":[5702,19804],"escopo_reserva":"FORA_DO_MODELO","dia":"2024-01-23","id":"5e4251b7c2426fc1c2f9f09a63a453693a344c6dd7d987f66c0c39cc836b5440","estado":"FORA_DO_MODELO","motivo":"VERBA_INDIVIDUAL","instrumento":"SIMB3","excesso_cent":5702,"evento":1},"volatilidade":{"instancia":4,"estudo":"5caf97783620d39b85d6c9e887fe0e0c30cc1a8a1a3f92d395016299c29bca38","compras":3,"acima_da_verba_cent":[3500,0,14403],"escopo_reserva":"FORA_DO_MODELO","dia":"2024-02-06","id":"2da367897271f053bfbe318ca639d9360224a1237e004b612630ecbdd65f6c29","estado":"FORA_DO_MODELO","motivo":"VERBA_INDIVIDUAL","instrumento":"SIMC3","excesso_cent":3500,"evento":1},"filtro_liquidez":{"instancia":5,"estudo":"625c013e53153fe929203e6c7d9333acc7f91031b3c78567ab2b84b674d3624a","compras":3,"acima_da_verba_cent":[0,10502,0],"escopo_reserva":"FORA_DO_MODELO","dia":"2024-02-02","id":"2f89eb9cb24134dcd167296c84fc865e24e95885d1c9aaabe6344256035ac814","estado":"FORA_DO_MODELO","motivo":"VERBA_INDIVIDUAL","instrumento":"SIMC3","excesso_cent":10502,"evento":2},"itr":{"instancia":6,"estudo":"e30f5dacfd26ea395dfa2689bf1db2a4a5b80f791c95ae4a18f96089e66bc00a","compras":1,"acima_da_verba_cent":[0],"escopo_reserva":"COINCIDE","dia":"2025-08-05","id":"43711c9a1ad7699296bf51067c198e6c4073b209673918e628018ec5d6d2faa4","estado":"COINCIDE","eventos":2,"ciclo":"3f06b689721888d5c506b021e36490b9621cf60b36663df6c61cacf47cebe5a7"},"piloto":{"instancia":7,"estudo":"fc2c48a8cc9922dfb21acf6ca32bf0839b648d22cd44cb89ccbf27b691cb9599","compras":2,"acima_da_verba_cent":[0,0],"escopo_reserva":"COINCIDE","dia":"2024-05-08","id":"0f69c0d92bf599d6a8373cfb9c728ec7dc2ee5c219e6b3ef28ba1f2b59d20352","estado":"COINCIDE","eventos":4,"ciclo":"2ff015a5bae028b0ee65210ec0cf60ac96cddaf7ed1d50c5aa96aa62823ae915"},"dois35":{"instancia":8,"estudo":"416465623246371d5299b5da5516774023bfa23a7824a14a0d0fec2f48fb5958","compras":1,"acima_da_verba_cent":[0],"escopo_reserva":"COINCIDE","dia":"2024-03-04","id":"f94d889a32e033d852a04a803b1468f508b52f142da447ef723fa06320fc0de2","estado":"COINCIDE","eventos":2,"ciclo":"5ff44cbc08cc7fd3f6a8ee83f28e54b614090142b7fc1d88917f268ea40c6d5f"},"dois40":{"instancia":9,"estudo":"b6e1fddf6dee48d2193d01d552efcfbc765b25f04fb3879707f96f40676ffbfb","compras":1,"acima_da_verba_cent":[0],"escopo_reserva":"COINCIDE","dia":"2024-03-04","id":"abb04101c1de0b7ed695a8b6ff8bfe3cdbb62c2e5d0bda7bef07d1a03f353f8b","estado":"COINCIDE","eventos":2,"ciclo":"c4cb8f8e290f6eed0ea751c7b3cc81c2be846bab71ca9cb13899ac43fb8dbd9a"},"oito35":{"instancia":10,"estudo":"4176c32c17bfabe79e1e6e87de54a3f3974ee8a7eadd6aeec89ad7a4a52450d8","compras":3,"acima_da_verba_cent":[10502,0,0],"escopo_reserva":"FORA_DO_MODELO","dia":"2024-02-02","id":"42a57f8ac1cb327cc1ee270327d428114aa2d13824b94f563c875afd8bae995f","estado":"FORA_DO_MODELO","motivo":"VERBA_INDIVIDUAL","instrumento":"SIMC3","excesso_cent":10502,"evento":1},"oito40":{"instancia":11,"estudo":"35c7d3369471dbdf0775b8fb69a77847a6e747f289fb53aec6c0b3ff56df079d","compras":3,"acima_da_verba_cent":[10502,0,0],"escopo_reserva":"FORA_DO_MODELO","dia":"2024-02-02","id":"017405b9c2d8f615f57fd73fa0da096ab70af545349a75bb095b7610e0a64e21","estado":"FORA_DO_MODELO","motivo":"VERBA_INDIVIDUAL","instrumento":"SIMC3","excesso_cent":10502,"evento":1}},"lotes":{"integral":[27693052700,26596758800],"reuso":[14928483500,18530708200]},"medianas":{"integral":27144905750.0,"reuso":16729595850.0},"amostras":[{"rodada":1,"modo":"integral","ordem":1,"caso":"dois35","total_ms":10177.0994,"versao_ms":217.1658,"identidade_ms":0.0,"integral_ms":9312.7886,"compilar_ms":0.0,"reusar_ms":0.0,"conferir_ms":0.0},{"rodada":1,"modo":"integral","ordem":2,"caso":"itr","total_ms":8895.0872,"versao_ms":199.3916,"identidade_ms":0.0,"integral_ms":8562.7827,"compilar_ms":0.0,"reusar_ms":0.0,"conferir_ms":0.0},{"rodada":1,"modo":"integral","ordem":3,"caso":"piloto","total_ms":8620.8661,"versao_ms":174.7901,"identidade_ms":0.0,"integral_ms":8249.5186,"compilar_ms":0.0,"reusar_ms":0.0,"conferir_ms":0.0},{"rodada":1,"modo":"reuso","ordem":1,"caso":"dois35","total_ms":10231.9179,"versao_ms":156.2626,"identidade_ms":1.3637,"integral_ms":0.0,"compilar_ms":7708.0399,"reusar_ms":0.0,"conferir_ms":1738.5438},{"rodada":1,"modo":"reuso","ordem":2,"caso":"itr","total_ms":1934.4395,"versao_ms":205.5588,"identidade_ms":1.5234,"integral_ms":0.0,"compilar_ms":0.0,"reusar_ms":2.3591,"conferir_ms":1528.8817},{"rodada":1,"modo":"reuso","ordem":3,"caso":"piloto","total_ms":2762.1261,"versao_ms":219.2709,"identidade_ms":1.9052,"integral_ms":0.0,"compilar_ms":0.0,"reusar_ms":2.9271,"conferir_ms":1729.0978},{"rodada":2,"modo":"reuso","ordem":1,"caso":"piloto","total_ms":13163.131,"versao_ms":423.8699,"identidade_ms":1.8182,"integral_ms":0.0,"compilar_ms":10301.3901,"reusar_ms":0.0,"conferir_ms":2327.7499},{"rodada":2,"modo":"reuso","ordem":2,"caso":"itr","total_ms":2743.0706,"versao_ms":222.6882,"identidade_ms":2.4249,"integral_ms":0.0,"compilar_ms":0.0,"reusar_ms":3.0347,"conferir_ms":2416.67},{"rodada":2,"modo":"reuso","ordem":3,"caso":"dois35","total_ms":2624.5066,"versao_ms":187.5653,"identidade_ms":1.8361,"integral_ms":0.0,"compilar_ms":0.0,"reusar_ms":2.9656,"conferir_ms":1588.9195},{"rodada":2,"modo":"integral","ordem":1,"caso":"piloto","total_ms":9194.2644,"versao_ms":215.0509,"identidade_ms":0.0,"integral_ms":8856.7917,"compilar_ms":0.0,"reusar_ms":0.0,"conferir_ms":0.0},{"rodada":2,"modo":"integral","ordem":2,"caso":"itr","total_ms":8544.7479,"versao_ms":225.4844,"identidade_ms":0.0,"integral_ms":8229.9633,"compilar_ms":0.0,"reusar_ms":0.0,"conferir_ms":0.0},{"rodada":2,"modo":"integral","ordem":3,"caso":"dois35","total_ms":8857.7465,"versao_ms":183.4984,"identidade_ms":0.0,"integral_ms":8137.9151,"compilar_ms":0.0,"reusar_ms":0.0,"conferir_ms":0.0}],"fases":{"ciclo":{"versao":169549800,"compilar":11994042600,"executar":1526413500,"outras_lean":5401458200,"restante":5849998500},"momentum":{"versao":399160500,"compilar":21689570600,"executar":3071611000,"outras_lean":5294453000,"restante":2713250800}},"agenda":{"envio_ordens":false,"eventos":[{"instrumento":"SIMB3","negocio":1,"ocorrido_em":"2024-03-04T10:00:00-03:00","pu_cent":2004,"q":1700,"seq":1,"tentativa":1,"tipo":"NEGOCIO"},{"instrumento":"SIMB3","ocorrido_em":"2024-03-04T20:00:00-03:00","pu_cent":2026,"seq":2,"tipo":"MARCA"}],"formato":"crivo.ciclo-ordens/1","id":"5ff44cbc08cc7fd3f6a8ee83f28e54b614090142b7fc1d88917f268ea40c6d5f","inicial":{"acima_do_teto":[],"caixa_cent":10000000,"exposicao_cent":{"SIMB3":0},"ganhos_cent":0,"gasto_cent":0,"livre_cent":6584017,"nav_cent":10000000,"negocios":[],"ocorrido_em":"2024-03-01T20:00:00-03:00","papeis":[{"ativa":true,"emissor":"SIMB3","instrumento":"SIMB3","lote":100,"marca_cent":2009,"pos":0,"restante":1700,"tentativa":1,"verba_cent":3415983}],"perdas_cent":0,"reservado_cent":3415983,"seq":0,"tarifas_cent":0},"plano":{"caixa_cent":10000000,"corte_em":"2024-03-01T20:00:00-03:00","pedidos":[{"emissor":"SIMB3","instrumento":"SIMB3","lote":100,"pu_cent":2009,"q":1700,"versao_pu":{"conhecido_em":"2024-03-01T20:00:00-03:00","instrumento":"SIMB3","metrica":"PU","observado_em":"2024-03-01T20:00:00-03:00","pu_cent":2009,"versao":1}}],"tarifa_pb":2,"teto_pb":3500},"prefixos":[{"acima_do_teto":[],"caixa_cent":6592519,"exposicao_cent":{"SIMB3":3415300},"ganhos_cent":8500,"gasto_cent":3407481,"livre_cent":6592519,"nav_cent":10007819,"negocios":[1],"ocorrido_em":"2024-03-04T10:00:00-03:00","papeis":[{"ativa":false,"emissor":"SIMB3","instrumento":"SIMB3","lote":100,"marca_cent":2009,"pos":1700,"restante":0,"tentativa":1,"verba_cent":8502}],"perdas_cent":0,"reservado_cent":0,"seq":1,"tarifas_cent":681},{"acima_do_teto":[],"caixa_cent":6592519,"exposicao_cent":{"SIMB3":3444200},"ganhos_cent":37400,"gasto_cent":3407481,"livre_cent":6592519,"nav_cent":10036719,"negocios":[1],"ocorrido_em":"2024-03-04T20:00:00-03:00","papeis":[{"ativa":false,"emissor":"SIMB3","instrumento":"SIMB3","lote":100,"marca_cent":2026,"pos":1700,"restante":0,"tentativa":1,"verba_cent":8502}],"perdas_cent":0,"reservado_cent":0,"seq":2,"tarifas_cent":681}],"reserva":{"caixa_cent":6584017,"envio_ordens":false,"escopo":"EMISSOR","exposicao_cent":{"SIMB3":3415300},"nav_cent":9999317,"reservas":[{"caixa_cent":6584017,"emissor":"SIMB3","instrumento":"SIMB3","nav_cent":9999317,"q":1700,"seq":1,"solicitada":1700,"tarifa_cent":683}]}}};
+const $=id=>document.getElementById(id);
+const fmt=(n,d=2)=>n.toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d});
+const reais=n=>"R$ "+fmt(n/100), tempo=n=>fmt(n/1e9)+" s";
+const titulos={momentum:"Momentum",qualidade:"Qualidade",reversao:"Reversão",volatilidade:"Volatilidade",filtro_liquidez:"Filtro de liquidez",itr:"ITR",piloto:"Piloto B3 e CVM",dois35:"Dois papéis · 35%",dois40:"Dois papéis · 40%",oito35:"Oito papéis · 35%",oito40:"Oito papéis · 40%"};
+const maior=Math.max(...Object.values(dados.sessoes).flatMap(x=>x.acima_da_verba_cent));
+function criar(tag,txt,classe=""){const e=document.createElement(tag);e.textContent=txt;e.className=classe;return e}
+function cards(id,linhas){$(id).replaceChildren();for(const [k,v] of linhas){const p=criar("div","");p.append(criar("small",k),criar("b",v));$(id).append(p)}}
+function barra(id,rotulo,numero,pct,estilo=""){
+ const cab=criar("div","","flex"),f=criar("div","","barra"),el=criar("i","",estilo);
+ cab.append(criar("span",rotulo),criar("strong",numero));el.style.width=pct+"%";f.append(el);$(id).append(cab,f)
+}
+function aba(primeira){$("aba1").setAttribute("aria-pressed",primeira);$("aba2").setAttribute("aria-pressed",!primeira);$("sessoes").hidden=!primeira;$("tempos").hidden=primeira}
+$("aba1").onclick=()=>aba(true);$("aba2").onclick=()=>aba(false);
+function escolher(k){
+ const x=dados.sessoes[k],ok=x.estado==="COINCIDE";
+ $("nome").textContent=titulos[k];$("dia").textContent=x.dia.split("-").reverse().join("/");
+ $("ident").textContent=x.estudo;
+ $("situacao").className=ok?"nota":"nota alerta";
+ $("situacao").textContent=ok?"O ciclo de compras coincidiu com o motor diário. Lean conferiu a reserva e cada evento em Windows e Linux.":"A compra "+x.evento+" de "+x.instrumento+" excedeu a verba em "+reais(x.excesso_cent)+". A sessão ficou fora do modelo de reserva individual.";
+ $("gastos").replaceChildren();x.acima_da_verba_cent.forEach((v,i)=>barra("gastos","Compra "+(i+1),reais(v),100*v/maior,"acima"));
+ for(const b of $("lista").children)b.setAttribute("aria-pressed",b.dataset.chave===k)
+}
+function listar(){
+ $("lista").replaceChildren();
+ for(const [k,x] of Object.entries(dados.sessoes)){
+  if($("filtro").value!=="todos"&&$("filtro").value!==x.estado)continue;
+  const ok=x.estado==="COINCIDE",b=criar("button","","linha");b.dataset.chave=k;
+  b.append(criar("span",titulos[k]),criar("span",ok?"Dentro da reserva":"Acima da reserva","tag "+(ok?"sim":"nao")));
+  b.onclick=()=>escolher(k);$("lista").append(b)
+ }
+ escolher($("lista").firstChild.dataset.chave)
+}
+function saldos(){const s=[dados.agenda.inicial,...dados.agenda.prefixos][Number($("passo").value)];cards("saldos",[["Caixa livre",reais(s.livre_cent)],["Reservado",reais(s.reservado_cent)],["Patrimônio",reais(s.nav_cent)]])}
+function lote(){
+ const i=Number($("rodada").value)-1,a=dados.amostras.filter(x=>x.rodada===i+1);
+ const v=dados.lotes.integral[i],w=dados.lotes.reuso[i];
+ $("ordem").textContent=i?"Reuso primeiro, depois integral.":"Integral primeiro, depois reuso.";
+ $("lote").replaceChildren();
+ for(const x of a.filter(z=>z.modo==="integral")){
+  const y=a.find(z=>z.caso===x.caso&&z.modo==="reuso"),tr=$("lote").insertRow();
+  for(const t of [titulos[x.caso],tempo(x.total_ms*1e6),tempo(y.total_ms*1e6)])tr.insertCell().textContent=t
+ }
+ $("diferenca").textContent="De "+tempo(v)+" para "+tempo(w)+" no lote. Redução observada de "+fmt((1-w/v)*100,1)+"%."
+}
+function fases(){
+ const f=dados.fases[$("estudo").value], total=Object.values(f).reduce((a,b)=>a+b,0);
+ $("fases").replaceChildren();
+ const nomes={compilar:"Compilação",executar:"Execução",versao:"Consulta de versão",outras_lean:"Outras fases Lean",restante:"Demais etapas"};
+ for(const [k,n] of Object.entries(nomes))barra("fases",n,tempo(f[k]),100*f[k]/total)
+}
+const m=dados.medianas;
+cards("medidas",[["Mediana integral",tempo(m.integral)],["Mediana com reuso",tempo(m.reuso)],["Redução observada",fmt(100*(1-m.reuso/m.integral),1)+"%"]]);
+$("filtro").onchange=listar;$("passo").onchange=saldos;$("rodada").onchange=lote;$("estudo").onchange=fases;
+listar();saldos();lote();fases();
+</script>
+</html>

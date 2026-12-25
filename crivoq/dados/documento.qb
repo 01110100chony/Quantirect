@@ -1,0 +1,14 @@
+strategy DocumentoCVM {
+  universe B3;
+  rebalance daily;
+  where profit > 400000000;
+  rank profit desc;
+  top 1;
+  weight equal;
+  cap 50%;
+  execution next_open;
+  fee 0 bps;
+  slippage 0 bps;
+  lot 100;
+  cash 100000;
+}
