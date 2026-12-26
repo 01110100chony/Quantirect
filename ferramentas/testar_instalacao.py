@@ -1,6 +1,28 @@
 """Instala a roda local em ambiente temporário sem dependências. Nunca usa o diretório de fontes."""
 import argparse,hashlib,json,os,subprocess,sys,tempfile
 from pathlib import Path
+from time import sleep
+
+
+class PastaTeste(tempfile.TemporaryDirectory):
+    def cleanup(self):
+        try:
+            super().cleanup()
+        except PermissionError as erro:
+            # No Windows o último processo pode manter a pasta raiz vazia aberta.
+            raiz = Path(self.name)
+            if getattr(erro,"winerror",None)!=32 or erro.filename!=self.name:
+                raise
+            for atraso in (.1,.2,.4,.8,1.6):
+                sleep(atraso)
+                try:
+                    raiz.rmdir()
+                    return
+                except PermissionError as tentativa:
+                    if getattr(tentativa,"winerror",None)!=32:
+                        raise
+            raise
+
 
 R=Path(__file__).resolve().parents[1]
 def conferir_somas():
@@ -22,7 +44,7 @@ def principal():
         conferir_somas()
     (wheel,)=(R/"dist").glob("*.whl")
     print("Roda",wheel.name,hashlib.sha256(wheel.read_bytes()).hexdigest(),flush=True)
-    with tempfile.TemporaryDirectory(prefix="crivo teste ") as tmp:
+    with PastaTeste(prefix="crivo teste ") as tmp:
         d=Path(tmp)
         v=d/"ambiente"
         exe=v/("Scripts" if os.name=="nt" else "bin")
@@ -40,8 +62,8 @@ def principal():
             return a.stdout.strip()
         chamar(sys.executable,"-m","venv","--without-pip",v)
         chamar(sys.executable,"-m","pip","--python",py,"install","--no-index","--no-deps",wheel)
-        assert chamar(cli,"--versao")==chamar(anterior,"--versao")=="0.4.0a3"
-        assert chamar(py,"-IB","-m","quantirect","--versao")=="0.4.0a3"
+        assert chamar(cli,"--versao")==chamar(anterior,"--versao")=="0.6.1"
+        assert chamar(py,"-IB","-m","quantirect","--versao")=="0.6.1"
         print(chamar(py,"-IB","-X","utf8","-c",'''
 from pathlib import Path
 import sys, crivoq as c, crivo, quantb3
@@ -80,6 +102,6 @@ print("Python",sys.version.split()[0],"Quantirect",c.__version__,"módulos exclu
         assert not crivo("--pasta","outro","historico")
         if opt.suite:
             subprocess.run([py,"-IB","-X","utf8","-m","unittest","discover","-s",R/"tests","-v"],env=env,cwd=d,check=True)
-        print("Instalação limpa, exportação e reprodução em processos distintos concluídas.",flush=True)
+    print("Instalação limpa, exportação e reprodução em processos distintos concluídas.",flush=True)
 if __name__=="__main__":
     principal()

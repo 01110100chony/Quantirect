@@ -27,6 +27,10 @@ A candidata 0.4.0a3 integra o [AsOf Lab](ASOF_LAB.md) para inspeção documental
 
 Priorizar cadastro histórico por emissor, ações que deixaram a bolsa, proventos e eventos societários versionados, referências oficiais licenciadas e calendário de conhecimento das revisões. Só habilitar o exemplo de cinco ações com Ibovespa, mínimo de liquidez por sessão e teto de 25% quando houver semântica explícita, séries e testes de ponta a ponta. Ampliar horizontes e análises de ações antes de interpretar diferenças econômicas.
 
+A [candidata 0.5.0](MERCADO.md) permite consultar séries públicas, investigar cadastros e divulgações da CVM e testar recortes locais com eventos versionados. A referência com autorização declarada é apenas descritiva. O exemplo com Ibovespa continua bloqueado. A amostra local disponível para validação econômica tem somente 21 pregões e não contém a série licenciada nem o histórico completo de proventos.
+
 ## 0.6 · Integração com outras ferramentas
 
 Projetar API assíncrona e MCP para propor, consultar, comparar e solicitar reprodução de estudos autorizados. Preservar autorização humana separada, escopo por organização, limites de custo, observabilidade e registro de acesso. Uma integração com terminais começaria pela leitura e conciliação. Não há envio de ordens na 0.3.2rc1.
+
+A [candidata 0.6.0](INTEGRACOES.md) implementa a conexão local pela API assíncrona e por MCP com seleção de estudos, chave temporária por organização, cotas, registro de acessos e decisão separada sobre reproduções estritas. O limite de custo externo do Quantirect é zero. O escopo é local, com identidade declarada e sem conexão a corretoras.

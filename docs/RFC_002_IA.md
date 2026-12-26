@@ -1,6 +1,6 @@
 # RFC 002 · IA, ferramentas e pesquisa quantitativa multiagente
 
-**Proposta para discussão e implementação futura.** Base de referência em 25/12/2026, Quantirect 0.4.0a3. Esta RFC complementa a [RFC 001](ARQUITETURA.md). Os nomes de ferramentas, o esquema de intenção e a ordem de implantação são propostas. A versão atual continua operável sem modelo.
+**Etapas 1 e 2 implementadas na candidata local 0.4.0a4.** A 0.4.0a5 acrescenta o caderno local de conversas, a leitura temática do estudo e o perfil opcional do Azure no Windows. A 0.4.0a6 usa seleção de trechos, investigação do fundo e sugestão de custo revisável. Na 0.4.0a7 o painel distingue perguntas educativas de propostas e consultas a estudos. A 0.4.0a8 abre o piloto local B3 e CVM no painel. A 0.4.0a8.post1 permite texto educativo livre e pesquisa pública com consentimento separado. A 0.4.0a8.post2 acrescenta a escolha de Ipea, Crossref e arXiv, combináveis com a Wikipédia. A 0.4.0a9 corrige a retomada do caderno e a revisão da pesquisa no painel. Esta RFC complementa a [RFC 001](ARQUITETURA.md). A referência inicial foi a 0.4.0a3 de 25/12/2026. O interpretador local permanece disponível sem modelo. Consulte o [guia de uso](INTELIGENCIA.md) e os [resultados da candidata](VALIDACAO_A9.md). Extração de documentos, pesquisa em paralelo e assistência a provas seguem como propostas.
 
 ## Decisão proposta
 
@@ -8,8 +8,8 @@ Usar IA para interpretar hipóteses, extrair candidatos de documentos, escolher 
 
 | Camada | Disponível hoje | Evolução proposta |
 |---|---|---|
-| Conversa | Português controlado e DSL. O painel cria o auditor sem modelo | Interpretação estruturada opcional e perguntas sobre ambiguidades |
-| SDK | [Reescritor](DESENVOLVIMENTO.md) para uma frase, com recibo e rejeição de ferramentas | Contrato separado para modelos com saída estruturada e chamadas de ferramentas |
+| Conversa | Português controlado, DSL, intenção revisável e consulta com referências. Azure opcional no servidor | Ampliar o repertório após avaliação semântica |
+| SDK | [Reescritor](DESENVOLVIMENTO.md) para uma frase, com recibo e rejeição de ferramentas. O painel tem contrato independente para ferramentas | Medir fidelidade por implantação e versão |
 | Dados | Leitores específicos, origem, versões e [AsOf Lab](ASOF_LAB.md) | Extração assistida com validação temporal e revisão das exceções |
 | Execução | Motor, controles, reexecução e conferência Lean dentro da [cobertura publicada](GARANTIAS.md) | Agentes coordenam investigações e consomem resultados vinculados |
 | Concorrência | O servidor compartilha duas vagas entre execuções de estudos e cenários AsOf | Agendamento por dependências, limites de custo e isolamento por estudo |
@@ -53,7 +53,7 @@ Exemplo de pedido de pesquisa
 
 > Aplique 60% em LTN quando a taxa estiver abaixo da média de 42 pregões e tiver caído pelo menos 10 pontos-base em 21 dias. Rebalanceie mensalmente e compare com o CDI.
 
-O provedor devolve uma representação intermediária tipada da intenção (IR). Este exemplo incompleto ilustra o contrato proposto, anterior à representação interna de cada compilador.
+Na 0.4.0a4 a chamada de estratégia carrega uma sequência de `campo`, `trecho` e `valor`. O Python confronta a proposta com os trechos e normalizações locais, inclusive a ordem. A intenção resolvida `quantirect.intencao/1` vem da gramática e das políticas nativas. Exibe a procedência, os campos incertos e as mudanças de revisão. Uma proposta divergente ou mais expressiva que a gramática não libera o plano. O exemplo conceitual abaixo ilustra a proposta original de IR. Para o formato efetivo consulte [intencao.py](../crivoq/inteligencia/intencao.py).
 
 ```json
 {
@@ -101,22 +101,23 @@ Por exemplo, investigar margem operacional trimestral contra o Ibovespa exige al
 
 O modelo pede uma operação por nome e argumentos estruturados. Um despachante no servidor confere esquema, identidade, permissão, escopo dos dados, versão e orçamento antes de chamar a função. A resposta contém estado, referências aos artefatos e lacunas. Os nomes abaixo descrevem operações lógicas, sem criar rotas HTTP.
 
-| Ferramentas propostas | Resultado e limite |
+| Ferramentas | Resultado e limite |
 |---|---|
-| `search_datasets`, `inspect_dataset` | Metadados e cobertura do catálogo permitido |
-| `extract_document`, `validate_dataset` | Candidatos com procedência e laudo de validação. A extração sozinha não publica uma base |
-| `compile_strategy`, `validate_strategy` | DSL, diagnósticos e diferenças em relação à intenção |
+| `list_capabilities`, `search_datasets`, `inspect_dataset` | Capacidades, metadados e cobertura do catálogo permitido |
+| `inspect_asof` | Disponibilidade no corte, sem poder de executar a grade |
+| `extract_document`, `validate_dataset` | Futuras. Candidatos com procedência e laudo de validação. A extração sozinha não publica uma base |
+| `compile_strategy`, `validate_strategy` | Prévia da regra ou do estado da validação. A DSL e as diferenças ficam na revisão local |
 | `prepare_backtest` | Plano revisável com ID. A confirmação e a execução ficam fora do catálogo do modelo |
-| `request_formal_check`, `run_stress_test` | Obrigações e testes previstos no escopo já autorizado. Novo cenário exige revisão própria |
+| `request_formal_check`, `run_stress_test` | Futuras. Obrigações e testes previstos no escopo já autorizado. Novo cenário exige revisão própria |
 | `compare_studies`, `inspect_session`, `retrieve_evidence` | Leitura de estudos autorizados, com vínculo à memória. Um CSV de saldos não permite inferir causa |
 
 O backend recusa ferramentas desconhecidas, acesso a outro espaço de pesquisa e pedidos acima dos limites. Nenhum agente recebe terminal, SQL livre, credenciais, acesso irrestrito ao diário, envio de ordens ou poder de aprovar um estudo. Registrar nome, versão, argumentos minimizados, hashes, duração, custo e resultado de cada chamada. A integração futura com MCP deve respeitar o mesmo despachante.
 
 ## Provedores e memória
 
-Preservar `Reescritor` e o recibo `crivo.reescrita/1`. O novo adaptador deve declarar capacidades de saída estruturada e ferramentas por modelo. Começar com um provedor local e um remoto. Candidatos para avaliação incluem Ollama, OpenAI, Anthropic, Gemini e OpenRouter. A escolha depende de testes de fidelidade semântica, privacidade, custo e latência.
+Preservamos `Reescritor` e o recibo `crivo.reescrita/1`. O único provedor remoto é Microsoft Foundry no Azure, pelo endpoint Azure OpenAI v1 da implantação configurada. O simulador existe apenas nos testes. A disponibilidade de configuração não confirma que a implantação suporta ferramentas e esquemas estritos. A rodada real com GPT-6 Luna cobre dois pedidos sintéticos.
 
-Separar adaptadores, contratos, ferramentas, permissões, agentes, orquestração, memória e avaliações em módulos do servidor. Selecionar provedor e modelo por função. Manter chaves fora do navegador e dos recibos. Exigir autorização explícita para transmissão externa, com prévia dos campos enviados. Uma falha local nunca autoriza migração automática para a nuvem.
+Um pesquisador sequencial opera sob controle de Python. Cada envio, inclusive o resultado de uma ferramenta, depende da revisão da prévia e de autorização própria. A falha local encerra a tentativa. O registro `quantirect.assistencia/1` guarda hashes e metadados técnicos separadamente dos recibos econômicos. Chaves e texto de raciocínio ficam fora desse registro.
 
 Limitar custo total, tempo, chamadas, tentativas e concorrência por investigação. Ao atingir um limite, apresentar resultados parciais e tarefas pendentes. A memória de conversa guarda contexto de trabalho separado do diário de evidências. Registrar versão do modelo, instruções, proposta, correções humanas e referências aos insumos conforme a política de retenção. A reprodução econômica parte do plano confirmado e independe de gerar novamente a resposta do modelo.
 

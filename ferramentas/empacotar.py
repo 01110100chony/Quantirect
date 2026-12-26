@@ -2,7 +2,7 @@
 from pathlib import Path
 import hashlib,zipfile,sys,io
 R=Path(__file__).resolve().parents[1]
-NOME="Quantirect-0.4.0a3"
+NOME="Quantirect-0.6.1"
 ARQS={".gitattributes",".gitignore","README.md","DESIGN.md","AGENTS.md","Iniciar-Windows.cmd","Iniciar.sh","lean-toolchain",
       "LICENSE","NOTICE.md","MANIFEST.in","setup.py","pyproject.toml","Quantirect-0.4.0a2.html"}
 PASTAS={"quantirect","docs","crivoq","dist","evidencias","exemplos","ferramentas","goldens","integracao","referencias","tests"}
@@ -26,7 +26,7 @@ def conferir_roda(itens):
         internos={k for k in z.namelist() if k.startswith(("crivoq/","quantirect/")) and not k.endswith("/")}
         for k,p in itens.items():
             if k.startswith(("crivoq/","quantirect/","integracao/")):
-                nome=k.replace("integracao/","crivoq/_nativos/",1)
+                nome="crivoq/_nativos/"+k.removeprefix("integracao/") if k.startswith("integracao/") else k
                 if nome not in internos or z.read(nome)!=p.read_bytes():
                     raise ValueError("Reconstrua o wheel, diferença em "+nome)
                 internos.remove(nome)

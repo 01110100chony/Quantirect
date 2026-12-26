@@ -15,6 +15,9 @@ def main():
     s=sub.add_parser("painel",help="Abrir o aplicativo no navegador")
     s.add_argument("--porta",type=int,default=0)
     s.add_argument("--sem-abrir",action="store_true")
+    s.add_argument("--piloto",help="Pasta autorizada com os três originais do piloto B3 e CVM de maio de 2024")
+    s.add_argument("--mercado",help="Pasta local com preços, cadastro e eventos de ações")
+    sub.add_parser("mcp",help="Integração local via stdio e QUANTIRECT_CHAVE")
     sub.add_parser("exemplos")
     s=sub.add_parser("propor")
     s.add_argument("texto")
@@ -27,13 +30,18 @@ def main():
         s.add_argument("--lean",action="store_true")
         if nome=="reproduzir":
             s.add_argument("--estrito",action="store_true")
-            s.add_argument("--piloto",help="Pasta com os originais do piloto")
+            grupo=s.add_mutually_exclusive_group()
+            grupo.add_argument("--piloto",help="Pasta com os originais do piloto")
+            grupo.add_argument("--mercado",help="Originais do recorte de mercado")
     sub.add_parser("historico")
     for nome,campo in [("consultar","texto"),("exportar","destino"),("comparar","outro")]:
         s=sub.add_parser(nome); s.add_argument("id"); s.add_argument(campo)
     from .asoflab.cli import configurar
     configurar(sub)
     a=ap.parse_args()
+    if a.acao=="mcp":
+        from .integracao.mcp import servir
+        return servir(a.pasta)
     if a.acao=="asof":
         if hasattr(sys.stdout, "reconfigure"):
             sys.stdout.reconfigure(encoding="utf-8")
@@ -41,7 +49,10 @@ def main():
         return chamar(a, imprimir)
     if a.acao in (None,"painel"):
         from .servidor import criar
-        with criar(a.pasta,getattr(a,"porta",0)) as srv:
+        import os
+        pasta = getattr(a,"piloto",None) or os.getenv("CRIVO_PILOTO")
+        with criar(a.pasta,getattr(a,"porta",0),piloto=pasta,
+                   mercado=getattr(a,"mercado",None) or os.getenv("QUANTIRECT_MERCADO")) as srv:
             url=f"http://127.0.0.1:{srv.server_port}/"
             print("Quantirect",VERSAO,url,"• Ctrl+C para encerrar.",flush=True)
             if not getattr(a,"sem_abrir",False):webbrowser.open(url)
@@ -66,6 +77,12 @@ def main():
     if a.acao=="reproduzir":
         from pathlib import Path
         b=fontes.piloto(Path(a.piloto)/"COTAHIST_M052024.ZIP",Path(a.piloto)) if a.piloto else None
+        if a.mercado:
+            from . import reabrir
+            from .mercado import Mercado
+            origem=reabrir(a.arquivo)["origem"]
+            exigir(origem["perfil"]=="mercado", "O estudo não usa um recorte de mercado.")
+            b=Mercado(a.mercado).base(**origem["mercado_br"]["recorte"])
         res=app.reproduzir(a.arquivo,base=b,lean=a.lean,estrito=a.estrito)
         imprimir(res)
         if a.estrito:return int(not res["integral"])

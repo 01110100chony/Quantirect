@@ -57,11 +57,37 @@ Essa sequência importa. Uma simulação pode parecer excelente se usar uma info
 python -m quantirect painel
 ```
 
+Com o Azure ativo, experimente **Covariância?** e depois **E se for negativa?**. Para pesquisar, escreva **Pesquise no Ipea sobre índice de Sharpe** ou **Pesquise artigos sobre portfolio covariance**. Escolha entre Ipea, Crossref, arXiv e Wikipédia, confira o termo público e revise os trechos antes de enviá-los ao Luna. A conversa é educativa. Os resultados de estudos continuam vinculados à memória do cálculo local. [Como pesquisar](docs/INTELIGENCIA.md#pesquisar-um-conceito).
+
+Você também pode começar com uma dúvida. Pergunte **O que é momentum?**, depois **Como se calcula?** e **Como testo isso?**. O botão **Editar hipótese** coloca um exemplo no campo de texto. Confira a janela e envie quando quiser revisar o plano. [Conversa e limites](docs/INTELIGENCIA.md#conversar-antes-de-simular).
+
 1. Escolha uma sugestão ou escreva uma regra. Experimente *Teste Ciclo em LTN com alvo de 60% e limite de 70%.*
 2. Confira o que o sistema entendeu, a origem dos dados, as datas e os custos. Use **Confirmar e simular** quando o plano estiver certo.
 3. Em **Resultado**, escolha **Testar outra agenda** e confirme o novo plano. O primeiro estudo fica guardado para comparação.
 
 O painel roda no seu computador e dispensa chave de IA. Ele entende um conjunto definido de instruções em português. Quando falta uma escolha, como o limite por ação, pode pedir esclarecimento. O motor calcula os resultados com regras determinísticas.
+
+### Comparar dois ativos
+
+Escreva **Qual a correlação entre PETR4 e VALE3?** em uma conversa nova. Revise as duas consultas à brapi. O painel mostra os fechamentos na mesma escala, as quedas máximas, a volatilidade, a covariância e a correlação dos retornos. É possível baixar as séries em CSV.
+
+Em **Mercado brasileiro → Radar local**, filtre por emissor, cobertura e volume financeiro mínimo. Escolha dois códigos do seu histórico para comparar. A seleção pode virar uma hipótese editável no modo local. [Como ler o radar e o gráfico](docs/RADAR.md).
+
+### Consultar um ativo ou indicador
+
+Abra **Mercado brasileiro** ou escreva **Mostre o gráfico de PETR4** em uma nova conversa. Há quatro ações, Meta Selic, CDI, IPCA e dólar. Confira a fonte e autorize a consulta. O painel também funciona sem Azure. Os gráficos públicos são descritivos e ficam fora das simulações.
+
+Para pesquisar no seu histórico, use `python -m quantirect painel --mercado "PASTA"` e selecione **Histórico local**. Consulte preços, volumes e documentos disponíveis na data escolhida. Use **Preparar hipótese** para testar sua seleção. [Guia de mercado e limites da base](docs/MERCADO.md).
+
+### Ações com dados históricos
+
+Com os [três originais locais de maio de 2024](docs/DADOS.md#piloto-b3cvm), abra o painel com `python -m quantirect painel --piloto "PASTA"`. Clique em **Ações B3 · dados reais**, confira os avisos e escolha **Editar exemplo**. A conversa do piloto usa somente o computador local. O ZIP de distribuição não inclui os arquivos de mercado.
+
+O recorte cobre ABEV3, PETR4, VALE3 e WEGE3 em 21 pregões, com preços brutos e sem proventos. A amostra é curta e cobre apenas esses quatro códigos. A opção **Nova hipótese** mantém a base sintética de ações. [Como simular e reproduzir](docs/PRIMEIROS_PASSOS.md#ações-históricas-da-b3).
+
+### Usar um notebook ou cliente MCP
+
+Abra **Integrações → Novo acesso** e escolha quais estudos compartilhar. O cliente pode propor uma hipótese, consultar resultados, comparar estudos e solicitar uma reprodução. Confira o pedido no painel antes de aprovar. A [API Python assíncrona e o servidor MCP local](docs/INTEGRACOES.md) usam a mesma autorização temporária e dispensam o Azure.
 
 ## Por dentro do Quantirect
 
@@ -77,7 +103,13 @@ O painel roda no seu computador e dispensa chave de IA. Ele entende um conjunto 
 
 O Quantirect guarda a regra, os dados usados e o registro das operações. Você pode exportar o estudo para outra pessoa repetir a simulação e conferir onde os resultados coincidem ou divergem. O Lean 4 pode verificar propriedades específicas do cálculo. A [documentação das garantias](docs/GARANTIAS.md) explica o alcance dessas verificações.
 
-**Versão 0.4.0a3 · alfa de pesquisa.** Há exemplos históricos, fictícios e mistos, identificados no painel. A base padrão de ações é fictícia. O exemplo de resultados trimestrais combina documentos reais e preços simulados. O Quantirect não envia ordens nem prevê retornos. A avaliação com usuários externos segue em aberto.
+**Candidata 0.6.1 · alfa de pesquisa.** Há exemplos históricos, fictícios e mistos, identificados no painel. A base padrão de ações é fictícia. O exemplo de resultados trimestrais combina documentos reais e preços simulados. O Quantirect não envia ordens nem prevê retornos. A avaliação com usuários externos segue em aberto.
+
+O painel começa em **Português local**. Você pode perguntar de onde vêm os preços, corrigir uma condição ou abrir a evidência de uma resposta. Para usar a [assistência opcional do Foundry](docs/INTELIGENCIA.md), clique em **Configurar Azure** no topo. Cada envio pede sua autorização.
+
+Na conversa do Ciclo, escolha **Pregão da queda** e envie a pergunta. Abra o livro na data do fundo ou pergunte “E quanto demorou para recuperar?”. O botão **Editar variante de tarifa** preenche uma mudança para você revisar. [Resultados e limites da a8](docs/VALIDACAO_A8.md).
+
+**Conversas salvas** permite retomar uma pesquisa neste computador. A [A9](docs/VALIDACAO_A9.md) preserva o tema da conversa retomada e protege o rascunho ao revisar um plano. No Windows, você pode [guardar o perfil do Azure](docs/INTELIGENCIA.md#usar-o-mesmo-perfil-depois-de-fechar-o-painel) para reutilizá-lo depois.
 
 ## Para quem quer ir mais fundo
 

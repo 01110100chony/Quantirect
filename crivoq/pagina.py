@@ -46,7 +46,7 @@ def html(demo=None, token=""):
             }
         registros["leitura"] = leitura_comparacao(registros.get("comparacao") or {})
         cfg["registros"] = registros
-    modulos = ("ui", "serra", "grafico", "analise", "asof", "app")
+    modulos = ("ui", "serra", "grafico", "analise", "asof", "inteligencia", "caderno", "radar", "mercado", "integracoes", "app")
     codigo = "\n".join(ler(nome + ".js") for nome in modulos)
     estilo = ler("app.css")
     for arq in ("DMSans_400Regular.woff2", "DMSans_700Bold.woff2", "Fraunces_400Regular.woff2", "Serra.webp",

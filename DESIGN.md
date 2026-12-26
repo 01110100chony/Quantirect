@@ -47,7 +47,7 @@ DM Sans para controles, texto e números tabulares. Fraunces regular para pergun
 
 ## Autoridade
 
-O painel usa o interpretador local controlado. O ponto de extensão opcional é um reescritor no servidor, com autorização explícita do usuário, texto e contexto mínimo da proposta, retorno de texto candidato e procedência, seguido da mesma proposta determinística e revisão humana. A integração de um provedor, suas permissões e a gestão de credenciais ficam pendentes. Nenhum modelo recebe acesso a confirmar, consultar o diário por conta própria, atribuir preços ou emitir parecer.
+O painel começa em **Português local**. A partir da candidata 0.4.0a4, a escolha de Azure abre uma prévia para cada transmissão, inclusive depois de consultar uma ferramenta. O pesquisador pode cancelar e voltar ao modo local. A tela distingue o envio autorizado, a interpretação com procedência, a revisão da DSL e do plano, a confirmação e o resultado calculado. [Veja os estados e limites](docs/INTELIGENCIA.md). Somente o servidor recebe as credenciais. O modelo não confirma, consulta o diário por conta própria, atribui preços ou emite parecer.
 
 ## Revisão na tela
 

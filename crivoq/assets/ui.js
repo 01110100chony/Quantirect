@@ -85,10 +85,10 @@ async function api(path,params,raw=false) {
   if(cfg.offline) throw Error("Esta função requer o aplicativo local.");
   const headers={"Content-Type":"application/json","X-Crivo":cfg.token};
   if(path==="comparar") headers["X-Quantirect-Leitura"]="1";
-  const res=await fetch("/api/"+path,params?{method:"POST",headers,body:JSON.stringify(params)}:{});
+  const res=await fetch("/api/"+path,params?{method:"POST",headers,body:JSON.stringify(params)}:{headers});
   const texto=await res.text();
   const obj=JSON.parse(texto);
-  if(!res.ok || obj.erro) throw Error(obj.erro || "A solicitação local falhou.");
+  if(!res.ok || obj.erro) throw Object.assign(Error(obj.erro || "A solicitação local falhou."),{campo:obj.campo});
   return raw ? {obj,texto} : obj;
 }
 async function exportStudy(study,key) {
@@ -97,7 +97,7 @@ async function exportStudy(study,key) {
     if(!bytes || JSON.parse(bytes).id!==study.id) throw Error("Arquivo canônico indisponível.");
     download(new Blob([bytes],{type:"application/json"}),"estudo_"+study.id.slice(0,12)+".json");
   } else {
-    const res=await fetch("/api/exportar?id="+encodeURIComponent(study.id));
+    const res=await fetch("/api/exportar?id="+encodeURIComponent(study.id),{headers:{"X-Crivo":cfg.token}});
     if(!res.ok) throw Error((await res.json()).erro || "Erro ao exportar o dossiê.");
     const zip=await res.blob();
     if(zip.type!=="application/zip" || !zip.size) throw Error("Dossiê ausente ou inválido.");

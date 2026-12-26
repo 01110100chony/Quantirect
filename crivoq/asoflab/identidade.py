@@ -5,7 +5,7 @@ from .. import CR, PACOTE
 from ..contratos import motor
 from ..util import sha
 
-VERSAO = "0.4.0a3"
+VERSAO = "0.6.1"
 
 
 def identidade():

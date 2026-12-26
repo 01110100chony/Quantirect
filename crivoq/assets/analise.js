@@ -241,5 +241,5 @@ function comparison(s) {
     ${table(["Camada","Primeira data","Campo","Sequência","Econômicas","Estruturais","Primeiro campo econômico"],Object.entries(d.camadas).map(([k,v])=>row([
       h(k),dt(v.primeira?.dia),h(v.primeira?.campo||"—"),h(v.primeira?.seq??"—"),n(v.economicas,0),n(v.estruturais,0),h(v.primeira_economica?.campo||"—")
     ])))}${details("Valores antes e depois",d)}`;
-  return html+controls;
+  return html+(!cfg.offline?btn("pair",icon("chat")+" Perguntar sobre esta comparação","outline"):"")+controls;
 }

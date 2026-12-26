@@ -18,6 +18,8 @@ let session=fresh();
 function titleOf(e) {
   const p=e.proposta;
   const t=p.titulo;
+  if(e.origem.perfil==="mercado") return t+" · Mercado brasileiro";
+  if(e.origem.perfil==="piloto") return t+" · B3 e CVM";
   if(e.origem.perfil==="ltn_filtrada") return t+" · agenda alternativa";
   if(e.origem.perfil==="documento") return "ITR · CVM";
   if(e.origem.classe==="SINTETICO" && p.pai)
@@ -27,8 +29,10 @@ function titleOf(e) {
 function title(s) {
   if(s.key) return catalog[s.key]||titleOf(s.study);
   if(s.study) return titleOf(s.study);
+  if(s.mercado) return "Mercado brasileiro";
+  if(s.piloto) return "B3 e CVM · maio de 2024";
   if(s.plan) return titleOf({proposta:s.p,plano:s.plan,origem:s.plan.dados.origem});
-  return s.p?.titulo || (s.pending?"Nova hipótese":"Rascunho");
+  return s.p?.titulo || s.guia?.titulo || (s.guia?"Conversa":s.pending?"Nova hipótese":"Rascunho");
 }
 function message(content,user=false) {
   return `<article class="chat ${user?"user":"assistant"}">${user?"":`<strong class="signature">${icon("wave",21)}Quantirect</strong>`}${content}</article>`;
@@ -36,10 +40,19 @@ function message(content,user=false) {
 function savedAction(s) {
   return offline&&db.consultas?.[s.key]?btn("offlineAnswer",icon("chat")+" Ler consulta salva","link"):"";
 }
+const studyQuestions=[
+  ["Diagnóstico","Faça um diagnóstico do estudo."],
+  ["Maior queda","Quando foi a maior queda e em quanto tempo se recuperou?"],
+  ["Pior pregão","Qual foi o pior pregão?"],
+  ["Retorno e custos","Quanto rendeu e quanto custou?"],
+  ["Pregão da queda","Quando foi a maior queda e o que aconteceu naquele pregão?"]
+];
 function studyMessage(s) {
   const e=s.study,r=e.resumo;
-  return message(`<p>A carteira fechou em <b>${cent(r.final_cent)}</b> após ${n(r.sessoes,0)} sessões. ${refOK(e)?h(r.referencia)+" terminou em "+cent(r.referencia_cent)+".":""}</p>
-    ${situacao(e)}<div class="actions">${link("Ver resultado","result")}${calendarAction(s)}${savedAction(s)}</div>`);
+  return message(`<strong class="sourceNote">Resultado calculado · Plano confirmado ${short(e.plano.id)}</strong>
+    <p>A carteira fechou em <b>${cent(r.final_cent)}</b> após ${n(r.sessoes,0)} sessões. ${refOK(e)?h(r.referencia)+" terminou em "+cent(r.referencia_cent)+".":""}</p>
+    ${situacao(e)}<div class="actions">${link("Ver resultado","result")}${calendarAction(s)}${savedAction(s)}</div>
+    ${offline?"":'<div class="actions">'+studyQuestions.map(([label],i)=>btn("insight",label,"outline",i)).join("")+'</div>'}`);
 }
 function closing(a) {
   return a.encerramento==="LIQUIDAR"?"Liquidação na última sessão.":a.encerramento==="MARCAR_E_MANTER_PENDENCIAS"?
@@ -60,7 +73,7 @@ function review(s) {
   const policy=eq?"Abertura seguinte":"Preço unitário da sessão";
   const agenda={daily:"Diária",monthly:"Mensal",weekly:"Semanal"}[a.agenda]||"A cada "+a.agenda+" pregões";
   let adjust="";
-  if(p.perfil==="acoes") adjust=btn("universo",s.flags.dois?"Usar os oito papéis":"Restringir a SIMA3 e SIMB3","link");
+  if(p.perfil==="acoes"&&!s.piloto) adjust=btn("universo",s.flags.dois?"Usar os oito papéis":"Restringir a SIMA3 e SIMB3","link");
   if(p.mercado==="ltn"&&!s.base) adjust=btn("agenda",s.flags.filtrar?"Restaurar calendário completo":"Testar sem 14 datas","link");
   const cells=[
     ["Base",source(o)+" · "+o.fonte+" · "+assets],
@@ -70,7 +83,8 @@ function review(s) {
     ["Revisão",agenda+" · sinal com "+a.janela.atraso+" sessões de atraso"],
     ["Execução",policy+" · "+a.custo_pb+" pb por lado"+(eq?" · deslizamento de "+a.deslizamento_pb+" pb":"")]
   ];
-  const changes=(p.mudancas||[]).map(z=>[z.campo,z.antes+" → "+z.depois]);
+  const deltas=s.intent?.mudancas?.length?s.intent.mudancas:p.mudancas||[];
+  const changes=deltas.map(z=>[z.campo,renderValue(z.antes)+" → "+renderValue(z.depois)]);
   const old=s.lastPlan;
   if(old && old.id!==plan.id) {
     if(old.dados.id!==plan.dados.id) changes.push(["Recorte",s.flags.filtrar?"14 datas removidas da agenda e do sinal":assets+" · "+o.fonte]);
@@ -81,6 +95,8 @@ function review(s) {
     <div class="between"><h2>Plano da simulação</h2>${btn("rule",icon("code")+" Ver regra","quiet")}</div>
     ${changes.length?`<dl class="terms pos">${list(changes)}</dl>`:""}
     <dl class="terms">${list(cells)}</dl>
+    ${o.perfil==="mercado"?'<p class="small warn">'+h(o.nota)+'</p>':""}
+    ${o.perfil==="piloto"?'<p class="small warn">'+h(o.nota)+' A amostra curta limita a interpretação dos resultados.</p>':""}
     <div class="between">${adjust}${btn("planInfo","Premissas · "+short(plan.id),"quiet")}</div>
     <div class="confirmbar">
       <label><input id="lean" type="checkbox" ${s.lean?"checked":""}><span>${leanText(s,true)}</span></label>
@@ -92,6 +108,48 @@ function leanText(s,full=false) {
   if(available===null) return "Lean · estado pendente";
   if(!available) return full?"Lean indisponível · conferência pendente":"Lean indisponível";
   return s.lean?"Lean 4":"Sem Lean";
+}
+function answer(s,q) {
+  if(q.serie) return publicReport(q.serie);
+  const g=s.guia=q.guia;
+  const label=g?.modelo?'<strong class="sourceNote">'+h(intelligence.implantacao)+' · Explicação educativa</strong>':
+    g?.titulo?'<strong class="sourceNote">'+h(g.titulo)+' · Exemplo didático</strong>':"";
+  const draft=g?.rascunho?'<blockquote class="idea">'+h(g.rascunho)+'</blockquote>':"";
+  const example=q.exemplo_local?'<strong class="sourceNote">Exemplo local · '+h(g.titulo)+'</strong><p class="answer">'+h(q.exemplo_local)+'</p>':"";
+  const note=q.aviso||(q.fontes&&!q.fontes.length?"Nenhum dos trechos sustentou a resposta. Explicação geral do modelo.":"");
+  return label+'<p class="answer">'+h(q.resposta)+'</p>'+example+publicSources(q.fontes)+
+    (note?'<small class="warn">'+h(note)+'</small>':"")+draft;
+}
+function editIdea(s,text) {
+  if(s.p||s.study||s.draft.trim()) {
+    const child=fresh();
+    child.piloto=s.piloto;
+    child.mercado=s.mercado;
+    switchTo(child);
+  }
+  fill(text);
+}
+function guideActions(s) {
+  const g=s.guia;
+  if(!g||offline||s.pending||s.variant||s.pair) return "";
+  const ask=(label,text)=>btn("askGuide",label,"outline",text);
+  let actions="";
+  if(g.rascunho) actions=btn("editIdea",icon("pen")+(s.p?"Usar como nova hipótese":"Editar hipótese"),"solid");
+  else if(g.titulo) {
+    if(s.study&&g.tema==="drawdown") actions+=ask("Ver queda deste estudo",studyQuestions[4][1]);
+    if(s.study&&["retorno","custos"].includes(g.tema)) actions+=ask("Ver valores deste estudo",studyQuestions[3][1]);
+    if(g.foco!=="calculo") actions+=ask("Ver cálculo","Como se calcula?");
+    if(g.foco!=="exemplo") actions+=ask("Ver exemplo","Me dá um exemplo?");
+    if((g.testavel||g.modelo)&&g.foco!=="hipotese") actions+=ask("Formular hipótese","Como testar isso?");
+  } else if(["ativos","papel","fora"].includes(g.tema)) {
+    actions=ask("Ações","O que é uma ação?")+(s.piloto?
+      ask("Formular hipótese","Como testar volatilidade?"):
+      ask("LTN","O que é uma LTN?")+btn("pilot","Ver dados reais da B3","outline"));
+  } else {
+    actions=ask("O que é momentum?","O que é momentum?")+ask("Quais ativos?","Quais ativos posso testar?")+
+      ask("Como montar uma hipótese?","Como montar uma hipótese?");
+  }
+  return '<div class="actions guide">'+actions+'</div>';
 }
 function renderTalk(s) {
   const empty=!s.messages.length;
@@ -110,25 +168,43 @@ function renderTalk(s) {
   $("welcome").hidden=!empty;
   $("talk").innerHTML=s.messages.join("");
   let extra="";
-  if(s.pending) extra=`<div class="pending" role="status"><span id="pending">${icon("wave",24)}</span>${h(s.pending)}</div>`;
+  if(s.pending) extra=waiting(s);
   else if(s.plan) extra=review(s);
+  else if(s.reopen) extra=btn("reopen","Preparar o plano novamente","outline");
   else if(s.p&&!s.study&&!s.editing) {
     if(s.p.pendente_teto) extra=`<div class="actions">${[35,40].map(v=>btn("teto",v+"% e saldo em caixa","outline",v)).join("")}</div><p class="small">Você também pode enviar outro limite e a política de caixa.</p>`;
-    else if(s.p.estado!=="PRONTA") extra=btn("ideas","Ver exemplos suportados","outline");
+    else if(!s.guia&&s.p.estado!=="PRONTA") extra=btn("ideas","Ver exemplos suportados","outline");
   }
+  if(s.fundo&&!s.pending&&!s.pair&&!s.variant&&!s.draft) {
+    extra+=s.suggestion
+      ? '<p class="small">'+h(s.suggestion.motivo)+'</p>'+btn("experiment","Editar variante de tarifa","outline")
+      : btn("recovery","Tempo para recuperar após "+dt(s.fundo),"outline");
+  }
+  extra+=guideActions(s);
   if(s.base) extra+=btn("parent","Voltar ao estudo original","link");
+  if(s.base?.study&&s.study&&!s.pending) extra+=btn("compareBase","Comparar com o original","outline");
+  if(s.pair&&!s.pending) extra+='<div class="scope">Comparação · '+
+    short(s.study.id)+' e '+(s.other?short(s.other.id):'CSV · somente saldos')+
+    btn("single","Consultar só A","quiet")+'</div>';
   if(s.error) extra+=`<p role="alert" class="neg">${h(s.error)}</p>`;
+  if(s.error&&remote&&!s.piloto&&s.draft&&!s.pending) extra+=btn("local","Revisar rascunho em Português local","outline");
+  if(s.piloto&&!s.study&&!s.plan&&!s.pending)
+    extra+='<div class="scope">'+(s.mercado?"Recorte de mercado":"B3 e CVM · maio de 2024")+
+      ' · somente local'+btn("new",s.mercado?"Sair do recorte":"Sair do piloto","link")+'</div>';
   $("review").innerHTML=extra;
-  $("form").hidden=offline;
-  $("text").placeholder=s.study?(s.variant?"Descreva a mudança na regra…":"Pergunte sobre este estudo…"):empty?"Descreva a hipótese que você quer testar…":"Escreva sua resposta ou ajuste a regra…";
+  protectDraft(s);
+  $("form").hidden=offline||!!s.permission;
+  $("text").placeholder=s.study?(s.variant?"Descreva a mudança na regra…":"Pergunte sobre este estudo…"):empty?(remote?"Converse, pesquise um conceito ou descreva uma hipótese…":"Pergunte sobre um cálculo ou descreva uma hipótese…"):s.guia?"Continue a conversa ou escreva uma hipótese…":"Escreva sua resposta ou ajuste a regra…";
   if($("text").value!==s.draft) $("text").value=s.draft;
   $("text").setSelectionRange(...s.cursor);
   $("tools").innerHTML=s.study?(s.variant?btn("variant","Voltar às perguntas","quiet"):
     btn("session",icon("calendar")+" Consultar sessão","quiet")+btn("variant",icon("pen")+" Criar variante","quiet")):
-    btn("params",icon("sliders")+" Parâmetros","quiet")+btn("lean",icon("shield")+h(leanText(s)),"quiet");
+    btn("params",icon("sliders")+" Parâmetros","quiet")+btn("lean",icon("shield")+h(leanText(s)),"quiet")+
+    (remote&&!s.piloto?btn("research",icon("search")+" Pesquisar","quiet","","Pesquisar em fontes públicas"):"");
   $("fast").innerHTML=offline?"":empty?`<div class="suggestions">${[0,4,10].map((i,k)=>
     btn("prompt",icon(["chart","wave","file"][k])+`<span>${h(cfg.exemplos[i].texto)}</span>`+icon("edit",15),"suggest",i)).join("")}
-      ${btn("ideas","Todos os exemplos "+icon("arrow",15),"quiet","", "Todos os exemplos")}</div>`:"";
+      <div class="between">${btn("ideas","Todos os exemplos "+icon("arrow",15),"quiet","", "Todos os exemplos")}
+        ${btn("catalog","O que consigo testar?","quiet")}</div></div>`:"";
   resizeField();
 }
 function rail() {
@@ -187,7 +263,7 @@ function draw(s=session) {
   $("workspace").classList.toggle("empty",!started);
   $("conversation").hidden=!talk;
   $("body").hidden=talk;
-  $("motion").hidden=started&&!s.pending;
+  $("motion").hidden=started&&(!s.pending||!!s.permission);
   $("head").innerHTML=started?`<div class="between title"><h1>${compare?(verifiedPair(s)?"Comparar agendas":"Comparar estudos"):h(title(s))}</h1>
     <div class="actions">${compare?btn("back",icon("back")+" Voltar ao estudo","quiet"):
       e?btn("rule",icon("code")+'<span>Regra</span>',"tool","","Ver regra")+
@@ -208,11 +284,12 @@ function draw(s=session) {
     for(const detail of $("body").querySelectorAll("details")){
       if(s.expanded[s.tab]?.includes(detail.firstElementChild.textContent)) detail.open=true;
     }
-    if(s.pending) $("body").insertAdjacentHTML("afterbegin",`<div class="pending" role="status"><span id="pending">${icon("wave")}</span>${h(s.pending)}</div>`);
+    if(s.pending) $("body").insertAdjacentHTML("afterbegin",waiting(s));
     if(s.error) $("body").insertAdjacentHTML("afterbegin",`<p class="neg" role="alert">${h(s.error)}</p>`);
     if($("plot")) drawChart(s,compare);
     for(const b of $("body").querySelectorAll(".ranges button")) b.setAttribute("aria-pressed",b.classList.contains("active"));
   }
+  renderMode();
   rail();
   scene();
 }
@@ -224,7 +301,10 @@ function remember(s) {
 function visit(tab,reset=false) {
   const s=session;
   remember(s);
-  if(tab==="compare"&&s.tab!==tab) s.back=s.tab;
+  if(tab==="compare"&&s.tab!==tab) {
+    forgetEpisode(s);
+    s.back=s.tab;
+  }
   s.tab=tab;
   draw();
   window.scrollTo(0,reset?0:s.scroll[tab]||0);
@@ -244,20 +324,36 @@ function fill(text) {
   field.value=text;
   field.focus();
   field.setSelectionRange(text.length,text.length);
+  protectDraft(session);
   resizeField();
   $("form").scrollIntoView({block:"nearest"});
 }
+function protectDraft(s) {
+  for(const button of $("review").querySelectorAll('[data-a="reopen"],[data-a="teto"]')) {
+    button.disabled=!!s.draft.trim();
+    button.title=button.disabled?"Envie ou apague o rascunho para usar esta opção.":"";
+  }
+}
 function invalidate(s) {
   if(!s.plan) return;
+  s.reopen=false;
+  revoke();
   s.lastPlan=s.plan;
   s.plan=null;
   s.editing=true;
   $("review").innerHTML='<p class="small">Plano em edição. Envie a alteração para revisar antes de simular.</p>';
 }
+function forgetEpisode(s) {
+  if(s.fundo||s.guia) revoke();
+  s.guia=null;
+  s.fundo=s.suggestion=null;
+}
 function switchTo(next) {
   navigation++;
   const prev=session;
   remember(prev);
+  if(prev!==next) forgetEpisode(prev);
+  if(prev!==next||prev.pending) interrupt(prev);
   if(prev.pending) {
     prev.request++;
     prev.pending="";
@@ -276,6 +372,8 @@ function switchTo(next) {
   }
 }
 function attach(s,e,key="") {
+  s.mercado=e.origem.perfil==="mercado";
+  s.piloto=s.mercado||e.origem.perfil==="piloto"?e.plano.dados.id:null;
   s.study=e; s.p=e.proposta; s.key=key; s.tab="result"; s.plan=null;
   s.flags={filtrar:e.origem.perfil==="ltn_filtrada",dois:e.origem.classe==="SINTETICO"&&e.plano.politicas.universo.length===2};
   if(!s.messages.length) s.messages.push(message(h(e.proposta.pedido),true));
@@ -316,6 +414,9 @@ async function request(s,label,work) {
       if(s.tab==="talk") {
         const target=s.plan?$("review"):$("form");
         target.scrollIntoView({block:"nearest"});
+        const reply=$("talk").lastElementChild;
+        if(!s.plan&&!s.error&&reply?.matches(".assistant")&&reply.getBoundingClientRect().top<0)
+          reply.scrollIntoView({block:"start"});
         if(s.error || !s.plan) $("text").focus({preventScroll:true});
       } else window.scrollTo(0,0);
     }
@@ -328,6 +429,8 @@ function variant(s,calendar=false) {
   child.p=s.p;
   child.lastPlan=s.study.plano;
   child.flags={...s.flags};
+  child.piloto=s.piloto;
+  child.mercado=s.mercado;
   child.lean=s.lean;
   child.calendar=calendar;
   child.messages.push(message("Variante de "+h(title(s))+" · "+short(s.study.id)));
@@ -338,23 +441,43 @@ async function propose(s,text,flags=s.flags,replan=false) {
   if(!text.trim()||offline||s.pending) return;
   const context=replan?s.p?.pai:s.p?.id;
   invalidate(s);
+  s.guia=null;
   s.editing=true;
-  const adjustment=s.flags.dois!==flags.dois
+  const adjustment=s.flags.dois===flags.dois&&s.flags.filtrar===flags.filtrar?"Retomar revisão":
+    s.flags.dois!==flags.dois
     ? (flags.dois?"Restringir a SIMA3 e SIMB3":"Usar os oito papéis")
     : (flags.filtrar?"Retirar 14 datas da agenda e do sinal":"Restaurar a agenda completa");
   s.messages.push(message(h(replan?adjustment:text),true));
   const payload={texto:text.trim(),...flags};
   if(context) payload.contexto=context;
-  await request(s,"Interpretando a hipótese…",async current=>{
-    const {proposta:p,plano:plan}=await api("propor",payload);
+  if(s.piloto) payload.piloto=s.piloto;
+  await request(s,"Lendo seu pedido…",async current=>{
+    const q=await investigate(s,current,"propor",payload);
     if(!current()) return;
+    if(!q.proposta&&q.resposta){
+      const pilotLink=!q.guia&&!s.piloto&&q.referencias?.some(r=>r.campo.startsWith("catalogo.acoes."))?
+        btn("pilot","Consultar o piloto B3 e CVM","outline"):"";
+      s.messages.push(message(answer(s,q)+references(q,s)+receiptView(q.recibo)+pilotLink));
+      if(!q.serie) (s.catalogo??=[]).push(payload.texto);
+      clearDraft(s);
+      s.editing=false;
+      s.reopen=!!s.lastPlan&&s.p?.id===s.lastPlan.proposta.id;
+      return;
+    }
+    const {proposta:p,plano:plan}=q;
+    if(s.piloto && (p.piloto!==s.piloto || (plan && (plan.dados.id!==s.piloto || plan.dados.origem.perfil!==(s.mercado?"mercado":"piloto")))))
+      throw Error("O plano não corresponde à base B3 e CVM escolhida.");
     if((p.estado==="PRONTA")!==!!plan || (plan&&plan.proposta.id!==p.id))
       throw Error("A proposta e o plano não correspondem. Revise o pedido.");
-    s.plan=plan;s.p=p;s.editing=false;
-    s.flags={filtrar:flags.filtrar&&p.mercado==="ltn",dois:flags.dois&&p.perfil==="acoes"};
+    if(q.intencao && (q.intencao.proposta!==p.id || q.intencao.plano!==plan?.id))
+      throw Error("A interpretação não corresponde à proposta e ao plano revisados.");
+    s.plan=plan;s.p=p;s.editing=false;s.intent=q.intencao;
+    if(plan) s.flags={filtrar:plan.dados.origem.perfil==="ltn_filtrada",dois:p.perfil==="acoes"&&plan.politicas.universo.length===2};
     if(p.estado!=="RECUSADA") clearDraft(s);
     else { s.draft=text; s.cursor=[text.length,text.length]; }
-    s.messages.push(message((p.estado==="RECUSADA"?"<b>Pedido recusado</b>":"")+`<p>${h(p.resposta)}</p>`));
+    const step={RECUSADA:"Pedido recusado",PRONTA:"Interpretação proposta",ESCLARECER:"Escolha pendente"};
+    s.messages.push(message('<strong class="sourceNote">'+h(step[p.estado])+'</strong><p>'+h(p.resposta)+'</p>'+
+      structuredIntent(q.intencao)+receiptView(q.recibo)));
   });
 }
 function parseDay(text) {
@@ -365,21 +488,34 @@ function sessionLinks(day) {
   return `<div class="actions">${btn("day","Ver operações de "+dt(day)+icon("arrow"),"link",day)}
     ${btn("trace","Ver evidência","link",day)}${link("Voltar à curva","result")}</div>`;
 }
+function episode(s,q) {
+  if(q.fundo&&!q.referencias?.some(r=>r.estudo===s.study.id&&r.memoria===s.study.economia&&
+      r.dia===q.fundo&&r.campo.startsWith("memoria.saldos.")&&r.valor.dia===q.fundo))
+    throw Error("O fundo indicado não corresponde ao fechamento deste estudo.");
+  s.fundo=q.fundo;
+  s.suggestion=q.sugestao;
+}
 async function consult(s,text) {
+  s.guia=null;
   const e=s.study;
   s.messages.push(message(h(text),true));
   await request(s,"Consultando o estudo…",async current=>{
-    const q=await api("consultar",{id:e.id,texto:text});
+    const pair=s.pair?(s.other?{outro:s.other.id}:{csv:s.csv}):{fundo:s.fundo||""};
+    s.fundo=s.suggestion=null;
+    const q=await investigate(s,current,"consultar",{id:e.id,texto:text,...pair});
     if(!current()) return;
     if(q.estudo!==e.id||q.memoria!==e.economia) throw Error("A resposta não pertence ao estudo e à memória abertos.");
+    episode(s,q);
     const day=parseDay(text);
-    const valid=day&&e.memoria.saldos.some(x=>x.dia===day);
+    const valid=day&&q.referencias?.some(r=>r.estudo===e.id&&r.dia===day)&&e.memoria.saldos.some(x=>x.dia===day);
     if(valid) {
       s.scroll.result=0;
       s.day=day;
       if(s.months) s.months=0;
     }
-    s.messages.push(message(`<p>${h(q.resposta)}</p><small>Estudo ${short(e.id)}</small>${valid?sessionLinks(day):""}`));
+    s.messages.push(message(answer(s,q)+(q.guia?"":`<small>Estudo ${short(e.id)}</small>${valid?sessionLinks(day):""}`)+
+      references(q,s,valid)+receiptView(q.recibo)));
+    if(!pair.outro&&pair.csv==null) (s.consultas??=[]).push(text);
     clearDraft(s);
   });
 }
@@ -389,7 +525,7 @@ async function send() {
   s.draft=$("text").value;
   remember(s);
   if(!s.study) return propose(s,text);
-  if(s.variant || /^(teste|simule|troque|mude|use|altere|ajuste|selecione|estrategia|strategy|escolha|explore|rode)\b/i.test(text)) {
+  if(s.variant || /^(teste|simule|troque|mude|use|altere|ajuste|selecione|estrategia|strategy|escolha|explore|rode|mantenha|reduza|aumente|agora (?:momentum|volatilidade) de)\b/i.test(text)) {
     s.variant=false;
     clearDraft(s);
     const child=variant(s);
@@ -419,13 +555,15 @@ async function run(s,id) {
   }
 }
 function selectDay(day,tab="book") {
+  if(session.fundo&&session.fundo!==day) forgetEpisode(session);
   session.day=day;
   visit(tab,true);
 }
 function prepareQuestion(day) {
   const s=session;
   if(!s.study || s.pending || offline) return;
-  s.day=day;s.variant=false;
+  if(s.fundo&&s.fundo!==day) forgetEpisode(s);
+  s.day=day;s.variant=false;s.pair=false;
   const text="Por que em "+dt(day)+"?";
   if(s.draft && s.draft!==text) {
     modal("Usar a pergunta da sessão?",`<p>Seu rascunho será substituído por “${h(text)}”.</p>${btn("replace","Substituir rascunho","solid",day)}`);
@@ -452,6 +590,8 @@ function showComparison() {
 async function compareWith(s,id,other=null,file=null) {
   if(s.pending) return;
   s.report=s.other=null;
+  s.pair=false;
+  s.csv=null;
   s.expanded.compare=[];
   s.compareDay="";s.seenPair=false;
   s.tab="compare";
@@ -460,12 +600,40 @@ async function compareWith(s,id,other=null,file=null) {
     if(file&&file.size>3500000) throw Error("Use um CSV de até 3,5 MB.");
     const b=file?null:other||await api("estudo?id="+encodeURIComponent(id));
     if(!current()) return;
-    const d=await api("comparar",file?{id:a.id,csv:await file.text()}:{id:a.id,outro:id});
+    const contents=file?await file.text():null;
+    if(!current()) return;
+    const d=await api("comparar",file?{id:a.id,csv:contents}:{id:a.id,outro:id});
     if(!current()) return;
     if(d.estudo!==a.id || (file ? d.modo!=="SOMENTE_SALDOS" : b.id!==id||d.segundo!==id))
       throw Error("A comparação diverge da seleção.");
-    s.report=d;s.other=b;
+    s.report=d;s.other=b;s.csv=contents;
   });
+}
+const pilotExample="Escolha 2 ações por menor volatilidade de 3 pregões, lucro positivo e ROE maior que 0%, rebalanceamento diário, limite de 45% e saldo em caixa.";
+async function showPilot() {
+  if(offline) return;
+  modal("Ações da B3",'<p id="pilotLoading" role="status">Conferindo os arquivos da B3 e da CVM…</p>');
+  const loading=$("pilotLoading");
+  try {
+    const d=await api("piloto",{});
+    if(!$("dialog").open||$("pilotLoading")!==loading) return;
+    modal(d.fonte,
+      '<p class="sourceNote">Histórico documentado · Uso local</p>'+
+      '<p><b>'+h(d.universo.join(" · "))+'</b></p>'+
+      check("Período",d.cobertura.map(dt).join(" a ")+" · "+d.sessoes+" pregões")+
+      check("Dados",d.barras+" barras e "+d.documentos+" registros de fundamentos")+
+      check("Disponibilidade",d.corte)+
+      '<p class="small warn">'+h(d.nota)+' O recorte não representa a bolsa inteira.</p>'+
+      (d.avisos.length?details("Avisos da extração CVM ("+d.avisos.length+")",d.avisos):"")+
+      '<p>Esta conversa usa Português local e fica fora do caderno. Você pode reabrir estudos em <b>Estudos</b>.</p>'+
+      '<p class="small">'+h(pilotExample)+'</p><div class="actions">'+
+      btn("startPilot","Editar exemplo","solid",d.id)+btn("blankPilot","Escrever minha regra","outline",d.id)+'</div>');
+  } catch(e) {
+    if($("dialog").open&&$("pilotLoading")===loading)
+      modal("Base B3 e CVM indisponível",'<p class="warn">'+h(e.message)+'</p>'+
+        '<p>Coloque os três originais indicados em docs/DADOS.md em uma pasta autorizada e inicie o painel com</p>'+
+        '<pre>python -m quantirect painel --piloto "PASTA"</pre><p>Os arquivos devem corresponder aos recibos do piloto.</p>');
+  }
 }
 function examples() {
   modal("Exemplos",cfg.exemplos.map((e,i)=>btn("prompt",`<b>${h(i===11?"Volatilidade mínima":e.titulo)} · ${h(labels[e.mercado])}</b><small>${h(e.texto)}</small>`,"listItem",i)).join(""));
@@ -473,10 +641,10 @@ function examples() {
 function help() {
   const text=offline?
     "Estudos pré-calculados com consultas salvas. O arquivo funciona sem rede. Para testar uma regra própria, abra o terminal na pasta do Quantirect com Python 3.11 ou mais recente.":
-    "A interpretação local usa português controlado e a DSL de cada mercado. Não há modelo generativo conectado. Use Enter para enviar e Shift + Enter para quebrar a linha. Ctrl K busca um estudo.";
+    "Pergunte “O que consigo testar?” ou descreva uma regra em português. O menu de modo no topo permite escolher a assistência. Enter envia, Shift + Enter quebra a linha e Ctrl K busca um estudo.";
   modal(offline?"Demonstração offline":"Pesquisa local",`<p>${text}</p>${offline?'<pre>python -m quantirect painel</pre>'+btn("copy","Copiar comando","outline"):
     btn("ideas","Explorar exemplos","outline")}
-    <h3>Conferência</h3><p>Lean verifica propriedades do modelo e da execução. A aprovação econômica é uma questão separada. Os estudos ficam no diário local. Rascunhos e mensagens adicionais duram até fechar ou recarregar a página.</p>
+    <h3>Conferência</h3><p>Lean verifica propriedades do modelo e da execução. A aprovação econômica é uma questão separada. Os estudos ficam no diário local. ${offline?"":"Em Conversas salvas, guarde um rascunho ou retome uma pesquisa no computador."}</p>
     ${details("Licenças das fontes",$("licencas").content.textContent)}`);
 }
 function toggleRail(force) {
@@ -503,10 +671,99 @@ function layout() {
 
 async function act(button) {
   const {a,v}=button.dataset,s=session;
+  if($("dialog").dataset.saving || button.disabled) return;
   if(a!=="rail"&&document.body.classList.contains("drawer")) toggleRail(false);
   const close=()=>{if($("dialog").open)$("dialog").close()};
-  if(s.pending && !["rail","close","motion","help","history","search","open","resume","new","tab"].includes(a)) return;
+  if(s.pending && !["rail","close","motion","help","history","search","open","resume","new","tab","cancel","authorize","lookup","fetchSeries","local"].includes(a)) return;
   switch(a) {
+    case "integrations": return integrationView();
+    case "market": return marketView();
+    case "fetchSeries":
+      if(!s.permission?.previa.serie) return;
+      button.disabled=true;
+      return s.decide?.({serie:true});
+    case "pilot": return showPilot();
+    case "startPilot": case "blankPilot": {
+      if(offline) return;
+      close();
+      const child=fresh();
+      child.piloto=v;
+      child.messages.push(message('<strong class="sourceNote">Histórico documentado · 21 pregões</strong>'+
+        '<p>ABEV3, PETR4, VALE3 e WEGE3 em maio de 2024. Os preços são brutos, sem proventos. Revise a regra antes de simular.</p>'));
+      switchTo(child);
+      return fill(a==="startPilot"?pilotExample:"");
+    }
+    case "mode": return preferences();
+    case "azure-config": return azureConfig();
+    case "azure-clear": return changeAzure({remover:true});
+    case "catalog":
+      close();
+      if(s.messages.length||s.draft) switchTo(fresh());
+      return fill("Quais bases de dados estão disponíveis?");
+    case "azure":
+      if(!intelligence?.disponivel) return;
+      close(); forgetEpisode(s); interrupt(s); remote=true; renderMode(); draw();
+      return;
+    case "local":
+      close(); forgetEpisode(s); remote=false; stopAssistance(s); renderMode(); return;
+    case "editIdea":
+      if(!s.guia?.rascunho||s.pending) return;
+      return editIdea(s,s.guia.rascunho);
+    case "askGuide":
+    case "replaceGuide":
+      if(s.pending||!s.guia) return;
+      if(a==="askGuide"&&s.draft.trim()) return modal("Substituir o rascunho?",
+        "<p>"+h(v)+"</p>"+btn("replaceGuide","Substituir rascunho","solid",v));
+      close();
+      return fill(v);
+    case "insight":
+    case "replaceInsight":
+      if(!s.study||!studyQuestions[+v]) return;
+      if(a==="insight"&&s.draft.trim()) return modal("Substituir o rascunho?",
+        "<p>"+h(studyQuestions[+v][1])+"</p>"+btn("replaceInsight","Substituir rascunho","solid",v));
+      close(); s.pair=false; s.variant=false; draw();
+      return fill(studyQuestions[+v][1]);
+    case "compareBase":
+      if(!s.study||!s.base?.study) return;
+      switchTo(s.base);
+      return compareWith(s.base,s.study.id,s.study);
+    case "probe": close(); return probe(s);
+    case "research":
+      if(!remote||s.piloto||s.study||offline) return;
+      invalidate(s);
+      if(/^\s*(?:pesquis(?:e|a|ar)|bus(?:que|ca|car)|procur(?:e|a|ar))\b/i.test(s.draft))
+        return fill(s.draft);
+      return fill("Pesquise sobre "+(s.draft.trim()||(s.guia?.titulo!=="Conversa"&&s.guia?.titulo)||""));
+    case "lookup": {
+      const input=$("webTerm");
+      if(!input) return;
+      const termo=input.value.trim();
+      if(termo.length<2) return searchError("Digite pelo menos dois caracteres para pesquisar.");
+      if(!input.reportValidity()) return;
+      const origens=Array.from(document.querySelectorAll(".webLookup input[name=webSource]:checked"),el=>el.value);
+      if(!origens.length) return searchError("Selecione pelo menos uma fonte.",document.querySelector(".sourceList input"));
+      button.disabled=true;
+      return s.decide?.({termo,idioma:$("webLang").value,origens});
+    }
+    case "authorize":
+      button.disabled=true;
+      return s.decide?.(true);
+    case "cancel": return stopAssistance(s);
+    case "reopen": return propose(s,s.p.pedido,s.flags,true);
+    case "recovery":
+      if(s.fundo&&!s.pair&&!s.variant&&!s.draft) fill("E quanto demorou para recuperar?");
+      return;
+    case "experiment":
+      if(s.fundo&&s.suggestion&&!s.pair&&!s.variant&&!s.draft) {
+        s.variant=true;
+        const text=s.suggestion.texto;
+        forgetEpisode(s);
+        draw();
+        fill(text);
+      }
+      return;
+    case "pair": forgetEpisode(s); s.pair=true; s.variant=false; visit("talk"); $("text").focus(); return;
+    case "single": s.pair=false; draw(); $("text").focus(); return;
     case "rail": return toggleRail();
     case "motion": return toggleMotion();
     case "new":
@@ -519,6 +776,7 @@ async function act(button) {
       catch {const range=document.createRange();range.selectNodeContents($("modal").querySelector("pre"));getSelection().removeAllRanges();getSelection().addRange(range);button.textContent="Use Ctrl C para copiar";}
       return;
     case "search": case "history": return library(a);
+    case "caderno": return notebook();
     case "open": case "base": close();return openStudy(v,a==="base");
     case "resume": close();return switchTo(sessions.get(+v));
     case "close": return close();
@@ -549,7 +807,10 @@ async function act(button) {
     }
     case "run": return run(s,v);
     case "parent": return switchTo(s.base);
-    case "tab": if(s.study||v==="talk") return visit(v); return;
+    case "tab":
+      if(s.assisting&&s.tab!==v) stopAssistance(s);
+      if(s.study||v==="talk") return visit(v);
+      return;
     case "back": return visit(s.back);
     case "span":
       s.months=+v;
@@ -564,7 +825,7 @@ async function act(button) {
     case "second": return openStudy(offline?"filtrada":s.other.id);
     case "csv": return csv(s.study);
     case "export": return exportStudy(s.study,s.key);
-    case "variant": s.variant=!s.variant;draw();$("text").focus();return;
+    case "variant": forgetEpisode(s); s.pair=false;s.variant=!s.variant;draw();$("text").focus();return;
     case "session": {
       const m=s.study.memoria;
       const value=s.day||s.study.sinal?.dia||m.saldos.at(-1).dia;
@@ -589,7 +850,7 @@ async function act(button) {
       $("talk").lastElementChild.scrollIntoView({block:"nearest"});
       return;
     }
-    case "asof": return openLab(s);
+    case "asof": forgetEpisode(s); await revocation; if(s===session) openLab(s); return;
     case "asof-baixar":
       if(lab?.report&&lab.study===s.study)
         download(new Blob([lab.report.texto],{type:"application/json"}),"Quantirect-AsOf-"+lab.report.obj.id.slice(0,12)+".json");
@@ -617,11 +878,25 @@ document.addEventListener("change",event=>{
     }
   }
 });
-$("dialog").addEventListener("close",()=>{lab=null;});
+$("dialog").addEventListener("cancel",e=>{if($("dialog").dataset.saving)e.preventDefault();});
+$("dialog").addEventListener("close",()=>{
+  lab=null;
+  if($("azureForm")) $("modal").replaceChildren();
+});
+window.addEventListener("pagehide",event=>{
+  if($("azureKey")) $("azureKey").value="";
+  if(!event.persisted&&intelligence?.personalizado)
+    fetch("/api/azure/configurar",{method:"POST",headers:{"Content-Type":"application/json","X-Crivo":cfg.token},
+      body:'{"remover":true}',keepalive:true}).catch(()=>{});
+});
 $("shade").onclick=()=>toggleRail(false);
 mobile.addEventListener("change",layout);
 document.addEventListener("keydown",event=>{
   if(event.isComposing) return;
+  if(event.key==="Escape"&&session.assisting&&!$("dialog").open&&!document.body.classList.contains("drawer")){
+    stopAssistance(session);
+    return;
+  }
   if(event.key==="Escape" && document.body.classList.contains("drawer")) toggleRail(false);
   if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="k"&&!$("dialog").open){
     event.preventDefault();
@@ -636,9 +911,10 @@ $("text").onkeydown=e=>{
 $("text").oninput=()=>{
   invalidate(session);
   session.draft=$("text").value;
+  protectDraft(session);
   resizeField();
 };
-$("mode").innerHTML=icon(offline?"library":"cube")+ (offline?"Demonstração offline":"Português local");
+renderMode();
 layout();
 if(offline) {
   $("rail").querySelector(".create").innerHTML=icon("play")+" Iniciar localmente";
@@ -646,10 +922,18 @@ if(offline) {
   history().catch(reportError);
   openStudy(slots.has("ciclo")?"ciclo":slots.keys().next().value).catch(reportError);
 } else {
+  $("integrations").hidden=false;
+  $("market").hidden=false;
+  $("pilot").hidden=false;
+  $("caderno").hidden=false;
   switchTo(session);
   history().catch(reportError);
   api("status").then(x=>{
     available=x.lean;
+    intelligence=x.inteligencia;
+    renderMode();
+    if(location.hash==="#azure"&&!$("dialog").open&&intelligence?.editavel) azureConfig();
+    if($("dialog").open&&$("modalname").textContent==="Modo de pesquisa") preferences();
     for(const item of sessions.values()) if(!item.study) item.lean=available;
     if(session.tab==="talk"&&!session.pending) {
       const toggle=$("tools").querySelector('[data-a="lean"]');

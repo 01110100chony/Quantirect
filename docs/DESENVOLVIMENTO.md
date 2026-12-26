@@ -121,11 +121,11 @@ As decisões usam o fechamento e corte informacional às 20h UTC−03. Registra-
 
 ## Contrato para agentes de linguagem
 
-A [RFC 002](RFC_002_IA.md) propõe um contrato separado para chamadas de ferramentas e orquestração. O contrato de reescrita em uso permanece restrito a texto.
+A candidata 0.6.1 implementa as etapas 1 e 2 da [RFC 002](RFC_002_IA.md) no painel. [Configuração, consentimento e ferramentas](INTELIGENCIA.md) usam um contrato separado. O contrato de reescrita do SDK permanece restrito a texto.
 
 A aplicação local funciona sem modelo. O SDK pode receber `Auditor(modelo="http://127.0.0.1:8080/v1/chat/completions")` para reescrever uma frase fora da gramática. Também aceita `Auditor(modelo=c.Reescritor("nome", transportar))`, onde `transportar` recebe bytes JSON com a frase e as instruções e devolve bytes JSON no formato de uma resposta de chat. O código injetado é de confiança e o seu autor controla qualquer envio externo. A implementação padrão não envia dados para a nuvem.
 
-O corpo em `choices[0].message.content` deve ser uma string JSON com a única chave `reescrita`. O adaptador rejeita ferramentas, respostas maiores que 64 KiB, texto vazio ou com mais de 2.048 caracteres, alterações nos números e unidades reconhecidos e omissões de qualificadores cobertos. A saída volta à gramática fechada. O recibo `crivo.reescrita/1` contém nome e hashes do pedido e da resposta. Os controles não garantem equivalência semântica. Releia as premissas. O teste usa um transporte simulado. Provedores remotos, MCP e uma avaliação de qualidade por modelo continuam pendentes.
+O corpo em `choices[0].message.content` deve ser uma string JSON com a única chave `reescrita`. O adaptador rejeita ferramentas, respostas maiores que 64 KiB, texto vazio ou com mais de 2.048 caracteres, alterações nos números e unidades reconhecidos e omissões de qualificadores cobertos. A saída volta à gramática fechada. O recibo `crivo.reescrita/1` contém nome e hashes do pedido e da resposta. Os controles não garantem equivalência semântica. Releia as premissas. O teste de reescrita usa um transporte simulado. A avaliação ampla da qualidade do modelo Azure continua pendente.
 
 ## Recriar a entrega
 

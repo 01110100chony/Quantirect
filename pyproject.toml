@@ -3,7 +3,7 @@ requires=["setuptools>=77.0.3","wheel"]
 build-backend="setuptools.build_meta"
 [project]
 name="quantirect"
-version="0.4.0a3"
+version="0.6.1"
 description="Pesquisa local e reconciliação de simulações para juros e ações brasileiras."
 requires-python=">=3.11"
 license="LicenseRef-Proprietary AND ODbL-1.0 AND OFL-1.1"
@@ -20,10 +20,12 @@ Repository="https://github.com/01110100chony/Quantirect"
 quantirect="crivoq.__main__:entrada"
 crivo="crivoq.__main__:entrada"
 [project.optional-dependencies]
+mcp=["mcp>=1.30,<2"]
+azure=["httpx>=0.27,<1","azure-identity>=1.20,<2"]
 notebook=["pandas>=2"]
 teste=["playwright>=1.50","jsonschema[format]>=4.20,<5","cryptography>=42","pandas>=2"]
 [tool.setuptools]
-packages=["quantirect","crivoq","crivoq.asoflab"]
+packages=["quantirect","crivoq","crivoq.asoflab","crivoq.inteligencia","crivoq.mercado","crivoq.mercado.analise","crivoq.integracao"]
 include-package-data=false
 [tool.setuptools.package-data]
 crivoq=["assets/*","formal/*","dados/*","dados/cvm/*","fixos.json"]

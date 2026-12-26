@@ -40,6 +40,8 @@ Em ações, os dias de publicação de fatos fora das sessões permanecem na mem
 
 ### Piloto B3/CVM
 
+Na a8, o [painel local](PRIMEIROS_PASSOS.md#ações-históricas-da-b3) acessa a mesma base de `fontes.piloto`. O servidor recebe o diretório na inicialização. A seleção histórica é explícita por conversa. O estudo e o plano identificam a base por conteúdo.
+
 Use uma pasta local autorizada com os seguintes arquivos originais. Os bytes externos permanecem fora do pacote.
 
 | Arquivo | SHA-256 |

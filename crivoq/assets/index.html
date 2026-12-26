@@ -18,9 +18,13 @@
   </div>
   <nav aria-label="Pesquisa">
     <button data-a="new" class="create" data-icon="plus">Nova hipótese</button>
+    <button id="market" data-a="market" data-icon="wave" hidden>Mercado brasileiro</button>
+    <button id="pilot" data-a="pilot" data-icon="chart" hidden>Ações B3 · dados reais</button>
     <button data-a="search" data-icon="search">Buscar <kbd>Ctrl K</kbd></button>
     <button data-a="history" id="hist" data-icon="library">Estudos</button>
+    <button data-a="caderno" id="caderno" data-icon="chat" title="Salvar e retomar conversas locais" hidden>Conversas salvas</button>
     <button data-a="compare" data-icon="compare">Comparar</button>
+    <button data-a="integrations" id="integrations" data-icon="shield" hidden>Integrações</button>
   </nav>
   <div id="recent"></div>
   <button data-a="help" class="help" data-icon="help">Ajuda <span class="version"><!--VERSAO--></span></button>
@@ -31,6 +35,7 @@
     <button data-a="rail" id="toggle" class="square" aria-label="Alternar menu" aria-controls="rail" data-icon="sidebar"></button>
     <span id="area">Pesquisa</span>
     <div class="grow"></div>
+    <button id="azureShortcut" data-a="azure-config" data-icon="sliders" hidden>Configurar Azure</button>
     <button id="mode" data-a="help"></button>
     <button id="motion" data-a="motion" class="square"></button>
   </header>

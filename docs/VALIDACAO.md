@@ -1,5 +1,7 @@
 # Validação da alfa 0.4.0a2
 
+Veja a [validação da 0.6.1](RADAR.md#validação), a [validação da 0.6.0](INTEGRACOES.md#validação), a [validação da 0.5.0](MERCADO.md#validação), a [validação da A9](VALIDACAO_A9.md), a [validação da pesquisa em várias fontes](VALIDACAO_FONTES.md), a [validação da conversa e das fontes públicas](VALIDACAO_CONVERSA.md), a [validação da candidata 0.4.0a8](VALIDACAO_A8.md), a [campanha da 0.4.0a7](VALIDACAO_IA_A7.md), a [campanha da 0.4.0a6](VALIDACAO_IA_A6.md), a [campanha de assistência da 0.4.0a5](VALIDACAO_IA_A5.md) e a [validação anterior da 0.4.0a4](VALIDACAO_IA.md). As medições abaixo pertencem à versão histórica.
+
 Execute o [roteiro de conferência diária](SESSAO_DIARIA.md) com a roda instalada e os dossiês desta versão. Para os demais contratos veja [instrumentação](INSTRUMENTACAO.md) e [execução por evento](CICLO_ORDENS.md). A matriz de aceite da candidata 0.3.2rc1 pertence àquela versão.
 
 Os controles econômicos estão em [casos](../evidencias/casos.json), [repetição](../evidencias/repeticao.json) e [crítica](../evidencias/adversario.json). As campanhas geram 17 estudos, inclusive quatro variações de teto. São comparados estudo, memória e bytes do ZIP. Os arquivos de referência da versão 0.3.1 mantêm suas identidades históricas. Planos de versões diferentes não são intercambiáveis.
